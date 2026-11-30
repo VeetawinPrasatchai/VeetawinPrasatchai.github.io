@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปทฤษฎี สูตร และคลังโจทย์ Fluid Mechanics &amp; Thermodynamics (Week 1–4)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dce3ee;
+      --text: #182230;
+      --muted: #526075;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --base-size: 16px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #121b2e;
+      --surface-2: #172238;
+      --border: #27344f;
+      --text: #e6edf7;
+      --muted: #9fb0c9;
+      --primary: #60a5fa;
+      --primary-soft: #172848;
+      --accent: #2dd4bf;
+      --accent-soft: #102a2e;
+      --warn: #fbbf24;
+      --warn-soft: #2a200d;
+      --danger: #f87171;
+      --danger-soft: #2d1418;
+      --purple: #a78bfa;
+      --purple-soft: #21183b;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { font-size: var(--base-size); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Sarabun", "Noto Sans Thai", "Tahoma", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .brand span { font-size: 0.8rem; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-sm:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.2rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+    .main-tab {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: 0.15s ease;
+    }
+    .main-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+    .week-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+    .week-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 0.48rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+    .week-tab.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .container {
+      max-width: 1180px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1.2rem;
+    }
+    .banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .banner h2 { margin: 0 0 0.25rem; font-size: 1.22rem; color: var(--text); }
+    .banner p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.06rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .card p, .card li { font-size: 0.95rem; }
+    .card ul, .card ol { margin: 0.35rem 0 0.35rem 1.2rem; padding: 0; }
+    .card li { margin-bottom: 0.3rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .b-slide { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
+    .b-applied { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple); }
+    .b-tip { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+    .b-err { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+    .b-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+
+    .callout {
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      font-size: 0.91rem;
+    }
+    .c-warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .c-err { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+    .c-ok { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+    .c-info { background: var(--primary-soft); border-left: 4px solid var(--primary); }
+
+    .formula-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin: 0.6rem 0;
+      overflow-x: auto;
+    }
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Sans Math", "Segoe UI Symbol", serif;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .sym {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", "Segoe UI Symbol", "Apple Symbols", Georgia, serif;
+      font-size: 1.02em;
+      white-space: nowrap;
+      padding: 0 0.12rem;
+    }
+    .sym i { font-style: italic; }
+    .sym sub, .sym sup { font-size: 0.73em; font-style: normal; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0;
+      font-size: 0.88rem;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.68rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .table-wrap { overflow-x: auto; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      background: var(--surface);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.34rem 0.8rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .prob-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    .prob-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .prob-num { font-weight: 800; color: var(--primary); font-size: 0.96rem; }
+    .prob-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-sol {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-sol.open { background: var(--accent); }
+    .btn-done {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-done.done {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .sol-box {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .sol-box.open { display: block; }
+    .sol-ans {
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      font-size: 0.96rem;
+    }
+    .progress-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+    }
+    @media (max-width: 720px) {
+      .week-tabs { grid-template-columns: repeat(2, 1fr); }
+      .main-tab { font-size: 0.9rem; padding: 0.55rem 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Fluid Mechanics &amp; Thermodynamics Exam Hub</h1>
+        <span>สรุปทฤษฎีจากสไลด์ • สูตรและจุดระวัง • คลังโจทย์ 120 ข้อ (KMUTT Ratchaburi)</span>
+      </div>
+      <div class="controls">
+        <button class="btn-sm" id="btn-font-dec" title="ลดขนาดตัวอักษร">A-</button>
+        <button class="btn-sm" id="btn-font-inc" title="เพิ่มขนาดตัวอักษร">A+</button>
+        <button class="btn-sm" id="btn-theme">โหมดกลางคืน</button>
+      </div>
+    </div>
+    <nav class="nav-wrap" aria-label="เมนูหลัก">
+      <div class="main-tabs" role="tablist">
+        <button class="main-tab active" data-tab="theory">ทฤษฎี (จากสไลด์)</button>
+        <button class="main-tab" data-tab="formulas">สูตร &amp; Tips</button>
+        <button class="main-tab" data-tab="problems">โจทย์ฝึกทำ (30 ข้อ/วีค)</button>
+      </div>
+      <div class="week-tabs" role="tablist">
+        <button class="week-tab active" data-week="1">Week 1: Fluid Mechanics</button>
+        <button class="week-tab" data-week="2">Week 2: Thermo I (Law 1)</button>
+        <button class="week-tab" data-week="3">Week 3: Ideal Gas</button>
+        <button class="week-tab" data-week="4">Week 4: Thermo II (Law 2)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <script>
+  (function () {
+    "use strict";
+
+    function eq(mathInner) {
+      return '<div class="formula-box"><math display="block">' + mathInner + '</math></div>';
+    }
+
+    const DATA = {
+      1: {
+        title: "Week 1 (สัปดาห์ที่ 9): Introduction to Fluid Mechanics",
+        subtitle: "กลศาสตร์ของไหล: ความหนาแน่น ความดัน สถิตยศาสตร์ของไหล หลักปาสคาล อาร์คิมีดีส สมการความต่อเนื่อง และสมการแบร์นูลลี",
+        theory: [
+          {
+            head: "1. ของไหลคืออะไร (What Is a Fluid?)",
+            body: `<ul>
+              <li><strong>ของไหล (Fluid)</strong> คือสสารที่สามารถไหลได้ และ<strong>ไม่สามารถต้านทานความเค้นเฉือน (shearing / tangential stress)</strong> ได้</li>
+              <li>ของไหลปรับรูปร่างตามภาชนะที่บรรจุ และออกแรง<strong>ตั้งฉาก</strong>กับทุกผิวสัมผัสเสมอ</li>
+              <li>ทั้ง<strong>ของเหลว (Liquids)</strong> และ<strong>แก๊ส (Gases)</strong> จัดเป็นของไหล โดยแบ่งการศึกษาเป็นสถิตยศาสตร์ (Fluid Statics) และพลศาสตร์ (Fluid Dynamics)</li>
+            </ul>`
+          },
+          {
+            head: "2. ความหนาแน่น ความดัน และความลึก (Density, Pressure, and Depth)",
+            body: `<ul>
+              <li><strong>ความหนาแน่น (<span class="sym"><i>ρ</i></span>)</strong>: มวลต่อปริมาตรของของไหลสม่ำเสมอ หน่วย <span class="sym">kg/m<sup>3</sup></span> (สำหรับตัวอย่างที่ใหญ่กว่าขนาดอะตอม)</li>
+              <li><strong>ความดัน (<span class="sym"><i>P</i></span>)</strong>: แรงตั้งฉากต่อพื้นที่ หน่วย <span class="sym">N/m<sup>2</sup> = Pa</span></li>
+              <li><strong>แรง vs ความดัน</strong>: แรง (<span class="sym"><i>F</i></span>) เป็น<strong>ปริมาณเวกเตอร์</strong> ส่วนความดัน (<span class="sym"><i>P</i></span>) เป็น<strong>ปริมาณสเกลาร์</strong> โดยทิศของแรง <span class="sym">d<i>F</i> = <i>P</i> d<i>A</i></span> จะตั้งฉากกับพื้นผิว</li>
+              <li><strong>สมดุลความดันตามความลึก</strong>: จากสมดุลแรงของก้อนของไหล (<span class="sym">&Sigma;<i>F</i> = <i>F</i><sub>2</sub> &minus; <i>F</i><sub>1</sub> &minus; <i>mg</i> = 0</span>) เมื่ออยู่ที่ความลึกเดียวกัน ความดันจะเท่ากันเสมอ<strong>โดยไม่ขึ้นกับรูปร่างของภาชนะ</strong></li>
+            </ul>`
+          },
+          {
+            head: "3. บารอมิเตอร์ มาโนมิเตอร์ และความดันเกจ vs ความดันสัมบูรณ์",
+            body: `<ul>
+              <li><strong>ความดันสัมบูรณ์ (Absolute Pressure, <span class="sym"><i>P</i></span>)</strong>: ความดันจริงทั้งหมดที่จุดนั้น <span class="sym"><i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i></span></li>
+              <li><strong>ความดันเกจ (Gauge Pressure, <span class="sym"><i>P</i><sub>g</sub></span>)</strong>: ผลต่างระหว่างความดันสัมบูรณ์กับความดันบรรยากาศ (<span class="sym"><i>P</i><sub>g</sub> = <i>P</i> &minus; <i>P</i><sub>0</sub> = <i>ρgh</i></span>)</li>
+              <li><strong>บารอมิเตอร์ปรอท (Mercury Barometer)</strong>: ใช้วัดความดันบรรยากาศ <span class="sym"><i>P</i><sub>0</sub> = <i>ρgh</i></span> โดยที่ <span class="sym"><i>P</i> = 1 atm</span> ความสูงปรอทเท่ากับ <span class="sym">760 mm</span> (<span class="sym">29.92 in</span>)</li>
+              <li><strong>มาโนมิเตอร์ปลายเปิด (Open-tube Manometer)</strong>: ใช้วัดความดันเกจของแก๊สในภาชนะเทียบกับบรรยากาศ</li>
+            </ul>`
+          },
+          {
+            head: "4. หลักของปาสคาล และแรงลอยตัวของอาร์คิมีดีส",
+            body: `<ul>
+              <li><strong>หลักของปาสคาล (Pascal's Principle)</strong>: การเปลี่ยนแปลงความดันที่กระทำต่อของไหลปิดล้อม จะถูกส่งผ่านไปยังทุกส่วนของของไหลและผนังภาชนะโดยไม่ลดทอน (<span class="sym">&Delta;<i>P</i> = &Delta;<i>P</i><sub>ext</sub></span>)</li>
+              <li><strong>แม่แรงไฮดรอลิก</strong>: ใช้หลัก <span class="sym"><i>F</i><sub>i</sub>/<i>A</i><sub>i</sub> = <i>F</i><sub>o</sub>/<i>A</i><sub>o</sub></span> เพื่อผ่อนแรง โดยปริมาตรที่ถูกแทนที่เท่ากัน (<span class="sym"><i>A</i><sub>i</sub><i>d</i><sub>i</sub> = <i>A</i><sub>o</sub><i>d</i><sub>o</sub></span>) และ<strong>งานอนุรักษ์</strong> (<span class="sym"><i>W</i> = <i>F</i><sub>o</sub><i>d</i><sub>o</sub> = <i>F</i><sub>i</sub><i>d</i><sub>i</sub></span>)</li>
+              <li><strong>หลักของอาร์คิมีดีส (Archimedes's Principle)</strong>: แรงพยุงหรือแรงลอยตัว (<span class="sym"><i>F</i><sub>B</sub></span>) ที่ของไหลกระทำในทิศชี้ขึ้นต่อวัตถุที่จมทั้งหมดหรือบางส่วน มีขนาดเท่ากับ<strong>น้ำหนักของของไหลที่ถูกวัตถุแทนที่</strong>เสมอ</li>
+              <li><strong>การลอย/จม และน้ำหนักปรากฏ</strong>: น้ำหนักปรากฏ = น้ำหนักจริง <span class="sym">&minus; <i>F</i><sub>B</sub></span>; วัตถุลอยเมื่อ <span class="sym"><i>ρ</i><sub>obj</sub> &lt; <i>ρ</i><sub>f</sub></span> และจมเมื่อ <span class="sym"><i>ρ</i><sub>obj</sub> &gt; <i>ρ</i><sub>f</sub></span></li>
+            </ul>`
+          },
+          {
+            head: "5. พลศาสตร์ของไหลอุดมคติ สมการต่อเนื่อง และสมการแบร์นูลลี",
+            body: `<ul>
+              <li><strong>การไหลแบบราบเรียบ (Laminar) vs ปั่นป่วน (Turbulent)</strong>: ความหนืด (Viscosity) บ่งบอกระดับแรงเสียดทานภายในของไหล</li>
+              <li><strong>ข้อสมมติของของไหลอุดมคติ (Ideal Fluid 4 ข้อ)</strong>:
+                <ol>
+                  <li><strong>Steady (สม่ำเสมอ)</strong>: อนุภาคทุกตัวที่ไหลผ่านจุดเดียวกันมีความเร็วเท่ากัน</li>
+                  <li><strong>Incompressible (อัดไม่ได้)</strong>: ความหนาแน่น <span class="sym"><i>ρ</i></span> คงที่</li>
+                  <li><strong>Nonviscous (ไร้ความหนืด)</strong>: ไม่มีแรงต้าน ไม่คิดแรงเสียดทานภายใน</li>
+                  <li><strong>Irrotational (ไม่หมุนวน)</strong>: อนุภาคของไหลแต่ละตัวไม่หมุนรอบแกนตัวเอง</li>
+                </ol>
+              </li>
+              <li><strong>เส้นกระแส (Streamline)</strong>: เส้นสมมติในของไหลที่สัมผัสกับเวกเตอร์ความเร็วเฉพาะจุดตลอดแนว</li>
+              <li><strong>สมการความต่อเนื่อง</strong>: ปริมาตรขาเข้า = ปริมาตรขาออกในช่วงเวลา <span class="sym">&Delta;<i>t</i></span> ได้ <span class="sym"><i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub></span></li>
+              <li><strong>สมการแบร์นูลลี</strong>: พิสูจน์จากทฤษฎีบทงาน-พลังงาน (<span class="sym"><i>W</i> = &Delta;<i>K</i> + &Delta;<i>U</i></span>) บนของไหลอุดมคติ เมื่อหยุดนิ่ง (<span class="sym"><i>v</i> = 0</span>) จะลดรูปกลับเป็น <span class="sym"><i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i></span></li>
+              <li><strong>ผลสืบเนื่อง (Corollaries)</strong>: <em>Venturi flowmeter</em> ที่คอคอดพื้นที่ลด (<span class="sym"><i>A</i><sub>2</sub> &lt; <i>A</i><sub>1</sub></span>) ความเร็วเพิ่ม (<span class="sym"><i>v</i><sub>2</sub> &gt; <i>v</i><sub>1</sub></span>) ความดันจึงลด (<span class="sym"><i>P</i><sub>2</sub> &lt; <i>P</i><sub>1</sub></span>); <em>Torricelli's law</em> น้ำพุ่งออกรูข้างถังที่ <span class="sym"><i>v</i><sub>1</sub> &approx; 0</span> ได้ <span class="sym"><i>v</i><sub>2</sub> &approx; &radic;(2<i>gh</i>)</span> และจะเร็วขึ้นหากถังถูกอัดความดัน</li>
+            </ul>`
+          }
+        ],
+        formulas: [
+          {
+            name: "ความหนาแน่นและความดันพื้นฐาน",
+            tag: "slide",
+            math: eq('<mi>ρ</mi><mo>=</mo><mfrac><mi>m</mi><mi>V</mi></mfrac><mspace width="1.2em"/><mtext>(Eq. 1)</mtext><mspace width="2em"/><mi>P</mi><mo>=</mo><mfrac><mi>F</mi><mi>A</mi></mfrac><mspace width="1.2em"/><mtext>(Eq. 2)</mtext>'),
+            desc: "<strong>ตัวแปร:</strong> <span class=\"sym\"><i>ρ</i> [kg/m<sup>3</sup>]</span>, <span class=\"sym\"><i>m</i> [kg]</span>, <span class=\"sym\"><i>V</i> [m<sup>3</sup>]</span>, <span class=\"sym\"><i>P</i> [Pa = N/m<sup>2</sup>]</span>, <span class=\"sym\"><i>F</i> [N]</span>, <span class=\"sym\"><i>A</i> [m<sup>2</sup>]</span>",
+            tip: "ความดัน <span class=\"sym\"><i>P</i></span> เป็นสเกลาร์ ส่วนแรง <span class=\"sym\"><i>F</i></span> เป็นเวกเตอร์ตั้งฉากผิว อย่าลืมแปลงหน่วย <span class=\"sym\">cm<sup>2</sup> &rarr; m<sup>2</sup></span> (คูณ <span class=\"sym\">10<sup>&minus;4</sup></span>) และ <span class=\"sym\">cm<sup>3</sup> &rarr; m<sup>3</sup></span> (คูณ <span class=\"sym\">10<sup>&minus;6</sup></span>)"
+          },
+          {
+            name: "ความดันตามความลึก ความดันสัมบูรณ์ ความดันเกจ และบารอมิเตอร์",
+            tag: "slide",
+            math: eq('<msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub><mo>+</mo><mi>ρ</mi><mi>g</mi><mo>(</mo><msub><mi>y</mi><mn>1</mn></msub><mo>−</mo><msub><mi>y</mi><mn>2</mn></msub><mo>)</mo><mspace width="1em"/><mtext>(Eq. 3)</mtext><mspace width="1.6em"/><mi>P</mi><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>+</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="1em"/><mtext>(Eq. 4)</mtext><mspace width="1.6em"/><msub><mi>P</mi><mi>g</mi></msub><mo>=</mo><mi>P</mi><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="1em"/><mtext>(Eq. 5)</mtext><mspace width="1.6em"/><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="1em"/><mtext>(Eq. 6, Barometer)</mtext>'),
+            desc: "<strong>ค่ามาตรฐานในสไลด์:</strong> <span class=\"sym\"><i>P</i><sub>0</sub> = 1 atm = 1.013&times;10<sup>5</sup> Pa</span>, <span class=\"sym\"><i>g</i> = 9.81 m/s<sup>2</sup></span>, <span class=\"sym\"><i>ρ</i><sub>น้ำ</sub> = 1000 kg/m<sup>3</sup></span> (หรือ <span class=\"sym\">998 kg/m<sup>3</sup></span> ใน Ex.1)",
+            tip: "จุดสับสนยอดฮิต: <strong>บารอมิเตอร์</strong>วัดความดันบรรยากาศสัมบูรณ์ <span class=\"sym\"><i>P</i><sub>0</sub> = <i>ρgh</i></span> (เหนือปรอทเป็นสุญญากาศ) แต่<strong>มาโนมิเตอร์ปลายเปิด</strong>วัดความดันเกจ <span class=\"sym\"><i>P</i><sub>g</sub> = <i>ρgh</i></span>"
+          },
+          {
+            name: "กฎของปาสคาล (แม่แรงไฮดรอลิก)",
+            tag: "slide",
+            math: eq('<mi>Δ</mi><mi>P</mi><mo>=</mo><mfrac><msub><mi>F</mi><mi>i</mi></msub><msub><mi>A</mi><mi>i</mi></msub></mfrac><mo>=</mo><mfrac><msub><mi>F</mi><mi>o</mi></msub><msub><mi>A</mi><mi>o</mi></msub></mfrac><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msub><mi>F</mi><mi>o</mi></msub><mo>=</mo><msub><mi>A</mi><mi>o</mi></msub><mfrac><msub><mi>F</mi><mi>i</mi></msub><msub><mi>A</mi><mi>i</mi></msub></mfrac><mspace width="1.2em"/><mtext>(Eq. 7)</mtext>'),
+            desc: "ควบคู่กับสมการอนุรักษ์ปริมาตรและงาน: <span class=\"sym\"><i>A</i><sub>i</sub><i>d</i><sub>i</sub> = <i>A</i><sub>o</sub><i>d</i><sub>o</sub></span> และ <span class=\"sym\"><i>W</i> = <i>F</i><sub>o</sub><i>d</i><sub>o</sub> = <i>F</i><sub>i</sub><i>d</i><sub>i</sub></span>",
+            tip: "อัตราส่วนพื้นที่ <span class=\"sym\"><i>A</i><sub>1</sub>/<i>A</i><sub>2</sub></span> สามารถใช้หน่วย <span class=\"sym\">cm<sup>2</sup></span> ตัดกันได้เลยไม่ต้องแปลงเป็น <span class=\"sym\">m<sup>2</sup></span> และระวังว่าถ้าให้เส้นผ่านศูนย์กลาง <span class=\"sym\"><i>d</i></span> มา พื้นที่เป็นกำลังสองของ <span class=\"sym\"><i>d</i></span>"
+          },
+          {
+            name: "แรงลอยตัวและหลักอาร์คิมีดีส",
+            tag: "slide",
+            math: eq('<msub><mi>F</mi><mi>B</mi></msub><mo>=</mo><msub><mi>m</mi><mi>f</mi></msub><mi>g</mi><mo>=</mo><msub><mi>ρ</mi><mtext>fluid</mtext></msub><mi>g</mi><msub><mi>V</mi><mtext>disp</mtext></msub><mspace width="1.2em"/><mtext>(Eq. 8)</mtext>'),
+            desc: "<span class=\"sym\"><i>V</i><sub>disp</sub></span> คือปริมาตรของไหลที่ถูกแทนที่ (เฉพาะส่วนที่จมใต้น้ำ)",
+            tip: "น้ำหนักปรากฏในของไหล = <span class=\"sym\"><i>mg</i> &minus; <i>F</i><sub>B</sub></span> และเวลาคำนวณวัตถุที่ลอยได้จริง (เช่น น้ำแข็ง) <span class=\"sym\"><i>V</i><sub>disp</sub> &lt; <i>V</i><sub>obj</sub></span> ไม่ใช่ทั้งก้อน"
+          },
+          {
+            name: "สมการความต่อเนื่อง (Continuity) และสมการแบร์นูลลี",
+            tag: "slide",
+            math: eq('<msub><mi>A</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><msub><mi>A</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mtext>const</mtext><mspace width="1em"/><mtext>(Eq. 9)</mtext><mspace width="1.8em"/><msub><mi>P</mi><mn>1</mn></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ρ</mi><msubsup><mi>v</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mi>ρ</mi><mi>g</mi><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msub><mi>P</mi><mn>2</mn></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ρ</mi><msubsup><mi>v</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>ρ</mi><mi>g</mi><msub><mi>y</mi><mn>2</mn></msub><mspace width="1em"/><mtext>(Eq. 10)</mtext>'),
+            desc: "อัตราไหลเชิงปริมาตร <span class=\"sym\"><i>R</i><sub>V</sub> = <i>Av</i> [m<sup>3</sup>/s]</span> และอัตราไหลเชิงมวล <span class=\"sym\"><i>R</i><sub>m</sub> = <i>ρAv</i> [kg/s]</span> (รูปย่อ Eq. 11: <span class=\"sym\"><i>P</i> + &frac12;<i>ρv</i><sup>2</sup> + <i>ρgy</i> = const</span>)",
+            tip: "ในการเทียบสองจุด สามารถใช้<strong>ความดันเกจ</strong>ทั้งสองข้างหรือ<strong>ความดันสัมบูรณ์</strong>ทั้งสองข้างก็ได้ แต่ห้ามใช้ผสมกัน"
+          },
+          {
+            name: "สูตรประยุกต์: การจมของวัตถุลอยน้ำ ความเร่ง และหลอดตัวยู",
+            tag: "applied",
+            math: eq('<mfrac><msub><mi>V</mi><mtext>disp</mtext></msub><msub><mi>V</mi><mtext>obj</mtext></msub></mfrac><mo>=</mo><mfrac><mi>h</mi><mi>H</mi></mfrac><mo>=</mo><mfrac><msub><mi>ρ</mi><mtext>obj</mtext></msub><msub><mi>ρ</mi><mi>f</mi></msub></mfrac><mspace width="1.6em"/><mi>a</mi><mo>=</mo><mrow><mo>(</mo><mfrac><msub><mi>ρ</mi><mi>f</mi></msub><mi>ρ</mi></mfrac><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>g</mi><mspace width="1.6em"/><msub><mi>ρ</mi><mi>x</mi></msub><mo>=</mo><msub><mi>ρ</mi><mi>w</mi></msub><mfrac><mi>l</mi><mrow><mi>l</mi><mo>+</mo><mi>d</mi></mrow></mfrac>'),
+            desc: "สรุปจาก Ex. 1 (U-tube Slide 14) และ Ex. 2 (Floating Block Slide 15)",
+            tip: "สูตรความเร่ง <span class=\"sym\"><i>a</i> = (<i>ρ</i><sub>f</sub>/<i>ρ</i> &minus; 1)<i>g</i></span> ใช้เฉพาะตอนปล่อยวัตถุที่ถูกกดจมทั้งก้อนจากหยุดนิ่งโดยไม่คิดแรงต้านน้ำ"
+          },
+          {
+            name: "สูตรประยุกต์: เวนทูรี ทอร์ริเชลลี และสายน้ำตีบลง",
+            tag: "applied",
+            math: eq('<msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mo>(</mo><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>2</mn></msub><mo>)</mo></mrow><mrow><mi>ρ</mi><mo>[</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><msub><mi>A</mi><mn>2</mn></msub><mo>/</mo><msub><mi>A</mi><mn>1</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo></mrow></mfrac></msqrt><mspace width="1.4em"/><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><msqrt><mn>2</mn><mrow><mo>(</mo><mfrac><msub><mi>P</mi><mi>g</mi></msub><mi>ρ</mi></mfrac><mo>+</mo><mi>g</mi><mi>h</mi><mo>)</mo></mrow></msqrt><mspace width="1.4em"/><msub><mi>R</mi><mi>V</mi></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mi>A</mi><msqrt><mfrac><mrow><mn>2</mn><mi>g</mi><mi>h</mi></mrow><mrow><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msup><mi>A</mi><mn>2</mn></msup></mrow></mfrac></msqrt>'),
+            desc: "1) ความเร็วคอคอดเวนทูรีแนวระดับ (<span class=\"sym\"><i>y</i><sub>1</sub> = <i>y</i><sub>2</sub></span>) 2) ทอร์ริเชลลีเมื่อถังปิดมีความดันเกจ <span class=\"sym\"><i>P</i><sub>g</sub></span> 3) อัตราไหลสายน้ำตกจากก๊อก (Ex. 3 Slide 23)",
+            tip: "สังเกตว่าถ้าท่อกลม มีรัศมี <span class=\"sym\"><i>r</i></span> หรือเส้นผ่านศูนย์กลาง <span class=\"sym\"><i>d</i></span> จะได้ว่า <span class=\"sym\">(<i>A</i><sub>2</sub>/<i>A</i><sub>1</sub>)<sup>2</sup> = (<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>)<sup>4</sup> = (<i>d</i><sub>2</sub>/<i>d</i><sub>1</sub>)<sup>4</sup></span> (ยกกำลังสี่)"
+          }
+        ],
+        problems: [
+          { type: "slide", q: "[Ex.1 Slide 14] หลอดรูปตัวยูบรรจุน้ำ (<i>ρ</i><sub>w</sub> = 998 kg/m<sup>3</sup>) ทางขวา และน้ำมันไม่ทราบชนิด (<i>ρ</i><sub>x</sub>) ทางซ้าย เมื่อสมดุลพบว่าลำน้ำสูงเหนือระดับรอยต่อ <i>l</i> = 135 mm และลำน้ำมันสูงกว่าระดับน้ำอยู่ <i>d</i> = 12.3 mm จงหาความหนาแน่นของน้ำมัน <i>ρ</i><sub>x</sub>", ans: "915 kg/m³ (หรือประมาณ 914–915 kg/m³)", sol: "ที่ระดับรอยต่อระหว่างน้ำกับน้ำมัน ความดันสองข้างต้องเท่ากัน:<br><span class=\"sym\"><i>P</i><sub>0</sub> + <i>ρ</i><sub>x</sub><i>g</i>(<i>l</i> + <i>d</i>) = <i>P</i><sub>0</sub> + <i>ρ</i><sub>w</sub><i>gl</i></span><br><span class=\"sym\"><i>ρ</i><sub>x</sub> = <i>ρ</i><sub>w</sub> &times; <i>l</i> / (<i>l</i> + <i>d</i>) = 998 &times; 135 / (135 + 12.3) = 998 &times; 135 / 147.3 = 914.66 kg/m<sup>3</sup> &approx; 915 kg/m<sup>3</sup></span> (ในสไลด์ปัดเป็น 914 kg/m<sup>3</sup>)" },
+          { type: "slide", q: "[Ex.2 Slide 15] บล็อกสี่เหลี่ยมความหนาแน่น <i>ρ</i> = 800 kg/m<sup>3</sup> สูง <i>H</i> = 6.0 cm ลอยอยู่ในของไหลความหนาแน่น <i>ρ</i><sub>f</sub> = 1200 kg/m<sup>3</sup> (a) จงหาความลึกส่วนที่จม <i>h</i> (b) หากกดบล็อกให้จมมิดทั้งก้อนแล้วปล่อย จงหาขนาดของความเร่งเริ่มต้น <i>a</i>", ans: "(a) 4.0 cm (b) 4.91 m/s² ทิศชี้ขึ้น", sol: "(a) สมดุลลอยนิ่ง <span class=\"sym\"><i>F</i><sub>B</sub> = <i>mg</i> &rArr; <i>ρ</i><sub>f</sub><i>Ahg</i> = <i>ρAHg</i> &rArr; <i>h</i> = (<i>ρ</i>/<i>ρ</i><sub>f</sub>)<i>H</i> = (800/1200)(6.0) = 4.0 cm</span><br>(b) เมื่อจมมิด <span class=\"sym\">&Sigma;<i>F</i> = <i>F</i><sub>B</sub> &minus; <i>mg</i> = <i>ma</i> &rArr; (<i>ρ</i><sub>f</sub><i>AH</i> &minus; <i>ρAH</i>)<i>g</i> = (<i>ρAH</i>)<i>a</i></span><br><span class=\"sym\"><i>a</i> = (<i>ρ</i><sub>f</sub>/<i>ρ</i> &minus; 1)<i>g</i> = (1200/800 &minus; 1)(9.81) = 0.5 &times; 9.81 = 4.905 m/s<sup>2</sup></span> ทิศขึ้น" },
+          { type: "slide", q: "[Ex.3 Slide 23] สายน้ำไหลแบบราบเรียบตกลงมาจากก๊อกน้ำ เมื่อตกลงเป็นระยะ <i>h</i> = 45 mm พื้นที่หน้าตัดลดจาก <i>A</i><sub>0</sub> = 1.2 cm<sup>2</sup> เหลือ <i>A</i> = 0.35 cm<sup>2</sup> จงหาอัตราการไหลเชิงปริมาตร <i>R</i><sub>V</sub>", ans: "34.4 cm³/s (≈ 34 cm³/s)", sol: "จากความต่อเนื่อง <span class=\"sym\"><i>R</i><sub>V</sub> = <i>A</i><sub>0</sub><i>v</i><sub>0</sub> = <i>Av</i></span> และแบร์นูลลี (ความดันบรรยากาศเท่ากันทั้งสองระดับ) <span class=\"sym\"><i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>gh</i></span><br>แทนค่า <span class=\"sym\"><i>v</i><sub>0</sub> = (<i>A</i>/<i>A</i><sub>0</sub>)<i>v</i></span> ได้ <span class=\"sym\"><i>R</i><sub>V</sub> = <i>A</i><sub>0</sub><i>A</i>&radic;[2<i>gh</i> / (<i>A</i><sub>0</sub><sup>2</sup> &minus; <i>A</i><sup>2</sup>)]</span><br>ใช้หน่วย m: <span class=\"sym\"><i>A</i><sub>0</sub> = 1.2&times;10<sup>&minus;4</sup> m<sup>2</sup></span>, <span class=\"sym\"><i>A</i> = 3.5&times;10<sup>&minus;5</sup> m<sup>2</sup></span>, <span class=\"sym\"><i>h</i> = 0.045 m</span><br><span class=\"sym\"><i>R</i><sub>V</sub> = 3.44&times;10<sup>&minus;5</sup> m<sup>3</sup>/s = 34.4 cm<sup>3</sup>/s</span>" },
+          { type: "slide", q: "[Conceptual 1 Slide 26] ซูเปอร์แมนพยายามดูดน้ำเย็นผ่านหลอดผนังแข็งยาว <i>l</i> = 12.0 m ด้วยแรงดูดสูงสุดเท่าที่เป็นไปได้ เหตุใดจึงไม่สามารถดูดน้ำขึ้นมาถึงปากได้?", ans: "ดูดไม่ได้ เพราะความดันบรรยากาศดันน้ำขึ้นได้สูงสุดเพียง ~10.3 m", sol: "การดูดน้ำคือการลดความดันในหลอดให้เข้าใกล้สุญญากาศ (<span class=\"sym\"><i>P</i><sub>inside</sub> &rarr; 0</span>) แล้วอาศัยความดันบรรยากาศ <span class=\"sym\"><i>P</i><sub>0</sub> = 1.013&times;10<sup>5</sup> Pa</span> ดันน้ำขึ้นไป<br>ความสูงสูงสุดที่เป็นไปได้คือ <span class=\"sym\"><i>h</i><sub>max</sub> = <i>P</i><sub>0</sub>/(<i>ρg</i>) = (1.013&times;10<sup>5</sup>)/(1000 &times; 9.81) = 10.33 m</span> ซึ่งน้อยกว่าความยาวหลอด 12.0 m (หมายเหตุ: ในลายมือสไลด์เขียนตัวเลขประกอบเพี้ยน แต่สรุป 10.3 m ถูกต้อง)" },
+          { type: "slide", q: "[Conceptual 2 Slide 27] ความดันบรรยากาศ ~10<sup>5</sup> N/m<sup>2</sup> กดทับหน้าอกพื้นที่ ~0.13 m<sup>2</sup> คิดเป็นแรงถึง ~13,000 N เหตุใดร่างกายมนุษย์จึงไม่ยุบตัวลง?", ans: "เพราะความดันภายในร่างกายสมดุลกับความดันบรรยากาศภายนอก", sol: "ภายในปอด หลอดเลือด และเนื้อเยื่อของร่างกายมีของไหลและอากาศที่ระดับความดันประมาณ 1 atm (~1.013&times;10<sup>5</sup> Pa) ดันออกด้านนอกในขนาดเท่ากัน แรงลัพธ์สุทธิที่กระทำต่อผนังหน้าอกจึงเข้าใกล้ศูนย์ ร่างกายจึงไม่ยุบตัว" },
+          { type: "slide", q: "[Conceptual 3 Slide 28] (a) แรงลอยตัว (Buoyant force) เป็นแรงอนุรักษ์หรือไม่? (b) มีพลังงานศักย์ที่สัมพันธ์กับแรงนี้หรือไม่?", ans: "(a) เป็นแรงอนุรักษ์ (b) มีพลังงานศักย์สัมพันธ์อยู่", sol: "(a) สำหรับวัตถุจมมิดในของไหลสม่ำเสมอ แรงลอยตัว <span class=\"sym\"><i>F</i><sub>B</sub> = <i>ρ</i><sub>f</sub><i>gV</i></span> มีค่าคงตัวและทิศขึ้นเสมอ งานที่ทำขึ้นกับระดับความสูงเริ่มต้น-สุดท้ายเท่านั้น ไม่ขึ้นกับเส้นทาง จึงเป็นแรงอนุรักษ์ (เมื่อไม่คิดความหนืด)<br>(b) มีพลังงานศักย์ <span class=\"sym\"><i>U</i><sub>B</sub> = &minus;<i>ρ</i><sub>f</sub><i>gVy</i></span> (ลดลงเมื่อวัตถุจมที่มีความหนาแน่นต่ำลอยสูงขึ้น)" },
+          { type: "slide", q: "[Conceptual 4 Slide 29] เรือลำเดียวกันจะลอยตัวสูงกว่ากันในน้ำจืด (ทะเลสาบ) หรือในน้ำทะเล (มหาสมุทร) เพราะเหตุใด?", ans: "ลอยสูงกว่าในน้ำทะเล", sol: "จาก <span class=\"sym\"><i>F</i><sub>B</sub> = <i>mg</i> = <i>ρ</i><sub>f</sub><i>gV</i><sub>disp</sub></span> น้ำหนักเรือ <span class=\"sym\"><i>mg</i></span> เท่าเดิม แต่น้ำทะเลมีความหนาแน่น <span class=\"sym\"><i>ρ</i><sub>ocean</sub></span> มากกว่าน้ำจืดเนื่องจากมีเกลือละลายอยู่ ดังนั้น <span class=\"sym\"><i>V</i><sub>disp</sub> = <i>m</i>/<i>ρ</i><sub>f</sub></span> ในน้ำทะเลจึงน้อยกว่า ตัวเรือจึงจมน้อยกว่า (ลอยสูงกว่า)" },
+          { type: "slide", q: "[Numerical 1 Slide 30] เกจวัดความดันแบบสปริงค่า <i>k</i> = 1250 N/m ลูกสูบสุญญากาศเส้นผ่านศูนย์กลาง 1.20 cm เมื่อหย่อนลงในทะเลสาบที่ความลึกใดลูกสูบจะยุบเข้าไป 0.750 cm?", ans: "8.45 m (ในลายมือสไลด์ปัด A ผิดเป็น 0.00013 จึงได้ 7.35 m)", sol: "1) แรงสปริงที่สมดุล: <span class=\"sym\"><i>F</i> = <i>kx</i> = (1250)(0.00750) = 9.375 N</span><br>2) พื้นที่หน้าตัด: <span class=\"sym\"><i>A</i> = &pi;<i>d</i><sup>2</sup>/4 = &pi;(0.0120)<sup>2</sup>/4 = 1.131&times;10<sup>&minus;4</sup> m<sup>2</sup></span><br>3) ความดันเกจที่เพิ่มขึ้น: <span class=\"sym\">&Delta;<i>P</i> = <i>F</i>/<i>A</i> = <i>ρgh</i> &rArr; <i>h</i> = <i>F</i>/(<i>Aρg</i>) = 9.375 / (1.131&times;10<sup>&minus;4</sup> &times; 1000 &times; 9.81) = 8.45 m</span>" },
+          { type: "slide", q: "[Numerical 2 Slide 31] แม่แรงไฮดรอลิกลูกสูบเล็ก <i>A</i><sub>1</sub> = 3.00 cm<sup>2</sup> ลูกสูบใหญ่ <i>A</i><sub>2</sub> = 200 cm<sup>2</sup> ต้องออกแรง <i>F</i><sub>1</sub> เท่าใดเพื่อยกโหลด <i>F</i><sub>2</sub> = 15.0 kN?", ans: "225 N", sol: "จากกฎปาสคาล: <span class=\"sym\"><i>F</i><sub>1</sub>/<i>A</i><sub>1</sub> = <i>F</i><sub>2</sub>/<i>A</i><sub>2</sub></span><br><span class=\"sym\"><i>F</i><sub>1</sub> = <i>F</i><sub>2</sub>(<i>A</i><sub>1</sub>/<i>A</i><sub>2</sub>) = 15,000 &times; (3.00 / 200) = 225 N</span>" },
+          { type: "slide", q: "[Numerical 3a Slide 32] แท่งโลหะมวล 10.0 kg ขนาด 12.0 &times; 10.0 &times; 10.0 cm จมในน้ำโดยให้ด้าน 12.0 cm ตั้งในแนวดิ่ง และผิวบนอยู่ลึกจากผิวน้ำ 5.00 cm จงหาแรงจากน้ำที่กดด้านบนและดันด้านล่าง", ans: "F_top = 1017.9 N, F_bot = 1029.7 N", sol: "พื้นที่หน้าตัดด้านบน/ล่าง <span class=\"sym\"><i>A</i> = 0.100 &times; 0.100 = 0.0100 m<sup>2</sup></span>, <span class=\"sym\"><i>P</i><sub>0</sub> = 1.013&times;10<sup>5</sup> Pa</span><br><span class=\"sym\"><i>F</i><sub>top</sub> = (<i>P</i><sub>0</sub> + <i>ρgh</i><sub>1</sub>)<i>A</i> = (1.013&times;10<sup>5</sup> + 1000 &times; 9.81 &times; 0.0500)(0.0100) = 1017.91 N</span><br>ด้านล่างลึก <span class=\"sym\"><i>h</i><sub>2</sub> = 0.0500 + 0.120 = 0.170 m</span>:<br><span class=\"sym\"><i>F</i><sub>bot</sub> = (1.013&times;10<sup>5</sup> + 1000 &times; 9.81 &times; 0.170)(0.0100) = 1029.68 N</span>" },
+          { type: "slide", q: "[Numerical 3b Slide 33] จากข้อ 10 (b) ถ้าแขวนแท่งโลหะกับตาชั่งสปริง ตาชั่งจะอ่านค่าได้กี่นิวตัน? (c) พิสูจน์ว่าแรงลอยตัว <i>F</i><sub>B</sub> = <i>F</i><sub>bot</sub> &minus; <i>F</i><sub>top</sub>", ans: "(b) 86.3 N (ในลายมือสไลด์เขียนเป็น 18.228 N) (c) 11.77 N เท่ากัน", sol: "(b) น้ำหนักจริง <span class=\"sym\"><i>w</i> = <i>mg</i> = 10.0 &times; 9.81 = 98.10 N</span><br>แรงลอยตัว <span class=\"sym\"><i>F</i><sub>B</sub> = <i>ρgV</i> = 1000 &times; 9.81 &times; (0.120 &times; 0.100 &times; 0.100) = 11.77 N</span><br>ตาชั่งอ่านได้ = <span class=\"sym\"><i>w</i> &minus; <i>F</i><sub>B</sub> = 98.10 &minus; 11.77 = 86.33 N</span><br>(c) <span class=\"sym\"><i>F</i><sub>bot</sub> &minus; <i>F</i><sub>top</sub> = 1029.68 &minus; 1017.91 = 11.77 N = <i>ρg</i>(<i>h</i><sub>2</sub> &minus; <i>h</i><sub>1</sub>)<i>A</i> = <i>ρgV</i> = <i>F</i><sub>B</sub></span>" },
+          { type: "slide", q: "[Numerical 4 Slide 34] น้ำมันเบนซิน <i>ρ</i> = 700 kg/m<sup>3</sup> ไหลผ่านท่อทางเข้า <i>r</i><sub>1</sub> = 2.40 cm ออก <i>r</i><sub>2</sub> = 1.20 cm โดย <i>P</i><sub>1</sub> &minus; <i>P</i><sub>2</sub> = 1.20 kPa จงหา (a) อัตราเร็วขาออก <i>v</i><sub>2</sub> และ (b) อัตราไหลเชิงปริมาตร", ans: "v₂ = 1.91 m/s, Q₂ = 8.65 × 10⁻⁴ m³/s", sol: "จากความต่อเนื่อง: <span class=\"sym\"><i>v</i><sub>1</sub> = (<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>)<sup>2</sup><i>v</i><sub>2</sub> = (1.20/2.40)<sup>2</sup><i>v</i><sub>2</sub> = 0.25<i>v</i><sub>2</sub></span><br>แบร์นูลลีแนวระดับ: <span class=\"sym\"><i>P</i><sub>1</sub> &minus; <i>P</i><sub>2</sub> = &frac12;<i>ρ</i>(<i>v</i><sub>2</sub><sup>2</sup> &minus; <i>v</i><sub>1</sub><sup>2</sup>) = &frac12;(700)(1 &minus; 0.0625)<i>v</i><sub>2</sub><sup>2</sup> = 328.125<i>v</i><sub>2</sub><sup>2</sup></span><br><span class=\"sym\">1200 = 328.125<i>v</i><sub>2</sub><sup>2</sup> &rArr; <i>v</i><sub>2</sub> = 1.912 m/s</span><br><span class=\"sym\"><i>Q</i><sub>2</sub> = &pi;(0.0120)<sup>2</sup>(1.912) = 8.65&times;10<sup>&minus;4</sup> m<sup>3</sup>/s</span>" },
+          { type: "slide", q: "[Numerical 5 Slides 35–36] น้ำไหลผ่านท่อจากจุดล่าง (<i>P</i><sub>1</sub> = 1.75&times;10<sup>4</sup> Pa, <i>d</i><sub>1</sub> = 6.00 cm) ขึ้นไปยังจุดสูงกว่า 0.250 m (<i>P</i><sub>2</sub> = 1.20&times;10<sup>4</sup> Pa, <i>d</i><sub>2</sub> = 3.00 cm) จงหา (a) <i>v</i><sub>1</sub> (b) <i>v</i><sub>2</sub> และ (c) อัตราไหลเชิงปริมาตร", ans: "(a) 0.637 m/s (b) 2.55 m/s (c) 1.80 × 10⁻³ m³/s", sol: "ความต่อเนื่อง: <span class=\"sym\"><i>v</i><sub>1</sub> = (<i>d</i><sub>2</sub>/<i>d</i><sub>1</sub>)<sup>2</sup><i>v</i><sub>2</sub> = (3/6)<sup>2</sup><i>v</i><sub>2</sub> = 0.25<i>v</i><sub>2</sub></span><br>แบร์นูลลี: <span class=\"sym\">1.75&times;10<sup>4</sup> + &frac12;(1000)(0.25<i>v</i><sub>2</sub>)<sup>2</sup> + 0 = 1.20&times;10<sup>4</sup> + &frac12;(1000)<i>v</i><sub>2</sub><sup>2</sup> + 1000(9.81)(0.250)</span><br><span class=\"sym\">5500 &minus; 2452.5 = 500(1 &minus; 0.0625)<i>v</i><sub>2</sub><sup>2</sup> &rArr; 3047.5 = 468.75<i>v</i><sub>2</sub><sup>2</sup> &rArr; <i>v</i><sub>2</sub> = 2.550 m/s</span><br><span class=\"sym\"><i>v</i><sub>1</sub> = 0.25(2.550) = 0.637 m/s</span>; <span class=\"sym\"><i>Q</i> = &pi;(0.015)<sup>2</sup>(2.550) = 1.80&times;10<sup>&minus;3</sup> m<sup>3</sup>/s</span>" },
+          { type: "extra", q: "ถังทรงกระบอกรัศมี 0.50 m สูง 2.00 m บรรจุน้ำเต็มถัง (<i>ρ</i> = 1000 kg/m<sup>3</sup>) จงหาปริมาตรและมวลของน้ำในถัง", ans: "V = 1.571 m³, m = 1571 kg", sol: "ปริมาตรทรงกระบอก <span class=\"sym\"><i>V</i> = &pi;<i>r</i><sup>2</sup><i>h</i> = &pi;(0.50)<sup>2</sup>(2.00) = 1.5708 m<sup>3</sup></span><br>มวล <span class=\"sym\"><i>m</i> = <i>ρV</i> = 1000 &times; 1.5708 = 1570.8 kg &approx; 1571 kg</span>" },
+          { type: "extra", q: "หน้าต่างเรือดำน้ำทรงกลมรัศมี 0.15 m อยู่ลึก 120 m ใต้น้ำทะเล (<i>ρ</i> = 1025 kg/m<sup>3</sup>) โดยภายในเรือรักษาความดันไว้ที่ <i>P</i><sub>0</sub> จงหาความดันเกจและแรงสุทธิที่กระทำต่อหน้าต่าง", ans: "ΔP = 1.207 MPa, F_net = 85.3 kN", sol: "ความดันภายนอก <span class=\"sym\"><i>P</i> = <i>P</i><sub>0</sub> + <i>ρgh</i></span> ดังนั้นผลต่างความดัน <span class=\"sym\">&Delta;<i>P</i> = <i>ρgh</i> = 1025 &times; 9.81 &times; 120 = 1.2066&times;10<sup>6</sup> Pa</span><br>พื้นที่หน้าต่าง <span class=\"sym\"><i>A</i> = &pi;(0.15)<sup>2</sup> = 0.07069 m<sup>2</sup></span><br>แรงสุทธิ <span class=\"sym\"><i>F</i> = &Delta;<i>P</i> &times; <i>A</i> = 1.2066&times;10<sup>6</sup> &times; 0.07069 = 85,292 N = 85.3 kN</span>" },
+          { type: "extra", q: "บารอมิเตอร์ปรอท (<i>ρ</i><sub>Hg</sub> = 13,600 kg/m<sup>3</sup>) บนยอดเขาอ่านความสูงลำปรอทได้ 650 mm จงหาความดันบรรยากาศบนยอดเขาในหน่วย Pa และ atm", ans: "86.72 kPa (0.856 atm)", sol: "บารอมิเตอร์วัดความดันสัมบูรณ์ตรงจาก <span class=\"sym\"><i>P</i><sub>0</sub> = <i>ρ</i><sub>Hg</sub><i>gh</i></span><br><span class=\"sym\"><i>P</i><sub>0</sub> = 13,600 &times; 9.81 &times; 0.650 = 86,720 Pa = 86.72 kPa</span><br>แปลงเป็นบรรยากาศ: <span class=\"sym\">86,720 / 101,325 = 0.856 atm</span>" },
+          { type: "extra", q: "มาโนมิเตอร์ปรอทปลายเปิด (<i>ρ</i><sub>Hg</sub> = 13,600 kg/m<sup>3</sup>) ต่อกับถังแก๊ส พบระดับปรอทฝั่งเปิดสูงกว่าฝั่งถัง 18.0 cm กำหนด <i>P</i><sub>0</sub> = 1.013&times;10<sup>5</sup> Pa จงหาความดันเกจและความดันสัมบูรณ์ของแก๊ส", ans: "P_g = 24.01 kPa, P = 125.3 kPa", sol: "ความดันเกจ <span class=\"sym\"><i>P</i><sub>g</sub> = <i>ρgh</i> = 13,600 &times; 9.81 &times; 0.180 = 24,015 Pa = 24.01 kPa</span><br>ความดันสัมบูรณ์ <span class=\"sym\"><i>P</i> = <i>P</i><sub>0</sub> + <i>P</i><sub>g</sub> = 101,300 + 24,015 = 125,315 Pa &approx; 125.3 kPa</span>" },
+          { type: "extra", q: "เครื่องอัดไฮดรอลิกลูกสูบเล็ก <i>A</i><sub>i</sub> = 4.00 cm<sup>2</sup> ลูกสูบใหญ่ <i>A</i><sub>o</sub> = 120 cm<sup>2</sup> ออกแรงกด <i>F</i><sub>i</sub> = 180 N เป็นระยะทาง <i>d</i><sub>i</sub> = 0.40 m จงหาแรงยก <i>F</i><sub>o</sub> ระยะยก <i>d</i><sub>o</sub> และงานที่ทำ", ans: "F_o = 5400 N, d_o = 1.33 cm, W = 72.0 J", sol: "<span class=\"sym\"><i>F</i><sub>o</sub> = <i>F</i><sub>i</sub>(<i>A</i><sub>o</sub>/<i>A</i><sub>i</sub>) = 180 &times; (120/4.00) = 5400 N</span><br>ปริมาตรเท่ากัน <span class=\"sym\"><i>d</i><sub>o</sub> = <i>d</i><sub>i</sub>(<i>A</i><sub>i</sub>/<i>A</i><sub>o</sub>) = 0.40 &times; (4/120) = 0.01333 m = 1.33 cm</span><br>งานอนุรักษ์ <span class=\"sym\"><i>W</i> = <i>F</i><sub>i</sub><i>d</i><sub>i</sub> = 180 &times; 0.40 = 72.0 J</span> (ตรวจ: <span class=\"sym\">5400 &times; 0.01333 = 72.0 J</span>)" },
+          { type: "extra", q: "ภูเขาน้ำแข็ง (<i>ρ</i><sub>ice</sub> = 917 kg/m<sup>3</sup>) ลอยในน้ำทะเล (<i>ρ</i><sub>sea</sub> = 1025 kg/m<sup>3</sup>) ปริมาตรภูเขาน้ำแข็งจมอยู่ใต้น้ำคิดเป็นร้อยละเท่าใด และโผล่พ้นน้ำร้อยละเท่าใด?", ans: "จม 89.5%, โผล่ 10.5%", sol: "สัดส่วนปริมาตรที่จม <span class=\"sym\"><i>V</i><sub>disp</sub>/<i>V</i><sub>ice</sub> = <i>ρ</i><sub>ice</sub>/<i>ρ</i><sub>sea</sub> = 917/1025 = 0.8946 = 89.46%</span><br>ส่วนที่โผล่พ้นน้ำ = <span class=\"sym\">100% &minus; 89.46% = 10.54%</span>" },
+          { type: "extra", q: "แท่งโลหะชั่งในอากาศหนัก 49.05 N แต่เมื่อหย่อนให้จมมิดในน้ำชั่งได้ 42.18 N จงหาปริมาตรของแท่งโลหะและความหนาแน่นของโลหะนี้", ans: "V = 7.00 × 10⁻⁴ m³, ρ = 7140 kg/m³", sol: "แรงลอยตัว <span class=\"sym\"><i>F</i><sub>B</sub> = <i>W</i><sub>air</sub> &minus; <i>W</i><sub>app</sub> = 49.05 &minus; 42.18 = 6.87 N</span><br>ปริมาตร <span class=\"sym\"><i>V</i> = <i>F</i><sub>B</sub>/(<i>ρ</i><sub>w</sub><i>g</i>) = 6.87 / (1000 &times; 9.81) = 7.003&times;10<sup>&minus;4</sup> m<sup>3</sup></span><br>มวล <span class=\"sym\"><i>m</i> = 49.05 / 9.81 = 5.00 kg &rArr; <i>ρ</i> = 5.00 / 7.003&times;10<sup>&minus;4</sup> = 7140 kg/m<sup>3</sup></span>" },
+          { type: "extra", q: "แพไม้มวล 200 kg มีปริมาตรรวม 0.80 m<sup>3</sup> ลอยในน้ำจืด จะสามารถบรรทุกสัมภาระเพิ่มได้สูงสุดกี่กิโลกรัมก่อนที่แพจะเริ่มจมมิด?", ans: "600 kg", sol: "แรงลอยตัวสูงสุดเมื่อแพจมมิดคือ <span class=\"sym\"><i>F</i><sub>B,max</sub> = <i>ρ</i><sub>w</sub><i>V</i><sub>raft</sub><i>g</i> = (1000)(0.80)<i>g</i> = 800<i>g</i></span><br>เทียบเท่ามวลรวมสูงสุด 800 kg จึงบรรทุกเพิ่มได้ <span class=\"sym\"><i>m</i><sub>load</sub> = 800 &minus; 200 = 600 kg</span>" },
+          { type: "extra", q: "ท่อน้ำเส้นผ่านศูนย์กลาง <i>d</i><sub>1</sub> = 10.0 cm น้ำไหลด้วยความเร็ว <i>v</i><sub>1</sub> = 1.20 m/s แล้วแยกออกเป็นท่อย่อยเหมือนกัน 3 ท่อ ขนาด <i>d</i><sub>2</sub> = 4.00 cm จงหาอัตราไหลเชิงปริมาตร อัตราไหลเชิงมวล และความเร็วในท่อย่อย", ans: "R_V = 9.42×10⁻³ m³/s, R_m = 9.42 kg/s, v₂ = 2.50 m/s", sol: "<span class=\"sym\"><i>R</i><sub>V</sub> = <i>A</i><sub>1</sub><i>v</i><sub>1</sub> = &pi;(0.050)<sup>2</sup>(1.20) = 9.425&times;10<sup>&minus;3</sup> m<sup>3</sup>/s</span><br><span class=\"sym\"><i>R</i><sub>m</sub> = <i>ρR</i><sub>V</sub> = 1000 &times; 9.425&times;10<sup>&minus;3</sup> = 9.42 kg/s</span><br>แบ่ง 3 ท่อ: <span class=\"sym\"><i>A</i><sub>1</sub><i>v</i><sub>1</sub> = 3<i>A</i><sub>2</sub><i>v</i><sub>2</sub> &rArr; <i>v</i><sub>2</sub> = (<i>d</i><sub>1</sub><sup>2</sup> <i>v</i><sub>1</sub>)/(3<i>d</i><sub>2</sub><sup>2</sup>) = (100 &times; 1.20)/(3 &times; 16) = 2.50 m/s</span>" },
+          { type: "extra", q: "ถังเปิดมีน้ำลึกเหนือรูเจาะ <i>h</i> = 5.00 m รูเจาะขนาดเส้นผ่านศูนย์กลาง 2.00 cm อยู่สูงจากพื้น 1.50 m จงหาความเร็วพุ่งออก อัตราไหล และระยะตกไกลสุดในแนวราบ", ans: "v = 9.90 m/s, R_V = 3.11×10⁻³ m³/s, x = 5.48 m", sol: "ทอร์ริเชลลี: <span class=\"sym\"><i>v</i> = &radic;(2<i>gh</i>) = &radic;(2 &times; 9.81 &times; 5.00) = 9.905 m/s</span><br><span class=\"sym\"><i>R</i><sub>V</sub> = &pi;(0.010)<sup>2</sup>(9.905) = 3.11&times;10<sup>&minus;3</sup> m<sup>3</sup>/s</span><br>เวลาตก <span class=\"sym\"><i>t</i> = &radic;(2<i>y</i>/<i>g</i>) = &radic;(2 &times; 1.50 / 9.81) = 0.553 s</span><br>ระยะตก <span class=\"sym\"><i>x</i> = <i>vt</i> = 9.905 &times; 0.553 = 5.48 m</span>" },
+          { type: "extra", q: "ถังปิดบรรจุน้ำสูงเหนือรูรั่วด้านล่าง <i>h</i> = 2.00 m เหนือผิวน้ำอัดแก๊สความดันเกจ <i>P</i><sub>g</sub> = 1.50&times;10<sup>5</sup> Pa จงหาอัตราเร็วน้ำพุ่งออกจากรู", ans: "18.4 m/s", sol: "เทียบผิวน้ำในถัง (<span class=\"sym\"><i>P</i><sub>1</sub> = <i>P</i><sub>0</sub> + <i>P</i><sub>g</sub>, <i>v</i><sub>1</sub> &approx; 0, <i>y</i><sub>1</sub> = <i>h</i></span>) กับปากท่อ (<span class=\"sym\"><i>P</i><sub>2</sub> = <i>P</i><sub>0</sub>, <i>y</i><sub>2</sub> = 0</span>):<br><span class=\"sym\"><i>P</i><sub>g</sub> + <i>ρgh</i> = &frac12;<i>ρv</i><sub>2</sub><sup>2</sup> &rArr; <i>v</i><sub>2</sub> = &radic;[2(<i>P</i><sub>g</sub>/<i>ρ</i> + <i>gh</i>)] = &radic;[2(150 + 19.62)] = 18.42 m/s</span>" },
+          { type: "extra", q: "ปีกเครื่องบินพื้นที่ 25.0 m<sup>2</sup> อากาศไหลผ่านผิวบนเร็ว 75.0 m/s และผิวล่าง 60.0 m/s (<i>ρ</i><sub>air</sub> = 1.29 kg/m<sup>3</sup>) จงหาผลต่างความดันและแรงยกปีกเครื่องบินโดยประมาณ", ans: "ΔP = 1306 Pa, F_lift = 32.7 kN", sol: "ละทิ้งความแตกต่างความสูง <span class=\"sym\">&Delta;<i>y</i> &approx; 0</span>:<br><span class=\"sym\"><i>P</i><sub>bot</sub> &minus; <i>P</i><sub>top</sub> = &frac12;<i>ρ</i>(<i>v</i><sub>top</sub><sup>2</sup> &minus; <i>v</i><sub>bot</sub><sup>2</sup>) = 0.5(1.29)(75.0<sup>2</sup> &minus; 60.0<sup>2</sup>) = 0.645(2025) = 1306.1 Pa</span><br>แรงยก <span class=\"sym\"><i>F</i> = &Delta;<i>P</i> &times; <i>A</i> = 1306.1 &times; 25.0 = 32,653 N &approx; 32.7 kN</span>" },
+          { type: "extra", q: "มาตรวัดเวนทูรีแนวระดับใช้กับน้ำ (<i>ρ</i><sub>w</sub> = 1000 kg/m<sup>3</sup>) ท่อใหญ่ <i>d</i><sub>1</sub> = 8.00 cm คอคอด <i>d</i><sub>2</sub> = 4.00 cm ต่อกับมาโนมิเตอร์ปรอท (<i>ρ</i><sub>Hg</sub> = 13,600 kg/m<sup>3</sup>) วัดผลต่างความสูงปรอทได้ <i>h</i> = 12.0 cm จงหาอัตราเร็ว <i>v</i><sub>2</sub> และอัตราไหล <i>Q</i>", ans: "v₂ = 5.63 m/s, Q = 7.07 × 10⁻³ m³/s", sol: "เนื่องจากมีน้ำเติมเหนือลำปรอท ความดันแตกต่างคือ <span class=\"sym\"><i>P</i><sub>1</sub> &minus; <i>P</i><sub>2</sub> = (<i>ρ</i><sub>Hg</sub> &minus; <i>ρ</i><sub>w</sub>)<i>gh</i> = (13,600 &minus; 1000)(9.81)(0.120) = 14,832.7 Pa</span><br>ใช้สูตรคอคอด: <span class=\"sym\"><i>v</i><sub>2</sub> = &radic;[2(14,832.7) / (1000(1 &minus; (4/8)<sup>4</sup>))] = &radic;[29.665 / 0.9375] = 5.625 m/s</span><br><span class=\"sym\"><i>Q</i> = &pi;(0.020)<sup>2</sup>(5.625) = 7.07&times;10<sup>&minus;3</sup> m<sup>3</sup>/s</span>" },
+          { type: "extra", q: "น้ำไหลขึ้นในท่อขนาดสม่ำเสมอ <i>d</i> = 5.00 cm สูงขึ้น 4.00 m ด้วยอัตราเร็วคงที่ 3.00 m/s ออกสู่บรรยากาศที่ <i>P</i><sub>2</sub> = 1.013&times;10<sup>5</sup> Pa จงหาความดัน <i>P</i><sub>1</sub> ที่ปลายล่าง", ans: "140.5 kPa", sol: "เพราะท่อขนาดสม่ำเสมอ <span class=\"sym\"><i>A</i><sub>1</sub> = <i>A</i><sub>2</sub> &rArr; <i>v</i><sub>1</sub> = <i>v</i><sub>2</sub></span> พจน์พลังงานจลน์ <span class=\"sym\">&frac12;<i>ρv</i><sup>2</sup></span> ตัดกันทั้งสองข้าง<br>เหลือเพียง <span class=\"sym\"><i>P</i><sub>1</sub> = <i>P</i><sub>2</sub> + <i>ρg</i>(<i>y</i><sub>2</sub> &minus; <i>y</i><sub>1</sub>) = 1.013&times;10<sup>5</sup> + 1000(9.81)(4.00) = 140,540 Pa = 140.5 kPa</span>" },
+          { type: "extra", q: "[แนวคิด] เหตุใดเขื่อนจึงต้องออกแบบให้ฐานเขื่อนหนาและกว้างกว่าสันเขื่อนมาก?", ans: "เพราะความดันน้ำเพิ่มขึ้นตามความลึก (P = P₀ + ρgh)", sol: "ความดันเกจของน้ำแปรผันตรงกับความลึก <span class=\"sym\"><i>h</i></span> ที่ระดับฐานเขื่อนจึงมีความดันและแรงดันกระทำต่อพื้นที่สูงกว่าด้านบนมาก ผนังเขื่อนด้านล่างจึงต้องสร้างให้หนาและแข็งแรงกว่าด้านบนเพื่อรับแรงดันน้ำ" },
+          { type: "extra", q: "[แนวคิด] น้ำไหลออกจากก๊อกน้ำในแนวดิ่งแล้วลำน้ำเรียวเล็กลงเรื่อยๆ เมื่อตกลงด้านล่าง อธิบายด้วยหลักการใด?", ans: "สมการแบร์นูลลี (หรือการตกอิสระ) และสมการความต่อเนื่อง", sol: "ขณะน้ำตกลง แรงโน้มถ่วงทำให้อัตราเร็ว <span class=\"sym\"><i>v</i></span> เพิ่มขึ้น (<span class=\"sym\"><i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>gh</i></span>) เมื่ออัตราไหล <span class=\"sym\"><i>R</i><sub>V</sub> = <i>Av</i></span> คงที่ พื้นที่หน้าตัด <span class=\"sym\"><i>A</i></span> จึงต้องลดลงตาม <span class=\"sym\"><i>A</i> = <i>R</i><sub>V</sub>/<i>v</i></span>" },
+          { type: "extra", q: "[แนวคิด] ทำไมเมื่อปล่อยก้อนน้ำแข็งลอยในแก้วน้ำที่ปริ่มขอบ เมื่อน้ำแข็งละลายหมด น้ำจึงไม่ล้นแก้ว?", ans: "ปริมาตรน้ำที่ได้จากการละลายเท่ากับปริมาตรส่วนที่จมพอดี", sol: "น้ำหนักน้ำแข็งเท่ากับแรงลอยตัว <span class=\"sym\"><i>m</i><sub>ice</sub><i>g</i> = <i>ρ</i><sub>w</sub><i>gV</i><sub>disp</sub></span> เมื่อน้ำแข็งละลายเป็นน้ำมวลเท่าเดิม จะได้ปริมาตร <span class=\"sym\"><i>V</i><sub>melted</sub> = <i>m</i><sub>ice</sub>/<i>ρ</i><sub>w</sub> = <i>V</i><sub>disp</sub></span> ซึ่งพอดีกับช่องว่างที่ก้อนน้ำแข็งเคยจมแทนที่ไว้" }
+        ]
+      },
+
+      2: {
+        title: "Week 2 (สัปดาห์ที่ 10): Thermodynamics I — Temperature, Energy, and the First Law",
+        subtitle: "เทอร์โมไดนามิกส์ 1: ระบบและการขยายตัว สเกลเคลวิน กฎข้อที่ 0 ความจุความร้อน-ความร้อนแฝง งานบนเส้นโค้ง P-V และกฎข้อที่ 1",
+        theory: [
+          {
+            head: "1. ระบบ สิ่งแวดล้อม ขอบเขต และประเภทของระบบ",
+            body: `<ul>
+              <li><strong>ระบบ (System)</strong>: ส่วนของเอกภพที่เลือกศึกษา; <strong>สิ่งแวดล้อม (Surroundings)</strong>: ทุกสิ่งนอกระบบ; <strong>ขอบเขต (Boundary)</strong>: ผิวจริงหรือสมมติที่กั้นระหว่างระบบกับสิ่งแวดล้อม</li>
+              <li><strong>ประเภทของระบบ (Slide 8):</strong>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>ประเภทระบบ</th><th>มวลข้ามขอบเขต?</th><th>พลังงานข้ามขอบเขต?</th><th>ตัวอย่างในสไลด์</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Open (ระบบเปิด)</strong></td><td>ได้ (Yes)</td><td>ได้ (Yes)</td><td>Operating turbine</td></tr>
+                    <tr><td><strong>Closed (ระบบปิด)</strong></td><td>ไม่ได้ (No)</td><td>เป็นไปได้ (Possibly)</td><td>Sealed piston-cylinder</td></tr>
+                    <tr><td><strong>Isolated (ระบบโดดเดี่ยว)</strong></td><td>ไม่ได้ (No)</td><td>ไม่ได้ (No)</td><td>Ideal insulated vessel (อุดมคติ)</td></tr>
+                  </tbody>
+                </table></div>
+              </li>
+            </ul>`
+          },
+          {
+            head: "2. สถานะทางอุณหพลศาสตร์ สมดุล และปริมาณสถานะ vs เส้นทาง",
+            body: `<ul>
+              <li><strong>ตัวแปรสถานะ (State quantities)</strong>: <span class="sym"><i>P</i></span> (ความดัน), <span class="sym"><i>V</i></span> (ปริมาตร), <span class="sym"><i>T</i></span> (อุณหภูมิ), <span class="sym"><i>U</i></span> (พลังงานภายในระดับจุลภาค) — การเปลี่ยนแปลงขึ้นอยู่กับ<strong>จุดเริ่มต้นและจุดสุดท้ายเท่านั้น</strong></li>
+              <li><strong>ปริมาณเส้นทาง (Path quantities)</strong>: <span class="sym"><i>Q</i></span> (การถ่ายโอนพลังงานจากความต่างอุณหภูมิ) และ <span class="sym"><i>W</i></span> (การถ่ายโอนพลังงานเชิงกล) — ค่าขึ้นอยู่กับเส้นทางกระบวนการ</li>
+              <li><strong>นิยามสำคัญ</strong>: <em>ระบบมีพลังงานภายใน (<span class="sym"><i>U</i></span>) ระบบไม่ได้บรรจุความร้อน (<span class="sym"><i>Q</i></span>) ไว้ภายใน</em></li>
+              <li><strong>กระบวนการกึ่งสถิต (Quasi-static process)</strong>: เปลี่ยนแปลงช้าพอให้ระบบใกล้เคียงสมดุลตลอดเวลา จึงเขียนเป็นเส้นทางบนแผนภาพ <span class="sym"><i>P</i>-<i>V</i></span> ได้ (การขยายตัวอิสระแบบฉับพลัน<strong>ไม่ใช่</strong>กึ่งสถิต)</li>
+            </ul>`
+          },
+          {
+            head: "3. การขยายตัวจากความร้อน สเกลเคลวิน และกฎข้อที่ศูนย์",
+            body: `<ul>
+              <li><strong>การขยายตัวทางความร้อน</strong>: อุณหภูมิสูงขึ้นทำให้อะตอมสั่นแรงขึ้นและดันตัวห่างออกจากกัน (<span class="sym">&Delta;<i>L</i> = &alpha;<i>L</i><sub>i</sub>&Delta;<i>T</i></span>, <span class="sym">&Delta;<i>V</i> = &beta;<i>V</i><sub>i</sub>&Delta;<i>T</i></span> โดย <span class="sym">&beta; &approx; 3&alpha;</span>)</li>
+              <li><strong>เทอร์โมมิเตอร์แก๊สปริมาตรคงที่</strong>: สำหรับแก๊สเจือจางที่ปริมาตรคงที่ <span class="sym"><i>P</i> &prop; <i>T</i><sub>K</sub></span> เมื่อลากเส้นกราฟย้อนกลับทุกชนิดตัดแกนนอนที่จุดเดียวกันคือ <span class="sym">&minus;273.15 &deg;C = 0 K</span> (ศูนย์สัมบูรณ์; แก๊สจริงจะควบแน่นก่อนถึง 0 K)</li>
+              <li><strong>กฎข้อที่ศูนย์ (Zeroth Law)</strong>: ถ้าระบบ A สมดุลความร้อนกับระบบ C และระบบ B สมดุลความร้อนกับระบบ C แล้ว A กับ B ย่อมสมดุลความร้อนกัน (<span class="sym"><i>T</i><sub>A</sub> = <i>T</i><sub>B</sub></span>) โดย<strong>ไม่จำเป็นต้องมีมวลเท่ากันหรือเป็นวัสดุชนิดเดียวกัน</strong> และอุณหภูมิเท่ากันไม่ได้แปลว่าพลังงานภายใน <span class="sym"><i>U</i></span> เท่ากัน</li>
+            </ul>`
+          },
+          {
+            head: "4. ความจุความร้อน ความร้อนจำเพาะ และความร้อนแฝง",
+            body: `<ul>
+              <li><strong>ความร้อนจำเพาะ (<span class="sym"><i>c</i></span>)</strong>: สารที่มีค่า <span class="sym"><i>c</i></span> สูงจะมี <span class="sym">&Delta;<i>T</i></span> เล็กกว่าเมื่อได้รับ <span class="sym"><i>Q</i></span> และมวลเท่ากัน</li>
+              <li><strong>การเปลี่ยนสถานะ (Phase Change)</strong>: เกิดขึ้นที่<strong>อุณหภูมิคงที่</strong> โดยใช้ความร้อนแฝงของการหลอมเหลว (<span class="sym"><i>L</i><sub>f</sub></span>) และกลายเป็นไอ (<span class="sym"><i>L</i><sub>v</sub></span>)</li>
+              <li><strong>ตารางค่าคงที่จากสไลด์ (Slides 11, 19, 20):</strong>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>วัสดุ / สาร</th><th>&alpha; [10<sup>&minus;6</sup> K<sup>&minus;1</sup>]</th><th><i>c</i> [J/(kg&middot;K)]</th><th><i>L</i><sub>f</sub> [kJ/kg]</th><th><i>L</i><sub>v</sub> [kJ/kg]</th></tr></thead>
+                  <tbody>
+                    <tr><td>Copper (ทองแดง)</td><td>17</td><td>387</td><td>134</td><td>5060</td></tr>
+                    <tr><td>Aluminum (อะลูมิเนียม)</td><td>24</td><td>900</td><td>&mdash;</td><td>&mdash;</td></tr>
+                    <tr><td>Iron (เหล็ก) / Steel</td><td>&mdash; / 11</td><td>448 / &mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                    <tr><td>Water / Ice / Steam*</td><td>&mdash;</td><td>4186 / 2090 / 2010*</td><td>333</td><td>2260</td></tr>
+                    <tr><td>Ethanol / Nitrogen</td><td>&mdash;</td><td>&mdash;</td><td>104 / 25.5</td><td>854 / 201</td></tr>
+                    <tr><td>Concrete / Glass / Invar</td><td>12 / 9 / 0.9</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                  </tbody>
+                </table></div>
+                <small>*ค่า <span class="sym"><i>c</i><sub>steam</sub> = 2010 J/(kg&middot;K)</span> คำนวณย้อนกลับจากตัวอย่าง Slide 21</small>
+              </li>
+            </ul>`
+          },
+          {
+            head: "5. การทดลองของจูล งานขอบเขต และกฎข้อที่หนึ่งของเทอร์โมไดนามิกส์",
+            body: `<ul>
+              <li><strong>การทดลองของจูล (Joule's Experiment)</strong>: การเพิ่มอุณหภูมิ <span class="sym"><i>T</i><sub>1</sub> &rarr; <i>T</i><sub>2</sub></span> ทำได้ทั้งผ่านความร้อน (<span class="sym"><i>Q</i> &gt; 0</span>) และงาน (<span class="sym"><i>W</i><sub>on</sub> &gt; 0</span>) ยืนยันว่าทั้งสองเป็นกลไกถ่ายโอนพลังงาน</li>
+              <li><strong>งานขอบเขต (<span class="sym"><i>W</i><sub>by</sub></span>)</strong>: เท่ากับพื้นที่ใต้เส้นกราฟกึ่งสถิตบนแผนภาพ <span class="sym"><i>P</i>-<i>V</i></span> ขยายตัวได้ <span class="sym"><i>W</i> &gt; 0</span>, อัดตัวได้ <span class="sym"><i>W</i> &lt; 0</span>, ปริมาตรคงที่ได้ <span class="sym"><i>W</i> = 0</span></li>
+              <li><strong>กฎข้อที่หนึ่งและกระบวนการมาตรฐาน (Slide 30):</strong>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>กระบวนการ</th><th>เงื่อนไขคงที่</th><th>ผลสืบเนื่องในกฎข้อที่ 1</th></tr></thead>
+                  <tbody>
+                    <tr><td>Isochoric</td><td><span class="sym"><i>V</i> = const</span></td><td><span class="sym"><i>W</i> = 0</span> (<span class="sym">&Delta;<i>U</i> = <i>Q</i></span>)</td></tr>
+                    <tr><td>Isobaric</td><td><span class="sym"><i>P</i> = const</span></td><td><span class="sym"><i>W</i> = <i>P</i>&Delta;<i>V</i></span></td></tr>
+                    <tr><td>Adiabatic</td><td><span class="sym"><i>Q</i> = 0</span></td><td><span class="sym">&Delta;<i>U</i> = &minus;<i>W</i></span></td></tr>
+                    <tr><td>Cyclic</td><td>สถานะสุดท้าย = เริ่มต้น</td><td><span class="sym">&Delta;<i>U</i> = 0</span> (<span class="sym"><i>Q</i> = <i>W</i></span>)</td></tr>
+                    <tr><td>Free expansion</td><td><span class="sym"><i>P</i><sub>ext</sub> = 0</span> (สุญญากาศ)</td><td><span class="sym"><i>W</i> = 0</span> (และถ้าหุ้มฉนวน <span class="sym"><i>Q</i> = 0 &rArr; &Delta;<i>U</i> = 0</span>)</td></tr>
+                    <tr><td>Isothermal</td><td><span class="sym"><i>T</i> = const</span></td><td><span class="sym"><i>Q</i>, <i>W</i></span> ไม่จำเป็นต้องเป็น 0, <span class="sym"><i>U</i></span> คงที่ (แก๊สอุดมคติ)</td></tr>
+                  </tbody>
+                </table></div>
+              </li>
+            </ul>`
+          }
+        ],
+        formulas: [
+          {
+            name: "การขยายตัวเชิงเส้นและเชิงปริมาตร",
+            tag: "slide",
+            math: eq('<mi>Δ</mi><mi>L</mi><mo>=</mo><mi>α</mi><msub><mi>L</mi><mi>i</mi></msub><mi>Δ</mi><mi>T</mi><mspace width="2em"/><mi>Δ</mi><mi>V</mi><mo>=</mo><mi>β</mi><msub><mi>V</mi><mi>i</mi></msub><mi>Δ</mi><mi>T</mi><mo>,</mo><mspace width="0.8em"/><mi>β</mi><mo>≈</mo><mn>3</mn><mi>α</mi>'),
+            desc: "<span class=\"sym\">&alpha;</span> มีหน่วยเป็น <span class=\"sym\">K<sup>&minus;1</sup></span> หรือ <span class=\"sym\">(&deg;C)<sup>&minus;1</sup></span>",
+            tip: "เพราะเป็น <span class=\"sym\">&Delta;<i>T</i></span> ใช้หน่วย <span class=\"sym\">&deg;C</span> ลบกันได้ตรงๆ ไม่ต้องบวก 273.15"
+          },
+          {
+            name: "เทอร์โมมิเตอร์ การเทียบสเกล และสเกลเคลวิน",
+            tag: "slide",
+            math: eq('<mi>T</mi><mo>=</mo><msub><mi>T</mi><mn>1</mn></msub><mo>+</mo><mfrac><mrow><mi>h</mi><mo>−</mo><msub><mi>h</mi><mn>1</mn></msub></mrow><mrow><msub><mi>h</mi><mn>2</mn></msub><mo>−</mo><msub><mi>h</mi><mn>1</mn></msub></mrow></mfrac><mo>(</mo><msub><mi>T</mi><mn>2</mn></msub><mo>−</mo><msub><mi>T</mi><mn>1</mn></msub><mo>)</mo><mspace width="1.6em"/><mfrac><msub><mi>P</mi><mn>1</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>T</mi><mn>2</mn></msub></mfrac><mspace width="1.6em"/><msub><mi>T</mi><mtext>K</mtext></msub><mo>=</mo><msub><mi>T</mi><mtext>°C</mtext></msub><mo>+</mo><mn>273.15</mn>'),
+            desc: "จุดศูนย์สัมบูรณ์ <span class=\"sym\">0 K = &minus;273.15 &deg;C</span> และ <span class=\"sym\">&Delta;<i>T</i><sub>K</sub> = &Delta;<i>T</i><sub>&deg;C</sub></span>",
+            tip: "ในสมการอัตราส่วน <span class=\"sym\"><i>P</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>P</i><sub>2</sub>/<i>T</i><sub>2</sub></span> <strong>ต้องใช้เคลวินเท่านั้น</strong> เช่น 40&deg;C ไม่ใช่สองเท่าของ 20&deg;C (<span class=\"sym\">313.15/293.15 &approx; 1.068</span>)"
+          },
+          {
+            name: "ความร้อนจากการเปลี่ยนอุณหภูมิและเปลี่ยนสถานะ",
+            tag: "slide",
+            math: eq('<mi>Q</mi><mo>=</mo><mi>C</mi><mi>Δ</mi><mi>T</mi><mspace width="1.8em"/><mi>Q</mi><mo>=</mo><mi>m</mi><mi>c</mi><mi>Δ</mi><mi>T</mi><mspace width="1.8em"/><mi>Q</mi><mo>=</mo><mi>m</mi><mi>L</mi>'),
+            desc: "<span class=\"sym\"><i>C</i> [J/K]</span>, <span class=\"sym\"><i>c</i> [J/(kg&middot;K)]</span>, <span class=\"sym\"><i>L</i></span> ในตาราง Slide 20 ให้หน่วยเป็น <span class=\"sym\">kJ/kg</span>",
+            tip: "จุดผิดพลาดอันดับ 1: ลืมคูณ <span class=\"sym\">10<sup>3</sup></span> แปลง <span class=\"sym\"><i>L</i></span> จาก <span class=\"sym\">kJ/kg</span> เป็น <span class=\"sym\">J/kg</span> และลืมแปลงมวล <span class=\"sym\">g &rarr; kg</span>"
+          },
+          {
+            name: "งานขอบเขต (Boundary Work) และกฎข้อที่หนึ่ง",
+            tag: "slide",
+            math: eq('<mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><msub><mi>V</mi><mi>i</mi></msub><msub><mi>V</mi><mi>f</mi></msub></msubsup><mi>P</mi><mspace width="0.2em"/><mi>d</mi><mi>V</mi><mspace width="1.5em"/><msub><mi>W</mi><mtext>const P</mtext></msub><mo>=</mo><mi>P</mi><mi>Δ</mi><mi>V</mi><mspace width="1.5em"/><mi>Δ</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>−</mo><msub><mi>W</mi><mtext>by</mtext></msub><mo>=</mo><mi>Q</mi><mo>+</mo><msub><mi>W</mi><mtext>on</mtext></msub>'),
+            desc: "ในวิชานี้ <span class=\"sym\"><i>W</i></span> หมายถึง <span class=\"sym\"><i>W</i><sub>by</sub> = &minus;<i>W</i><sub>on</sub></span>; <span class=\"sym\"><i>Q</i> &gt; 0</span> เมื่อความร้อนเข้าระบบ",
+            tip: "เช็กคำถามให้ดี: โจทย์ถาม 'work done <strong>by</strong> the gas' (<span class=\"sym\"><i>W</i><sub>by</sub></span>) หรือ 'work done <strong>on</strong> the gas' (<span class=\"sym\"><i>W</i><sub>on</sub> = &minus;<i>W</i><sub>by</sub></span>) ดังตัวอย่าง Slide 33"
+          },
+          {
+            name: "สูตรประยุกต์: งานอุณหภูมิคงที่ (Isothermal) และสมดุลแคลอริเมตรี",
+            tag: "applied",
+            math: eq('<msub><mi>W</mi><mtext>by,iso</mtext></msub><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mi>f</mi></msub><msub><mi>V</mi><mi>i</mi></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mi>Q</mi><mspace width="1.8em"/><mo>∑</mo><msub><mi>Q</mi><mtext>gained</mtext></msub><mo>=</mo><mo>∑</mo><msub><mi>Q</mi><mtext>lost</mtext></msub>'),
+            desc: "ใช้ <span class=\"sym\"><i>R</i> = 8.314 J/(mol&middot;K)</span> และ <span class=\"sym\"><i>T</i></span> ในหน่วย K เสมอ (จาก Slide 33: <span class=\"sym\">&Delta;<i>U</i> = 0</span> สำหรับแก๊สอุดมคติที่ <span class=\"sym\"><i>T</i></span> คงที่)",
+            tip: "ห้ามใช้สูตร <span class=\"sym\"><i>nRT</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>)</span> กับโจทย์ความดันคงที่ (ดังความผิดพลาดในลายมือ Slide 43)"
+          }
+        ],
+        problems: [
+          { type: "slide", q: "[Ex. Slide 12 / Prob 1 Slide 40] ลวดโทรศัพท์ทองแดงขึงตึงระหว่างเสาห่างกัน 35.0 m ที่ <i>T</i><sub>i</sub> = &minus;20.0 &deg;C ในฤดูร้อนที่ <i>T</i><sub>f</sub> = 35.0 &deg;C ลวดจะยาวขึ้นกี่เซนติเมตร? (<i>&alpha;</i><sub>Cu</sub> = 17.0&times;10<sup>&minus;6</sup> K<sup>&minus;1</sup>)", ans: "3.27 cm", sol: "<span class=\"sym\">&Delta;<i>T</i> = 35.0 &minus; (&minus;20.0) = 55.0 &deg;C = 55.0 K</span><br><span class=\"sym\">&Delta;<i>L</i> = &alpha;<i>L</i><sub>i</sub>&Delta;<i>T</i> = (17.0&times;10<sup>&minus;6</sup>)(35.0)(55.0) = 0.032725 m = 3.27 cm</span>" },
+          { type: "slide", q: "[Slide 8 Quick Classification] จงจำแนกประเภทของระบบ (Open, Closed หรือ Isolated): (a) แก้วกาแฟร้อนที่เปิดฝา (b) กระป๋องโลหะปิดผนึกที่กำลังถูกอุ่น (c) กระติกสุญญากาศ Dewar flask ในอุดมคติ", ans: "(a) Open (b) Closed (c) Isolated", sol: "(a) <strong>Open system:</strong> ทั้งมวล (ไอน้ำระเหย) และพลังงาน (ความร้อน) ข้ามขอบเขตได้<br>(b) <strong>Closed system:</strong> มวลข้ามไม่ได้เพราะปิดผนึก แต่พลังงานความร้อนข้ามผนังกระป๋องได้<br>(c) <strong>Isolated system:</strong> ในอุดมคติทั้งมวลและพลังงานไม่ข้ามขอบเขตเลย" },
+          { type: "slide", q: "[Slide 18 Zeroth Law] เทอร์โมมิเตอร์ C อ่านค่าได้ 25.0 &deg;C เมื่อสมดุลกับวัตถุ A และอ่านได้ 25.0 &deg;C เมื่อสมดุลกับวัตถุ B สรุปได้อย่างไรเกี่ยวกับ A และ B? ทั้งสองต้องมีมวลเท่ากันหรือเป็นวัสดุเดียวกันหรือไม่?", ans: "T_A = T_B (สมดุลความร้อนกัน); ไม่จำเป็นต้องมีมวลเท่ากันหรือเป็นวัสดุเดียวกัน", sol: "ตามกฎข้อที่ศูนย์ <span class=\"sym\"><i>T</i><sub>A</sub> = <i>T</i><sub>C</sub></span> และ <span class=\"sym\"><i>T</i><sub>B</sub> = <i>T</i><sub>C</sub></span> จึงได้ว่า <span class=\"sym\"><i>T</i><sub>A</sub> = <i>T</i><sub>B</sub></span> อุณหภูมิเป็นสมบัติเฉพาะจุดสมดุล ไม่ขึ้นกับมวล ชนิดวัสดุ หรือการเท่ากันของพลังงานภายใน <span class=\"sym\"><i>U</i></span>" },
+          { type: "slide", q: "[Ex. Slide 21] ต้องใช้พลังงานความร้อนเท่าใดในการเปลี่ยนก้อนน้ำแข็งมวล 40.0 g ที่อุณหภูมิ &minus;10.0 &deg;C ให้กลายเป็นไอน้ำที่อุณหภูมิ 110 &deg;C ทั้งหมด? (<i>c</i><sub>ice</sub> = 2090, <i>c</i><sub>w</sub> = 4186, <i>c</i><sub>steam</sub> = 2010 J/(kg&middot;K), <i>L</i><sub>f</sub> = 333 kJ/kg, <i>L</i><sub>v</sub> = 2260 kJ/kg)", ans: "122.1 kJ (≈ 122 kJ)", sol: "มวลแปลงเป็น <span class=\"sym\"><i>m</i> = 0.0400 kg</span> แบ่งเป็น 5 ขั้น:<br>1) น้ำแข็ง <span class=\"sym\">&minus;10&rarr;0&deg;C</span>: <span class=\"sym\"><i>Q</i><sub>1</sub> = 0.04(2090)(10) = 836 J</span><br>2) หลอมเหลวที่ <span class=\"sym\">0&deg;C</span>: <span class=\"sym\"><i>Q</i><sub>2</sub> = 0.04(333,000) = 13,320 J</span><br>3) น้ำ <span class=\"sym\">0&rarr;100&deg;C</span>: <span class=\"sym\"><i>Q</i><sub>3</sub> = 0.04(4186)(100) = 16,744 J</span><br>4) กลายเป็นไอที่ <span class=\"sym\">100&deg;C</span>: <span class=\"sym\"><i>Q</i><sub>4</sub> = 0.04(2,260,000) = 90,400 J</span><br>5) ไอน้ำ <span class=\"sym\">100&rarr;110&deg;C</span>: <span class=\"sym\"><i>Q</i><sub>5</sub> = 0.04(2010)(10) = 804 J</span><br>รวม <span class=\"sym\"><i>Q</i><sub>total</sub> = 836 + 13,320 + 16,744 + 90,400 + 804 = 122,104 J &approx; 122 kJ</span>" },
+          { type: "slide", q: "[Ex. Slide 23] แก๊สขยายตัวที่ความดันคงที่ <i>P</i> = 200 kPa จากปริมาตร 0.020 m<sup>3</sup> เป็น 0.035 m<sup>3</sup> จงหางานที่ระบบทำ <i>W</i><sub>by</sub>", ans: "3.0 kJ", sol: "กระบวนการ Isobaric: <span class=\"sym\"><i>W</i><sub>by</sub> = <i>P</i>(<i>V</i><sub>f</sub> &minus; <i>V</i><sub>i</sub>) = (200&times;10<sup>3</sup>)(0.035 &minus; 0.020) = 3000 J = 3.0 kJ</span>" },
+          { type: "slide", q: "[Ex. Slide 33] แก๊สอุดมคติ 1.0 mol ถูกรักษาอุณหภูมิไว้คงที่ 0.0 &deg;C ขณะขยายตัวจาก 3.0 L เป็น 10.0 L (a) มีงานกระทำต่อแก๊ส (work done on the gas) เท่าใด? (b) มีการถ่ายโอนความร้อนเท่าใด?", ans: "(a) W_on = -2.73 × 10³ J (หรือ W_by = +2.73 kJ) (b) Q = +2.73 × 10³ J", sol: "ที่อุณหภูมิคงที่ <span class=\"sym\"><i>T</i> = 273.15 K</span>:<br>(a) งานที่แก๊สทำ: <span class=\"sym\"><i>W</i><sub>by</sub> = <i>nRT</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) = (1.0)(8.314)(273.15) ln(10.0/3.0) = +2734 J</span> (ในสไลด์ใช้ 8.31 และ 273 ได้ <span class=\"sym\">2.7&times;10<sup>3</sup> J</span>)<br>ดังนั้นงานที่ทำ<strong>ต่อแก๊ส</strong>คือ <span class=\"sym\"><i>W</i><sub>on</sub> = &minus;<i>W</i><sub>by</sub> = &minus;2.73&times;10<sup>3</sup> J</span><br>(b) สำหรับแก๊สอุดมคติที่ <span class=\"sym\"><i>T</i></span> คงที่ <span class=\"sym\">&Delta;<i>U</i> = 0 &rArr; 0 = <i>Q</i> &minus; <i>W</i><sub>by</sub> &rArr; <i>Q</i> = +2.73&times;10<sup>3</sup> J</span> (ความร้อนเข้าระบบ)" },
+          { type: "slide", q: "[Conceptual 1 Slide 36] เทอร์โมมิเตอร์ปรอทในหลอดแก้วทำงานโดยอาศัยการขยายตัวทางความร้อน จากหลักการทำงานนี้ ระหว่าง 'แก้ว' กับ 'ปรอท' ชนิดใดมีสัมประสิทธิ์การขยายตัวเชิงเส้นมากกว่ากัน?", ans: "ปรอทมีสัมประสิทธิ์การขยายตัวมากกว่าแก้ว", sol: "เมื่ออุณหภูมิสูงขึ้น ทั้งหลอดแก้วและปรอทต่างขยายตัว แต่ลำปรอทต้องขยายตัวในปริมาตรมากกว่าช่องว่างในหลอดแก้วที่ขยายตัวออก จึงจะมองเห็นลำปรอทเลื่อนสูงขึ้นตามสเกลได้ ดังนั้น <span class=\"sym\"><i>&alpha;</i><sub>Hg</sub> &gt; <i>&alpha;</i><sub>glass</sub></span>" },
+          { type: "slide", q: "[Conceptual 2 Slide 37] นักท่องเที่ยวซื้อถุงมันฝรั่งทอดจากร้านสะดวกซื้อแล้วขับรถขึ้นไปปิกนิกบนภูเขาสูง เมื่อนำถุงออกมาพบว่าถุงพองตึงคล้ายลูกโป่ง เกิดจากสาเหตุใด?", ans: "ความดันบรรยากาศภายนอกบนภูเขาลดลง แต่อากาศในถุงปิดผนึกไว้", sol: "ถุงมันฝรั่งปิดสนิทที่ความดันใกล้เคียง 1 atm ที่ระดับพื้นราบ เมื่อขึ้นไปบนภูเขาสูง ความดันอากาศภายนอกลดลงมาก อากาศภายในถุงจึงดันผนังถุงขยายตัวจนมีความดันภายในสมดุลกับความดันต่ำภายนอก" },
+          { type: "slide", q: "[Conceptual 3 Slide 38] พลังงานภายในของระบบสามารถถ่ายโอนเข้าหรือออกจากระบบโดยไม่มีการถ่ายโอนความร้อน (Q = 0) ได้หรือไม่?", ans: "ได้ โดยการถ่ายโอนผ่าน 'งาน' (Work)", sol: "จากกฎข้อที่หนึ่ง <span class=\"sym\">&Delta;<i>U</i> = <i>Q</i> &minus; <i>W</i><sub>by</sub></span> หาก <span class=\"sym\"><i>Q</i> = 0</span> (กระบวนการ Adiabatic) ระบบยังคงเปลี่ยนพลังงานภายในได้ตาม <span class=\"sym\">&Delta;<i>U</i> = &minus;<i>W</i><sub>by</sub> = <i>W</i><sub>on</sub></span> เช่น การอัดลูกสูบอย่างรวดเร็วหรือการกวนน้ำด้วยใบพัด" },
+          { type: "slide", q: "[Conceptual 4 Slide 39] จงใช้กฎข้อที่หนึ่งของเทอร์โมไดนามิกส์อธิบายว่าเหตุใดพลังงานรวมของระบบโดดเดี่ยว (Isolated system) จึงคงที่เสมอ", ans: "เพราะไม่มีทั้งความร้อนและงานข้ามขอบเขต (Q = 0, W = 0 ⇒ ΔU = 0)", sol: "โดยนิยาม ระบบโดดเดี่ยวไม่อนุญาตให้มวลและความร้อนหรืองานใดๆ ผ่านขอบเขต (<span class=\"sym\"><i>Q</i> = 0</span> และ <span class=\"sym\"><i>W</i> = 0</span>) เมื่อแทนในกฎข้อที่หนึ่ง <span class=\"sym\">&Delta;<i>U</i> = <i>Q</i> &minus; <i>W</i> = 0</span> พลังงานภายในหรือพลังงานรวมจึงมีค่าคงที่เสมอ" },
+          { type: "slide", q: "[Prob 2 Slide 41] แท่งอะลูมิเนียมมวล <i>m</i> = 2.00 kg ถูกให้ความร้อนจาก 20.0 &deg;C เป็น 80.0 &deg;C จงคำนวณปริมาณความร้อน <i>Q</i> ที่ต้องใช้ (<i>c</i><sub>Al</sub> = 900 J/(kg&middot;&deg;C))", ans: "108,000 J หรือ 108 kJ (ลายมือในสไลด์คูณผิดเป็น 81,000 J)", sol: "<span class=\"sym\">&Delta;<i>T</i> = 80.0 &minus; 20.0 = 60.0 &deg;C</span><br><span class=\"sym\"><i>Q</i> = <i>mc</i>&Delta;<i>T</i> = (2.00)(900)(60.0) = 108,000 J = 108 kJ</span>" },
+          { type: "slide", q: "[Prob 3 Slide 42] ถ้วยทองแดงมวล 50.0 g บรรจุน้ำ 250 g ที่ 20.0 &deg;C ต้องให้ไอน้ำเดือดที่ 100 &deg;C ควบแน่นลงไปกี่กรัมเพื่อให้อุณหภูมิสมดุลสุดท้ายเป็น 50.0 &deg;C? (<i>c</i><sub>Cu</sub> = 387, <i>c</i><sub>w</sub> = 4186 J/(kg&middot;K), <i>L</i><sub>v</sub> = 2260 kJ/kg)", ans: "12.95 g (≈ 13.0 g)", sol: "ความร้อนที่ถ้วยทองแดงและน้ำได้รับ (<span class=\"sym\">20 &rarr; 50&deg;C</span>):<br><span class=\"sym\"><i>Q</i><sub>gained</sub> = (0.0500)(387)(30.0) + (0.250)(4186)(30.0) = 580.5 + 31,395 = 31,975.5 J</span><br>ความร้อนที่ไอน้ำคายออก (ควบแน่นที่ 100&deg;C + น้ำเย็นลง <span class=\"sym\">100 &rarr; 50&deg;C</span>):<br><span class=\"sym\"><i>Q</i><sub>lost</sub> = <i>m</i><sub>s</sub>[2,260,000 + 4186(50.0)] = <i>m</i><sub>s</sub>(2,469,300 J/kg)</span><br><span class=\"sym\"><i>m</i><sub>s</sub> = 31,975.5 / 2,469,300 = 0.01295 kg = 12.95 g</span>" },
+          { type: "slide", q: "[Prob 4 Slide 43] แก๊สอุดมคติที่ความดันคงที่ <i>P</i> = 2.50&times;10<sup>5</sup> Pa ขยายตัวจาก <i>V</i><sub>i</sub> = 1.00 m<sup>3</sup> เป็น <i>V</i><sub>f</sub> = 3.00 m<sup>3</sup> จงคำนวณงานที่แก๊สทำ <i>W</i><sub>by</sub>", ans: "5.00 × 10⁵ J หรือ 500 kJ (ลายมือในสไลด์ใช้สูตร Isothermal ผิด)", sol: "เพราะโจทย์ระบุ<strong>ความดันคงที่ (Isobaric)</strong> จึงต้องใช้ <span class=\"sym\"><i>W</i><sub>by</sub> = <i>P</i>(<i>V</i><sub>f</sub> &minus; <i>V</i><sub>i</sub>)</span>:<br><span class=\"sym\"><i>W</i><sub>by</sub> = (2.50&times;10<sup>5</sup>)(3.00 &minus; 1.00) = 5.00&times;10<sup>5</sup> J = 500 kJ</span>" },
+          { type: "slide", q: "[Prob 5 Slide 44] แก๊สผ่านกระบวนการวัฏจักรบนแผนภาพ <i>P</i>-<i>V</i> เป็นรูปสามเหลี่ยม: (6 m<sup>3</sup>, 2 kPa) &rarr; (10 m<sup>3</sup>, 8 kPa) &rarr; (10 m<sup>3</sup>, 2 kPa) &rarr; (6 m<sup>3</sup>, 2 kPa) จงหาความร้อนสุทธิ <i>Q</i><sub>net</sub> ต่อ 1 วัฏจักร", ans: "+12.0 kJ", sol: "ใน 1 วัฏจักร <span class=\"sym\">&Delta;<i>U</i> = 0 &rArr; <i>Q</i><sub>net</sub> = <i>W</i><sub>net</sub></span> เท่ากับพื้นที่สามเหลี่ยมในทิศตามเข็มนาฬิกา:<br><span class=\"sym\"><i>W</i><sub>net</sub> = &frac12; &times; ฐาน &times; สูง = &frac12; &times; (10 &minus; 6 m<sup>3</sup>) &times; (8 &minus; 2 kPa) = &frac12; &times; 4 &times; 6000 = +12,000 J = +12.0 kJ</span>" },
+          { type: "slide", q: "[Prob 6 Slide 45] แก๊สเปลี่ยนจากสถานะ i ไป f ตามเส้นทาง iaf ได้ <i>Q</i> = 50.0 J และ <i>W</i> = 20.0 J (a) จงหา &Delta;<i>U</i><sub>if</sub> (b) หากเดินตามเส้นทาง ibf แล้วได้ <i>W</i> = 6.0 J จงหา <i>Q</i> ของเส้นทาง ibf", ans: "(a) 30.0 J (b) 36.0 J", sol: "(a) <span class=\"sym\">&Delta;<i>U</i><sub>if</sub> = <i>Q</i><sub>iaf</sub> &minus; <i>W</i><sub>iaf</sub> = 50.0 &minus; 20.0 = 30.0 J</span><br>(b) เพราะ <span class=\"sym\"><i>U</i></span> เป็นฟังก์ชันสถานะ <span class=\"sym\">&Delta;<i>U</i><sub>ibf</sub> = &Delta;<i>U</i><sub>iaf</sub> = 30.0 J</span><br><span class=\"sym\"><i>Q</i><sub>ibf</sub> = &Delta;<i>U</i><sub>ibf</sub> + <i>W</i><sub>ibf</sub> = 30.0 + 6.0 = 36.0 J</span>" },
+          { type: "slide", q: "[Optional 1 Slide 47] พลังงานรวม (Total energy) ในระบบเทอร์โมไดนามิกส์ประกอบด้วยพลังงานรูปแบบใดบ้าง?", ans: "พลังงานจลน์ระดับมหภาค + พลังงานศักย์ระดับมหภาค + พลังงานภายใน (U)", sol: "ประกอบด้วยพลังงานมหภาค (Macroscopic) ได้แก่ พลังงานจลน์จากการเคลื่อนที่ของทั้งระบบ (<span class=\"sym\"><i>KE</i></span>) และพลังงานศักย์โน้มถ่วง (<span class=\"sym\"><i>PE</i></span>) รวมกับพลังงานระดับจุลภาคที่เรียกว่าพลังงานภายใน (<span class=\"sym\"><i>U</i></span>) สำหรับระบบอยู่นิ่ง <span class=\"sym\">&Delta;<i>E</i> = &Delta;<i>U</i></span>" },
+          { type: "slide", q: "[Optional 2 Slide 48] พลังงานภายใน (Internal energy, <i>U</i>) ของระบบเกิดจากพลังงานรูปแบบใดบ้างในระดับโมเลกุล?", ans: "พลังงานจลน์ระดับโมเลกุล (เลื่อนที่ หมุน สั่น) + พลังงานศักย์ระหว่างโมเลกุลและพันธะเคมี", sol: "เกิดจากผลรวมของพลังงานจลน์จากการเคลื่อนที่แบบสุ่มของโมเลกุล (Translation, Rotation, Vibration) กับพลังงานศักย์จากแรงยึดเหนี่ยวระหว่างโมเลกุลและพลังงานพันธะเคมีภายในระบบ" },
+          { type: "slide", q: "[Optional 3 Slide 49] เครื่องทำความร้อนไฟฟ้าแบบพกพาทำให้ห้องอุ่นขึ้นได้อย่างไร จงอธิบายการเปลี่ยนรูปพลังงาน?", ans: "งานไฟฟ้าข้ามขอบเขตสายไฟเข้าสู่ขดลวดความร้อน เพิ่มพลังงานภายในและแผ่/พาความร้อนสู่ห้อง", sol: "พลังงานไฟฟ้าจากแหล่งจ่ายเข้าสู่ขดลวดทำความร้อนในรูปงานไฟฟ้า (Electrical work) ทำให้อุณหภูมิขดลวดสูงขึ้น แล้วถ่ายโอนพลังงานผ่านการนำ พา และแผ่รังสีความร้อนเข้าสู่อากาศภายในห้อง" },
+          { type: "slide", q: "[Optional 4 Slide 50] เราจะจำแนกได้อย่างไรว่าพลังงานที่ข้ามขอบเขตระบบปิดเป็น 'ความร้อน' (Heat) หรือ 'งาน' (Work)?", ans: "ดูแรงขับเคลื่อน: ถ้าเกิดจากความต่างของอุณหภูมิคือความร้อน นอกนั้นเป็นงาน", sol: "พลังงานที่ข้ามขอบเขตระบบปิดจะเรียกว่า<strong>ความร้อน (<i>Q</i>)</strong> ก็ต่อเมื่อแรงขับเคลื่อนคือ<strong>ความแตกต่างของอุณหภูมิ</strong>ระหว่างระบบกับสิ่งแวดล้อม ส่วนการถ่ายโอนพลังงานข้ามขอบเขตด้วยกลไกอื่น (เช่น ลูกสูบเคลื่อนที่ เพลาหมุน หรือกระแสไฟฟ้า) เรียกว่า<strong>งาน (<i>W</i>)</strong>" },
+          { type: "slide", q: "[Optional 5 Slide 51] ตู้เย็นตั้งอยู่ในห้อง จงระบุทิศทางของ <i>Q</i> และ <i>W</i> สำหรับระบบ: (a) ของที่แช่ภายในตู้เย็นเท่านั้น (b) ตู้เย็นทั้งหมดรวมของข้างใน (c) ห้องปิดในวันอากาศหนาวจัด", ans: "(a) Q ออกจากระบบ (b) Q เข้าจากอาหาร/ออกหลังตู้ และ W_in เข้า (c) W_in เข้าและ Q สูญเสียออกจากห้อง", sol: "(a) เฉพาะของในตู้เย็น: ความร้อนถูกดูด<strong>ออก</strong>จากอาหาร (<span class=\"sym\"><i>Q</i> &lt; 0</span>), ไม่มีงานข้ามขอบเขตของอาหารเอง<br>(b) ทั้งตัวตู้เย็นและของข้างใน: งานไฟฟ้าไหล<strong>เข้า</strong>คอมเพรสเซอร์ (<span class=\"sym\"><i>W</i><sub>in</sub> &gt; 0</span>) และความร้อนถูกคาย<strong>ออก</strong>ทางแผงหลังตู้มากกว่าที่ดูดเข้ามา<br>(c) ทั้งห้องในวันหนาวจัด: งานไฟฟ้าไหล<strong>เข้า</strong>ห้องผ่านปลั๊กตู้เย็น และความร้อนถ่ายเท<strong>ออก</strong>จากห้องสู่ภายนอกที่หนาวกว่า" },
+          { type: "slide", q: "[Optional 6 Slide 52] แก๊สในกระบอกสูบถูกอัดตัวจนมีอุณหภูมิสูงขึ้น เหตุการณ์นี้เป็นการถ่ายโอนความร้อนหรือการทำงาน?", ans: "เป็นการทำงาน (Work) ไม่ใช่ความร้อน", sol: "อุณหภูมิแก๊สสูงขึ้นไม่ได้เกิดจากความร้อนไหลเข้าจากภายนอก แต่เกิดจากแรงภายนอกดันลูกสูบเคลื่อนที่อัดแก๊ส (<span class=\"sym\"><i>W</i><sub>on</sub> &gt; 0</span> หรือ <span class=\"sym\"><i>W</i><sub>by</sub> &lt; 0</span>) ซึ่งเพิ่มพลังงานภายใน <span class=\"sym\">&Delta;<i>U</i></span> ของแก๊สโดยตรง" },
+          { type: "slide", q: "[Optional 7 Slide 53] ห้องหนึ่งได้รับความร้อนจากเตารีดไฟฟ้าที่เปิดทิ้งไว้ หากขอบเขตระบบครอบคลุม 'ทั้งห้องและเตารีด' พลังงานที่เข้าสู่ระบบทางสายไฟจัดเป็นความร้อนหรือการทำงาน?", ans: "จัดเป็นงานไฟฟ้า (Electrical work)", sol: "เนื่องจากเตารีดอยู่<em>ภายใน</em>ขอบเขตระบบ พลังงานที่ข้ามขอบเขตจากภายนอกเข้ามาผ่านสายไฟคือกระแสไฟฟ้า ไม่ได้เกิดจากผลต่างอุณหภูมิข้ามผนังห้อง จึงจัดเป็น<strong>งานไฟฟ้าเข้าสู่ระบบ</strong>" },
+          { type: "slide", q: "[Optional 8 Slide 54] ห้องหุ้มฉนวนสมบูรณ์ถูกทำให้ร้อนขึ้นโดยการจุดเทียนไขภายใน หากขอบเขตระบบครอบคลุม 'ทั้งห้องและเทียนไข' การเปลี่ยนแปลงนี้เป็นความร้อนหรือการทำงาน?", ans: "ไม่ใช่ทั้งความร้อนและงาน (Q = 0, W = 0 ⇒ พลังงานรวมระบบคงที่)", sol: "เพราะผนังห้องหุ้มฉนวนสมบูรณ์และทั้งเทียนไขกับอากาศอยู่ภายในขอบเขตระบบทั้งหมด จึงไม่มีพลังงานข้ามขอบเขตระบบ (<span class=\"sym\"><i>Q</i> = 0, <i>W</i> = 0</span>) พลังงานรวมทั้งหมด (<span class=\"sym\"><i>U</i><sub>total</sub></span> รวมถึงพลังงานเคมี) จึงคงที่ เพียงแต่เปลี่ยนรูปจากพลังงานเคมีในไขเทียนเป็นพลังงานความร้อนภายในห้องเอง" },
+          { type: "slide", q: "[Optional 9 Slide 55] น้ำในหม้อปิดถูกให้ความร้อนจากเตา 30 kJ ขณะเดียวกันสูญเสียความร้อนสู่อากาศ 5 kJ และถูกใบพัดกวนทำงานให้ระบบ 500 N&middot;m หากพลังงานเริ่มต้นของระบบคือ 10 kJ จงหาพลังงานสุดท้าย", ans: "35.5 kJ", sol: "ความร้อนสุทธิเข้าระบบ <span class=\"sym\"><i>Q</i><sub>net</sub> = 30 &minus; 5 = +25 kJ</span><br>งานจากใบพัดทำ<em>ต่อ</em>ระบบ <span class=\"sym\"><i>W</i><sub>on</sub> = +500 J = +0.5 kJ</span> (<span class=\"sym\"><i>W</i><sub>by</sub> = &minus;0.5 kJ</span>)<br><span class=\"sym\">&Delta;<i>U</i> = <i>Q</i><sub>net</sub> &minus; <i>W</i><sub>by</sub> = 25 &minus; (&minus;0.5) = +25.5 kJ</span><br>พลังงานสุดท้าย <span class=\"sym\"><i>E</i><sub>f</sub> = 10 + 25.5 = 35.5 kJ</span>" },
+          { type: "extra", q: "ลูกบาศก์อะลูมิเนียมยาวด้านละ 10.0 cm ถูกทำให้ร้อนขึ้นจาก 20.0 &deg;C เป็น 120.0 &deg;C จงหาปริมาตรที่เพิ่มขึ้น (<i>&alpha;</i><sub>Al</sub> = 24&times;10<sup>&minus;6</sup> K<sup>&minus;1</sup>)", ans: "7.20 cm³ (7.20 × 10⁻⁶ m³)", sol: "ปริมาตรเริ่มต้น <span class=\"sym\"><i>V</i><sub>i</sub> = (10.0)<sup>3</sup> = 1000 cm<sup>3</sup> = 1.00&times;10<sup>&minus;3</sup> m<sup>3</sup></span><br><span class=\"sym\"><i>&beta;</i> &approx; 3<i>&alpha;</i> = 3(24&times;10<sup>&minus;6</sup>) = 72&times;10<sup>&minus;6</sup> K<sup>&minus;1</sup></span><br><span class=\"sym\">&Delta;<i>V</i> = <i>&beta;V</i><sub>i</sub>&Delta;<i>T</i> = (72&times;10<sup>&minus;6</sup>)(1000)(100.0) = 7.20 cm<sup>3</sup> = 7.20&times;10<sup>&minus;6</sup> m<sup>3</sup></span>" },
+          { type: "extra", q: "เทอร์โมมิเตอร์ปรอทวัดจุดเยือกแข็งของน้ำ (0.0 &deg;C) ได้ความสูง <i>h</i><sub>1</sub> = 2.0 cm และจุดเดือด (100.0 &deg;C) ได้ <i>h</i><sub>2</sub> = 22.0 cm เมื่อนำไปวัดของเหลวชนิดหนึ่งอ่านความสูงได้ 9.5 cm อุณหภูมิของเหลวเป็นกี่องศาเซลเซียสและกี่เคลวิน?", ans: "37.50 °C (310.65 K)", sol: "<span class=\"sym\"><i>T</i> = <i>T</i><sub>1</sub> + [(<i>h</i> &minus; <i>h</i><sub>1</sub>)/(<i>h</i><sub>2</sub> &minus; <i>h</i><sub>1</sub>)](<i>T</i><sub>2</sub> &minus; <i>T</i><sub>1</sub>)</span><br><span class=\"sym\"><i>T</i> = 0 + [(9.5 &minus; 2.0)/(22.0 &minus; 2.0)](100.0) = (7.5/20.0)(100) = 37.50 &deg;C</span><br><span class=\"sym\"><i>T</i><sub>K</sub> = 37.50 + 273.15 = 310.65 K</span>" },
+          { type: "extra", q: "เทอร์โมมิเตอร์แก๊สปริมาตรคงที่วัดความดันที่ 0.00 &deg;C ได้ 1.013&times;10<sup>5</sup> Pa เมื่อนำไปแช่ในอ่างน้ำมันร้อน ความดันอ่านได้ 1.450&times;10<sup>5</sup> Pa จงหาอุณหภูมิอ่างน้ำมันในหน่วย K และ &deg;C", ans: "391.0 K (117.8 °C)", sol: "ที่ปริมาตรคงที่ <span class=\"sym\"><i>P</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>P</i><sub>2</sub>/<i>T</i><sub>2</sub></span> โดย <span class=\"sym\"><i>T</i><sub>1</sub> = 273.15 K</span>:<br><span class=\"sym\"><i>T</i><sub>2</sub> = 273.15 &times; (1.450&times;10<sup>5</sup> / 1.013&times;10<sup>5</sup>) = 390.98 K</span><br><span class=\"sym\"><i>T</i><sub>2(&deg;C)</sub> = 390.98 &minus; 273.15 = 117.83 &deg;C</span>" },
+          { type: "extra", q: "หย่อนก้อนเหล็กร้อนมวล 1.50 kg อุณหภูมิ 300 &deg;C ลงในน้ำแข็ง 0.200 kg ที่อุณหภูมิ 0 &deg;C (<i>c</i><sub>Fe</sub> = 448, <i>c</i><sub>w</sub> = 4186 J/(kg&middot;K), <i>L</i><sub>f</sub> = 333 kJ/kg) จงหาอุณหภูมิสมดุลสุดท้าย", ans: "89.5 °C", sol: "ตรวจว่าน้ำแข็งละลายหมดไหม: ละลายหมดใช้ <span class=\"sym\">0.200 &times; 333,000 = 66,600 J</span> แต่เหล็กคายได้ถึง <span class=\"sym\">1.50 &times; 448 &times; 300 = 201,600 J</span> แสดงว่าละลายหมดและน้ำอุ่นขึ้นเป็น <span class=\"sym\"><i>T</i><sub>f</sub></span>:<br><span class=\"sym\">1.50(448)(300 &minus; <i>T</i><sub>f</sub>) = 0.200(333,000) + 0.200(4186)(<i>T</i><sub>f</sub> &minus; 0)</span><br><span class=\"sym\">201,600 &minus; 672<i>T</i><sub>f</sub> = 66,600 + 837.2<i>T</i><sub>f</sub> &rArr; 135,000 = 1509.2<i>T</i><sub>f</sub> &rArr; <i>T</i><sub>f</sub> = 89.45 &deg;C</span>" },
+          { type: "extra", q: "แก๊สขยายตัวสองขั้นตอน: จาก A(2.0 m<sup>3</sup>, 400 kPa) ไป B(6.0 m<sup>3</sup>, 400 kPa) แล้วลดความดันที่ปริมาตรคงที่ไป C(6.0 m<sup>3</sup>, 100 kPa) หากความร้อนไหลเข้าระบบรวม 1800 kJ จงหางาน <i>W</i><sub>ABC</sub> และการเปลี่ยนพลังงานภายใน &Delta;<i>U</i><sub>ABC</sub>", ans: "W_ABC = 1600 kJ, ΔU_ABC = +200 kJ", sol: "ช่วง AB ความดันคงที่: <span class=\"sym\"><i>W</i><sub>AB</sub> = 400&times;10<sup>3</sup>(6.0 &minus; 2.0) = +1600 kJ</span><br>ช่วง BC ปริมาตรคงที่: <span class=\"sym\"><i>W</i><sub>BC</sub> = 0</span>; ดังนั้น <span class=\"sym\"><i>W</i><sub>ABC</sub> = +1600 kJ</span><br><span class=\"sym\">&Delta;<i>U</i><sub>ABC</sub> = <i>Q</i> &minus; <i>W</i><sub>ABC</sub> = 1800 &minus; 1600 = +200 kJ</span>" },
+          { type: "extra", q: "อัดแก๊สอุดมคติ 2.00 mol ที่อุณหภูมิคงที่ 27.0 &deg;C จากปริมาตร 12.0 L เหลือ 4.00 L จงหา <i>W</i><sub>by</sub>, <i>W</i><sub>on</sub> และความร้อน <i>Q</i>", ans: "W_by = -5483 J, W_on = +5483 J, Q = -5483 J (คายความร้อน 5.48 kJ)", sol: "<span class=\"sym\"><i>T</i> = 27.0 + 273.15 = 300.15 K</span><br><span class=\"sym\"><i>W</i><sub>by</sub> = <i>nRT</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) = (2.00)(8.314)(300.15) ln(4.00/12.0) = &minus;5483.1 J</span><br><span class=\"sym\"><i>W</i><sub>on</sub> = &minus;<i>W</i><sub>by</sub> = +5483.1 J</span><br>เพราะ <span class=\"sym\">&Delta;<i>U</i> = 0 &rArr; <i>Q</i> = <i>W</i><sub>by</sub> = &minus;5483.1 J</span> (ระบบคายความร้อนออก 5.48 kJ)" }
+        ]
+      },
+
+      3: {
+        title: "Week 3 (สัปดาห์ที่ 11): Ideal Gas — From Molecules to Engineering Systems",
+        subtitle: "แก๊สอุดมคติ: ทฤษฎีจลน์ ความดันระดับโมเลกุล อุณหภูมิกับพลังงานจลน์ อัตราเร็ว RMS ความจุความร้อนเชิงโมล Equipartition และกระบวนการ Adiabatic",
+        theory: [
+          {
+            head: "1. แบบจำลองทฤษฎีจลน์ของแก๊สอุดมคติและขอบเขตการใช้งาน",
+            body: `<ul>
+              <li><strong>สมมติฐาน 4 ข้อของแก๊สอุดมคติ (Slide 11)</strong>:
+                <ol>
+                  <li>ประกอบด้วยโมเลกุลเหมือนกันจำนวนมากมาก และมีขนาด<strong>เป็นจุด (Point-like)</strong> ปริมาตรโมเลกุลน้อยมากจนตัดทิ้งได้</li>
+                  <li>เคลื่อนที่แบบสุ่มและ<strong>สม่ำเสมอทุกทิศทาง (Isotropic)</strong> ไม่มีทิศทางพิเศษที่สมดุล</li>
+                  <li>เคลื่อนที่ตามกฎนิวตันระหว่างการชน และ<strong>ไม่คิดแรงระยะไกลระหว่างโมเลกุล</strong></li>
+                  <li>การชนระหว่างโมเลกุลและผนังเป็นแบบ<strong>ยืดหยุ่นสมบูรณ์ (Elastic)</strong> อนุรักษ์พลังงานจลน์</li>
+                </ol>
+              </li>
+              <li><strong>เมื่อใดแบบจำลองแก๊สอุดมคติใช้ได้ดี (Slide 12)</strong>: เมื่อ (1) <strong>ความหนาแน่นต่ำ</strong> โมเลกุลอยู่ห่างกันมาก และ (2) <strong>อยู่ห่างจากจุดควบแน่น (อุณหภูมิสูง/ความดันไม่สูงจัด)</strong></li>
+            </ul>`
+          },
+          {
+            head: "2. ความดันระดับมหภาคจากการชนของโมเลกุล",
+            body: `<ul>
+              <li>ในการชนผนังในแนวดิ่ง (<span class="sym"><i>x</i></span>) แบบยืดหยุ่น มีเพียงองค์ประกอบความเร็วที่ตั้งฉากผนัง (<span class="sym"><i>v</i><sub>x</sub></span>) เท่านั้นที่กลับทิศ โมเมนตัมแก๊สเปลี่ยน <span class="sym">&Delta;<i>p</i><sub>x</sub> = &minus;2<i>mv</i><sub>x</sub></span> ผนังจึงได้รับแรงดล <span class="sym">+2<i>mv</i><sub>x</sub></span></li>
+              <li>เวลาเดินทางไป-กลับระหว่างผนังห่าง <span class="sym"><i>L</i></span> คือ <span class="sym">&Delta;<i>t</i> = 2<i>L</i>/|<i>v</i><sub>x</sub>|</span> ให้แรงเฉลี่ยต่อ 1 โมเลกุล <span class="sym"><i>F</i><sub>x,1</sub> = <i>mv</i><sub>x</sub><sup>2</sup>/<i>L</i></span></li>
+              <li><strong>เหตุใดจึงมีตัวคูณ 1/3</strong>: ที่สมดุล <span class="sym">&langle;<i>v</i><sub>x</sub>&rangle; = 0</span> แต่กำลังสองไม่เป็นศูนย์และทุกทิศเท่ากันทางสถิติ: <span class="sym">&langle;<i>v</i><sub>x</sub><sup>2</sup>&rangle; = &langle;<i>v</i><sub>y</sub><sup>2</sup>&rangle; = &langle;<i>v</i><sub>z</sub><sup>2</sup>&rangle; = &frac13;&langle;<i>v</i><sup>2</sup>&rangle;</span></li>
+              <li>สรุปได้ว่าความดันขึ้นกับความหนาแน่นจำนวนอนุภาค (<span class="sym"><i>N/V</i></span>) และพลังงานจลน์การเลื่อนที่เฉลี่ย (<span class="sym">&langle;<i>K</i><sub>trans</sub>&rangle;</span>)</li>
+            </ul>`
+          },
+          {
+            head: "3. อุณหภูมิ พลังงานจลน์เฉลี่ย และการกระจายอัตราเร็ว Maxwell-Boltzmann",
+            body: `<ul>
+              <li>อุณหภูมิสัมบูรณ์เป็นตัววัด<strong>พลังงานจลน์การเลื่อนที่เฉลี่ยต่อโมเลกุล</strong> ไม่ใช่อัตราเร็วของโมเลกุลเพียงตัวเดียว</li>
+              <li>ที่อุณหภูมิเดียวกัน แก๊สต่างชนิดกันมี <span class="sym">&langle;<i>K</i><sub>trans</sub>&rangle; = &frac32;<i>k</i><sub>B</sub><i>T</i></span> เท่ากัน แต่โมเลกุลที่มี<strong>มวลน้อยกว่าจะมี <span class="sym"><i>v</i><sub>rms</sub></span> สูงกว่า</strong></li>
+              <li><strong>การกระจายอัตราเร็วที่อุณหภูมิเดียว (Slide 23, 68)</strong>: แก๊สมีช่วงการกระจายอัตราเร็วเรียงจากน้อยไปมากคือ <span class="sym"><i>v</i><sub>mp</sub> &lt; <i>v</i><sub>avg</sub> &lt; <i>v</i><sub>rms</sub></span> เมื่อ <span class="sym"><i>T</i></span> สูงขึ้น กราฟจะแผ่กว้างขึ้นและยอดกราฟเลื่อนไปทางขวา โดยพื้นที่ใต้กราฟ (จำนวนโมเลกุล <span class="sym"><i>N</i></span>) คงเดิม</li>
+              <li><strong>ตาราง <span class="sym"><i>v</i><sub>rms</sub></span> ที่ 20 &deg;C (Slide 21):</strong> H<sub>2</sub> (2.02 g/mol): 1902 m/s &bull; He (4.00): 1352 m/s &bull; H<sub>2</sub>O (18.0): 637 m/s &bull; Ne (20.2): 602 m/s &bull; N<sub>2</sub> (28.0): 511 m/s &bull; NO (30.0): 494 m/s &bull; O<sub>2</sub> (32.0): 478 m/s &bull; CO<sub>2</sub> (44.0): 408 m/s</li>
+            </ul>`
+          },
+          {
+            head: "4. ความจุความร้อนเชิงโมล และทฤษฎีแบ่งเท่าพลังงาน (Equipartition)",
+            body: `<ul>
+              <li>เมื่อให้ความร้อนเพื่อเพิ่มอุณหภูมิ <span class="sym"><i>T</i><sub>1</sub> &rarr; <i>T</i><sub>2</sub></span> เท่ากัน <strong><span class="sym"><i>Q</i><sub>P</sub> &gt; <i>Q</i><sub>V</sub></span> เสมอ</strong> เพราะกระบวนการความดันคงที่ต้องใช้ความร้อนส่วนหนึ่งไปทำงานขยายตัว (<span class="sym"><i>W</i><sub>by</sub> = <i>P</i>&Delta;<i>V</i> = <i>nR</i>&Delta;<i>T</i></span>) ขณะที่ <span class="sym">&Delta;<i>U</i></span> เท่ากัน จึงได้ความสัมพันธ์ของเมเยอร์ <span class="sym"><i>C</i><sub>P</sub> &minus; <i>C</i><sub>V</sub> = <i>R</i></span></li>
+              <li><strong>องศาอิสระ (Degrees of freedom, <span class="sym"><i>f</i></span>)</strong>: คือรูปแบบอิสระที่โมเลกุลเก็บพลังงานได้ โดยแต่ละองศาอิสระมีส่วนร่วมพลังงาน <span class="sym">&frac12;<i>k</i><sub>B</sub><i>T</i></span> ต่อโมเลกุล ได้แก่ เลื่อนที่ 3 แกน (<span class="sym"><i>x, y, z</i></span>), หมุนรอบแกนตั้งฉาก 2 แกนสำหรับโมเลกุลเส้นตรง (ไม่คิดการหมุนรอบแกนพันธะ), และสั่น 2 ส่วน (จลน์ + ศักย์)</li>
+              <li><strong>ขีดจำกัดควอนตัม (Slide 36)</strong>: ในโลกจริงระดับพลังงานของโมเลกุลเป็นควอนตัม ที่อุณหภูมิต่ำมากโหมดหมุน/สั่นจะ "ถูกแช่แข็ง" (frozen out) ทำให้แก๊สสองอะตอมเปลี่ยนจาก <span class="sym"><i>C</i><sub>V</sub> &approx; &frac32;<i>R</i></span> (ต่ำ) &rarr; <span class="sym">&frac52;<i>R</i></span> (อุณหภูมิห้อง) &rarr; <span class="sym">&frac72;<i>R</i></span> (อุณหภูมิสูง)</li>
+              <li><strong>ตาราง <span class="sym"><i>C</i><sub>V</sub>, <i>C</i><sub>P</sub>, &gamma;</span> [J/(mol&middot;K)] (Slides 31, 35, 69):</strong>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>ชนิดแก๊ส</th><th><i>f</i> (ห้อง)</th><th><i>C</i><sub>V</sub> (ทฤษฎี / ทดลอง)</th><th><i>C</i><sub>P</sub></th><th>&gamma; = <i>C</i><sub>P</sub>/<i>C</i><sub>V</sub></th></tr></thead>
+                  <tbody>
+                    <tr><td>อะตอมเดี่ยว (He, Ar, Ne, Kr)</td><td>3</td><td>3R/2 = 12.5</td><td>5R/2 = 20.8</td><td>5/3 = 1.67</td></tr>
+                    <tr><td>อะตอมคู่ (H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, CO)</td><td>5</td><td>5R/2 = 20.8 (H<sub>2</sub>: 20.4)</td><td>7R/2 = 29.1 (H<sub>2</sub>: 28.8)</td><td>7/5 = 1.40</td></tr>
+                    <tr><td>หลายอะตอม (CO<sub>2</sub>, CH<sub>4</sub>, H<sub>2</sub>O)</td><td>ขึ้นกับโหมด</td><td>27.0 – 31.4</td><td><i>C</i><sub>V</sub> + R (35.4 – 40.4)</td><td>~1.29 – 1.31</td></tr>
+                  </tbody>
+                </table></div>
+              </li>
+            </ul>`
+          },
+          {
+            head: "5. กระบวนการของแก๊สอุดมคติและกระบวนการ Adiabatic",
+            body: `<ul>
+              <li>สำหรับแก๊สอุดมคติ <strong><span class="sym"><i>U</i></span> ขึ้นกับอุณหภูมิ <span class="sym"><i>T</i></span> เท่านั้น</strong> ไม่ขึ้นกับ <span class="sym"><i>P</i></span> หรือ <span class="sym"><i>V</i></span></li>
+              <li><strong>คำเตือนเรื่อง Adiabatic vs Isothermal (Slide 40)</strong>: <span class="sym"><i>Q</i> = 0</span> ไม่ได้แปลว่า <span class="sym"><i>T</i></span> คงที่! ในการขยายตัวแบบอะเดียแบติก <span class="sym"><i>W</i><sub>by</sub> &gt; 0 &rArr; &Delta;<i>U</i> = &minus;<i>W</i><sub>by</sub> &lt; 0</span> ทำให้ <span class="sym"><i>U</i></span> และ <span class="sym"><i>T</i></span> ลดลง ส่วนการอัดตัวเร็ว (เช่น สูบจักรยาน / เครื่องยนต์ดีเซล) <span class="sym"><i>W</i><sub>by</sub> &lt; 0</span> ทำให้อุณหภูมิพุ่งสูงขึ้นมาก</li>
+              <li>บนกราฟ <span class="sym"><i>P</i>-<i>V</i></span> เส้นโค้ง Adiabatic (<span class="sym"><i>PV</i><sup>&gamma;</sup> = const</span>) จะ<strong>ชันกว่า</strong>เส้นโค้ง Isothermal (<span class="sym"><i>PV</i> = const</span>) และการขยายตัวอิสระในสุญญากาศ<strong>ใช้กฎ <span class="sym"><i>PV</i><sup>&gamma;</sup> = const</span> ไม่ได้</strong></li>
+            </ul>`
+          }
+        ],
+        formulas: [
+          {
+            name: "สมการแก๊สอุดมคติ (ระดับมหภาคและระดับโมเลกุล)",
+            tag: "slide",
+            math: eq('<mi>P</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi><mo>=</mo><mrow><mo>(</mo><mfrac><mi>N</mi><msub><mi>N</mi><mi>A</mi></msub></mfrac><mo>)</mo></mrow><mi>R</mi><mi>T</mi><mo>=</mo><mi>N</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mspace width="1.2em"/><mtext>(Eq. 1, 2)</mtext>'),
+            desc: "<span class=\"sym\"><i>R</i> = 8.314 J/(mol&middot;K)</span>, <span class=\"sym\"><i>k</i><sub>B</sub> = <i>R</i>/<i>N</i><sub>A</sub> = 1.38&times;10<sup>&minus;23</sup> J/K</span>, <span class=\"sym\"><i>N</i><sub>A</sub> = 6.022&times;10<sup>23</sup> mol<sup>&minus;1</sup></span>",
+            tip: "<strong>กฎการใช้ R = 8.314 vs 0.08206:</strong> ใช้ <span class=\"sym\">0.08206 L&middot;atm/(mol&middot;K)</span> ได้เฉพาะใน <span class=\"sym\"><i>PV</i> = <i>nRT</i></span> เมื่อ <span class=\"sym\"><i>P</i></span> เป็น atm และ <span class=\"sym\"><i>V</i></span> เป็นลิตร แต่ถ้าใช้สูตรพลังงาน/งาน/ความเร็ว/ความจุความร้อน <strong>ต้องใช้ R = 8.314 เท่านั้น</strong>"
+          },
+          {
+            name: "ความดันระดับโมเลกุล พลังงานจลน์ และอัตราเร็ว (Eq. 13–20, 47–49)",
+            tag: "slide",
+            math: eq('<mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mfrac><mi>N</mi><mi>V</mi></mfrac><mi>m</mi><mo>⟨</mo><msup><mi>v</mi><mn>2</mn></msup><mo>⟩</mo><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mfrac><mi>N</mi><mi>V</mi></mfrac><mo>⟨</mo><msub><mi>K</mi><mtext>trans</mtext></msub><mo>⟩</mo><mspace width="1.5em"/><mo>⟨</mo><msub><mi>K</mi><mtext>trans</mtext></msub><mo>⟩</mo><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mspace width="1.5em"/><msub><mi>v</mi><mtext>rms</mtext></msub><mo>=</mo><msqrt><mfrac><mrow><mn>3</mn><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow><mi>m</mi></mfrac></msqrt><mo>=</mo><msqrt><mfrac><mrow><mn>3</mn><mi>R</mi><mi>T</mi></mrow><mi>M</mi></mfrac></msqrt>'),
+            desc: "จาก Appendix Slide 68: <span class=\"sym\"><i>v</i><sub>mp</sub> = &radic;(2<i>RT</i>/<i>M</i>)</span>, <span class=\"sym\"><i>v</i><sub>avg</sub> = &radic;(8<i>RT</i>/(&pi;<i>M</i>))</span>, <span class=\"sym\"><i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>)</span>",
+            tip: "<strong>จุดระวัง 2 จุด:</strong> (1) มวลโมเลกุล <span class=\"sym\"><i>M</i></span> ใน <span class=\"sym\"><i>v</i><sub>rms</sub></span> ต้องแปลงจาก <span class=\"sym\">g/mol</span> เป็น <strong><span class=\"sym\">kg/mol</span></strong> (คูณ <span class=\"sym\">10<sup>&minus;3</sup></span>) (2) Slide 20 สมการ (17) พิมพ์ผิดว่า <span class=\"sym\">&langle;<i>K</i><sub>trans</sub>&rangle; = &frac32;<i>nRT</i></span> จริงๆ คือ <strong><span class=\"sym\"><i>K</i><sub>tot,trans</sub> = &frac32;<i>nRT</i></span></strong> (พลังงานรวมของแก๊สทั้งหมด)"
+          },
+          {
+            name: "ความจุความร้อนเชิงโมล กฎของเมเยอร์ และพลังงานภายใน (Eq. 21–30)",
+            tag: "slide",
+            math: eq('<msub><mi>Q</mi><mi>V</mi></msub><mo>=</mo><mi>n</mi><msub><mi>C</mi><mi>V</mi></msub><mi>Δ</mi><mi>T</mi><mspace width="1.5em"/><msub><mi>Q</mi><mi>P</mi></msub><mo>=</mo><mi>n</mi><msub><mi>C</mi><mi>P</mi></msub><mi>Δ</mi><mi>T</mi><mspace width="1.5em"/><msub><mi>C</mi><mi>P</mi></msub><mo>−</mo><msub><mi>C</mi><mi>V</mi></msub><mo>=</mo><mi>R</mi><mspace width="1.5em"/><mi>γ</mi><mo>=</mo><mfrac><msub><mi>C</mi><mi>P</mi></msub><msub><mi>C</mi><mi>V</mi></msub></mfrac><mspace width="1.5em"/><mi>U</mi><mo>=</mo><mfrac><mi>f</mi><mn>2</mn></mfrac><mi>n</mi><mi>R</mi><mi>T</mi><mspace width="1.5em"/><mi>Δ</mi><mi>U</mi><mo>=</mo><mfrac><mi>f</mi><mn>2</mn></mfrac><mi>n</mi><mi>R</mi><mi>Δ</mi><mi>T</mi><mo>=</mo><mi>n</mi><msub><mi>C</mi><mi>V</mi></msub><mi>Δ</mi><mi>T</mi>'),
+            desc: "สูตร <span class=\"sym\">&Delta;<i>U</i> = <i>nC</i><sub>V</sub>&Delta;<i>T</i></span> ใช้ได้กับ<strong>ทุกกระบวนการ</strong>ของแก๊สอุดมคติ (ไม่ว่าจะคงที่ <span class=\"sym\"><i>V</i></span> หรือ <span class=\"sym\"><i>P</i></span> หรือ Adiabatic)",
+            tip: "จำให้แม่น: <span class=\"sym\"><i>Q</i><sub>P</sub> = <i>nC</i><sub>P</sub>&Delta;<i>T</i></span> ใช้หาความร้อนตอนความดันคงที่ แต่เวลาหา <span class=\"sym\">&Delta;<i>U</i></span> ในกระบวนการเดียวกันยังคงใช้ <span class=\"sym\"><i>nC</i><sub>V</sub>&Delta;<i>T</i></span>"
+          },
+          {
+            name: "สมการกระบวนการ Adiabatic แบบผันกลับได้ (Eq. 36–37)",
+            tag: "slide",
+            math: eq('<mi>P</mi><msup><mi>V</mi><mi>γ</mi></msup><mo>=</mo><mtext>constant</mtext><mspace width="1.2em"/><mo>(</mo><msub><mi>P</mi><mi>i</mi></msub><msubsup><mi>V</mi><mi>i</mi><mi>γ</mi></msubsup><mo>=</mo><msub><mi>P</mi><mi>f</mi></msub><msubsup><mi>V</mi><mi>f</mi><mi>γ</mi></msubsup><mo>)</mo><mspace width="2em"/><mi>T</mi><msup><mi>V</mi><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mtext>constant</mtext><mspace width="1.2em"/><mo>(</mo><msub><mi>T</mi><mi>i</mi></msub><msubsup><mi>V</mi><mi>i</mi><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo>=</mo><msub><mi>T</mi><mi>f</mi></msub><msubsup><mi>V</mi><mi>f</mi><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo>)</mo>'),
+            desc: "สำหรับแก๊สอะตอมเดี่ยว <span class=\"sym\">&gamma; = 5/3 = 1.67</span> และแก๊สอะตอมคู่ (อากาศ/N<sub>2</sub>) ที่อุณหภูมิห้อง <span class=\"sym\">&gamma; = 7/5 = 1.40</span>",
+            tip: "ห้ามใช้ <span class=\"sym\"><i>T</i></span> เป็นองศาเซลเซียสใน <span class=\"sym\"><i>TV</i><sup>&gamma;&minus;1</sup> = const</span> เด็ดขาด ต้องใช้เคลวินเสมอ"
+          },
+          {
+            name: "สูตรประยุกต์: งานอะเดียแบติก ความสัมพันธ์ C_V กับ γ และความหนาแน่นแก๊ส",
+            tag: "applied",
+            math: eq('<msub><mi>C</mi><mi>V</mi></msub><mo>=</mo><mfrac><mi>R</mi><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mspace width="1.5em"/><msub><mi>W</mi><mtext>by,adiab</mtext></msub><mo>=</mo><mo>−</mo><mi>Δ</mi><mi>U</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mi>R</mi><mo>(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub><mo>)</mo></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mi>i</mi></msub><msub><mi>V</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>f</mi></msub><msub><mi>V</mi><mi>f</mi></msub></mrow><mrow><mi>γ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mspace width="1.5em"/><mi>ρ</mi><mo>=</mo><mfrac><mrow><mi>P</mi><mi>M</mi></mrow><mrow><mi>R</mi><mi>T</mi></mrow></mfrac>'),
+            desc: "ปรากฏในวิธีทำ Slide 62 และ Slide 64; มีประโยชน์มากเวลาโจทย์บอก <span class=\"sym\"><i>P, V, &gamma;</i></span> โดยไม่บอกจำนวนโมล <span class=\"sym\"><i>n</i></span>",
+            tip: "ถ้าโจทย์ถามงานที่ทำ<strong>ต่อแก๊ส</strong> (<span class=\"sym\"><i>W</i><sub>on</sub></span>) ในการอัดอะเดียแบติก ให้สลับตัวตั้งเป็น <span class=\"sym\"><i>T</i><sub>f</sub> &minus; <i>T</i><sub>i</sub></span> หรือ <span class=\"sym\">(<i>P</i><sub>f</sub><i>V</i><sub>f</sub> &minus; <i>P</i><sub>i</sub><i>V</i><sub>i</sub>)/(&gamma;&minus;1)</span>"
+          }
+        ],
+        problems: [
+          { type: "slide", q: "[Ex. Slide 22] จงหาอัตราเร็วรากที่สองของกำลังสองเฉลี่ย (<i>v</i><sub>rms</sub>) ของแก๊สไนโตรเจน (N<sub>2</sub>, <i>M</i> = 0.0280 kg/mol) ที่อุณหภูมิ 300 K", ans: "517 m/s", sol: "<span class=\"sym\"><i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>) = &radic;[3(8.314)(300) / 0.0280] = &radic;(267,235.7) = 516.9 m/s &approx; 517 m/s</span>" },
+          { type: "slide", q: "[Ex. Slide 24] ถังปริมาตร 0.300 m<sup>3</sup> บรรจุแก๊สฮีเลียม 2.00 mol ที่อุณหภูมิ 20.0 &deg;C จงหา (a) พลังงานจลน์การเลื่อนที่รวมทั้งหมด (b) พลังงานจลน์เฉลี่ยต่อโมเลกุล (c) หากเพิ่มอุณหภูมิเป็น 40.0 &deg;C พลังงานจลน์เพิ่มขึ้นเป็นสองเท่าหรือไม่?", ans: "(a) 7.31 kJ (7.30 kJ ที่ T=293 K) (b) 6.07 × 10⁻²¹ J (c) ไม่ใช่ เพิ่มขึ้น 1.07 เท่า", sol: "<span class=\"sym\"><i>T</i> = 20.0 + 273.15 = 293.15 K</span> (สไลด์ใช้ 293 K):<br>(a) <span class=\"sym\"><i>U</i> = <i>K</i><sub>tot,trans</sub> = (3/2)<i>nRT</i> = 1.5(2.00)(8.314)(293.15) = 7311.7 J = 7.31 kJ</span><br>(b) <span class=\"sym\">&langle;<i>K</i><sub>trans</sub>&rangle; = (3/2)<i>k</i><sub>B</sub><i>T</i> = 1.5(1.38&times;10<sup>&minus;23</sup>)(293.15) = 6.07&times;10<sup>&minus;21</sup> J</span><br>(c) ไม่เป็นสองเท่า เพราะต้องเทียบอัตราส่วนในหน่วยเคลวิน: <span class=\"sym\">313.15 / 293.15 = 1.068 &approx; 1.07</span> เท่า" },
+          { type: "slide", q: "[Ex. Slide 25] ระบบมีอนุภาค 9 ตัว มีอัตราเร็ว (m/s) คือ 5.00, 8.00, 12.0, 12.0, 12.0, 14.0, 14.0, 17.0, 20.0 จงหา (a) <i>v</i><sub>avg</sub> (b) <i>v</i><sub>rms</sub> และ (c) <i>v</i><sub>mp</sub>", ans: "(a) 12.7 m/s (b) 13.3 m/s (c) 12.0 m/s", sol: "(a) <span class=\"sym\"><i>v</i><sub>avg</sub> = (5+8+12+12+12+14+14+17+20)/9 = 114/9 = 12.67 m/s</span><br>(b) <span class=\"sym\">&langle;<i>v</i><sup>2</sup>&rangle; = (25+64+144+144+144+196+196+289+400)/9 = 1602/9 = 178 m<sup>2</sup>/s<sup>2</sup> &rArr; <i>v</i><sub>rms</sub> = &radic;178 = 13.34 m/s</span><br>(c) ค่าที่พบถี่ที่สุด: <span class=\"sym\"><i>v</i><sub>mp</sub> = 12.0 m/s</span> (สังเกต <span class=\"sym\"><i>v</i><sub>mp</sub> &lt; <i>v</i><sub>avg</sub> &lt; <i>v</i><sub>rms</sub></span>)" },
+          { type: "slide", q: "[Ex. Slide 32] กระบอกสูบบรรจุแก๊สฮีเลียม 3.00 mol ให้ความร้อนจาก 300 K เป็น 500 K ต้องถ่ายโอนความร้อนเท่าใดเมื่อ (a) ปริมาตรคงที่ (b) ความดันคงที่?", ans: "(a) Q_V = 7.50 kJ (b) Q_P = 12.5 kJ", sol: "ฮีเลียมเป็นแก๊สอะตอมเดี่ยว (<span class=\"sym\"><i>C</i><sub>V</sub> = 12.5</span>, <span class=\"sym\"><i>C</i><sub>P</sub> = 20.8 J/(mol&middot;K)</span>), <span class=\"sym\">&Delta;<i>T</i> = 200 K</span>:<br>(a) <span class=\"sym\"><i>Q</i><sub>V</sub> = <i>nC</i><sub>V</sub>&Delta;<i>T</i> = (3.00)(12.5)(200) = 7500 J = 7.50 kJ</span><br>(b) <span class=\"sym\"><i>Q</i><sub>P</sub> = <i>nC</i><sub>P</sub>&Delta;<i>T</i> = (3.00)(20.8)(200) = 12,480 J &approx; 12.5 kJ</span>" },
+          { type: "slide", q: "[Ex. Slide 37] ให้ความร้อนแก่แก๊สอุดมคติอะตอมคู่ 2.00 mol จากอุณหภูมิ 300 K เป็น 450 K จงหาพลังงานภายในที่เปลี่ยนแปลง &Delta;<i>U</i>", ans: "6.24 kJ", sol: "ที่ช่วงอุณหภูมิห้อง <span class=\"sym\"><i>C</i><sub>V</sub> = &frac52;<i>R</i></span>:<br><span class=\"sym\">&Delta;<i>U</i> = <i>nC</i><sub>V</sub>&Delta;<i>T</i> = (2.00)(&frac52; &times; 8.314)(450 &minus; 300) = 5 &times; 8.314 &times; 150 = 6235.5 J &approx; 6.24 kJ</span>" },
+          { type: "slide", q: "[Ex. Slide 45] อากาศถูกอัดตัวแบบ Adiabatic ผันกลับได้จากปริมาตร <i>V</i><sub>i</sub> เหลือ <i>V</i><sub>i</sub>/10 โดยเริ่มที่ <i>T</i><sub>i</sub> = 300 K (ให้ <i>&gamma;</i> = 1.40) จงหาอุณหภูมิสุดท้าย <i>T</i><sub>f</sub>", ans: "754 K", sol: "ใช้ <span class=\"sym\"><i>T</i><sub>i</sub><i>V</i><sub>i</sub><sup>&gamma;&minus;1</sup> = <i>T</i><sub>f</sub><i>V</i><sub>f</sub><sup>&gamma;&minus;1</sup></span>:<br><span class=\"sym\"><i>T</i><sub>f</sub> = <i>T</i><sub>i</sub>(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>)<sup>&gamma;&minus;1</sup> = 300(10)<sup>1.40&minus;1</sup> = 300(10)<sup>0.40</sup> = 753.6 K &approx; 754 K</span>" },
+          { type: "slide", q: "[Ex. Slide 46] ในกระบอกสูบเครื่องยนต์ดีเซล อากาศที่ 20.0 &deg;C (293 K), <i>P</i><sub>i</sub> = 1.00 atm, <i>V</i><sub>i</sub> = 800.0 cm<sup>3</sup> ถูกอัดแบบ Adiabatic เหลือ <i>V</i><sub>f</sub> = 60.0 cm<sup>3</sup> (<i>&gamma;</i> = 1.40) จงหา <i>P</i><sub>f</sub> และ <i>T</i><sub>f</sub>", ans: "P_f = 37.6 atm, T_f = 826 K (553 °C)", sol: "<span class=\"sym\"><i>P</i><sub>f</sub> = <i>P</i><sub>i</sub>(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>)<sup>&gamma;</sup> = 1.00(800.0/60.0)<sup>1.40</sup> = 37.58 atm &approx; 37.6 atm</span><br><span class=\"sym\"><i>T</i><sub>f</sub> = (<i>P</i><sub>f</sub><i>V</i><sub>f</sub> / <i>P</i><sub>i</sub><i>V</i><sub>i</sub>)<i>T</i><sub>i</sub> = [(37.58)(60.0)/(1.00)(800.0)](293) = 825.7 K &approx; 826 K</span> (ร้อนพอจุดระเบิดน้ำมันได้เอง)" },
+          { type: "slide", q: "[Conceptual 1 Slide 51] ภาชนะแข็งเกร็งได้รับความร้อนขณะที่จำนวนโมเลกุล <i>N</i> และปริมาตร <i>V</i> คงที่ จงอธิบายด้วยทฤษฎีจลน์ว่าเหตุใดความดันจึงเพิ่มขึ้น?", ans: "โมเลกุลเร็วขึ้น ทำให้แรงดลต่อการชน 1 ครั้งและความถี่ในการชนผนังเพิ่มขึ้นทั้งคู่", sol: "จาก <span class=\"sym\"><i>P</i> = (&frac23;)(<i>N/V</i>)&langle;<i>K</i><sub>trans</sub>&rangle;</span> เมื่อ <span class=\"sym\"><i>T</i></span> เพิ่ม โมเลกุลมีพลังงานจลน์เฉลี่ยและความเร็วมากขึ้น จึงชนผนังด้วยโมเมนตัมที่มากขึ้น และเดินทางกลับไปชนผนังซ้ำถี่ขึ้น ทำให้ความดันสูงขึ้น" },
+          { type: "slide", q: "[Conceptual 2 Slide 52] แก๊สฮีเลียมและแก๊สออกซิเจนอยู่ที่อุณหภูมิเดียวกัน จงเปรียบเทียบ (1) พลังงานจลน์เฉลี่ยการเลื่อนที่ (2) อัตราเร็ว <i>v</i><sub>rms</sub> และ (3) เวกเตอร์ความเร็วเฉลี่ย", ans: "(1) เท่ากัน (2) He > O₂ (3) ศูนย์เท่ากันทั้งคู่", sol: "(1) พลังงานจลน์เฉลี่ย <span class=\"sym\">&langle;<i>K</i><sub>trans</sub>&rangle; = &frac32;<i>k</i><sub>B</sub><i>T</i></span> ขึ้นกับ <span class=\"sym\"><i>T</i></span> อย่างเดียว จึงเท่ากัน<br>(2) จาก <span class=\"sym\"><i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>)</span> เพราะ <span class=\"sym\"><i>M</i><sub>He</sub> &lt; <i>M</i><sub>O2</sub></span> ดังนั้น <span class=\"sym\"><i>v</i><sub>rms,He</sub> &gt; <i>v</i><sub>rms,O2</sub></span><br>(3) เพราะการเคลื่อนที่สุ่มทุกทิศทางเท่ากัน เวกเตอร์ความเร็วเฉลี่ย <span class=\"sym\">&langle;<i>v</i>&#x20d7;&rangle; = 0</span> ทั้งคู่" },
+          { type: "slide", q: "[Conceptual 3 Slide 53] แก๊สอุดมคติเหมือนกันสองตัวอย่างเปลี่ยนอุณหภูมิจากค่าเริ่มต้นเดียวกันไปยังค่าสุดท้ายเดียวกันด้วยกระบวนการต่างกัน ค่า &Delta;<i>U</i>, <i>Q</i> และ <i>W</i> จำเป็นต้องเท่ากันหรือไม่?", ans: "ΔU เท่ากันแน่นอน แต่ Q และ W ไม่จำเป็นต้องเท่ากัน", sol: "<span class=\"sym\"><i>U</i></span> เป็นฟังก์ชันสถานะและขึ้นกับ <span class=\"sym\"><i>T</i></span> เท่านั้น (<span class=\"sym\">&Delta;<i>U</i> = <i>nC</i><sub>V</sub>&Delta;<i>T</i></span>) จึงเท่ากันทั้งสองตัวอย่าง แต่ <span class=\"sym\"><i>Q</i></span> และ <span class=\"sym\"><i>W</i></span> เป็นปริมาณเส้นทาง จึงมีค่าต่างกันได้ตามกระบวนการ" },
+          { type: "slide", q: "[Conceptual 4 Slide 54] แก๊สเหมือนกันสองตัวอย่างเพิ่มอุณหภูมิเท่ากัน: A อุ่นที่ปริมาตรคงที่ ส่วน B อุ่นที่ความดันคงที่ จงเปรียบเทียบ &Delta;<i>U</i>, <i>Q</i> และ <i>W</i><sub>by</sub>", ans: "ΔU_A = ΔU_B, W_B > W_A (= 0), Q_B > Q_A", sol: "อุณหภูมิเปลี่ยนเท่ากันได้ <span class=\"sym\">&Delta;<i>U</i><sub>A</sub> = &Delta;<i>U</i><sub>B</sub></span>; ตัวอย่าง A ไม่ขยายตัวจึง <span class=\"sym\"><i>W</i><sub>A</sub> = 0</span> ส่วน B ขยายตัวได้ <span class=\"sym\"><i>W</i><sub>B</sub> &gt; 0</span>; จาก <span class=\"sym\"><i>Q</i> = &Delta;<i>U</i> + <i>W</i><sub>by</sub></span> จึงได้ว่า <span class=\"sym\"><i>Q</i><sub>B</sub> &gt; <i>Q</i><sub>A</sub></span>" },
+          { type: "slide", q: "[Conceptual 5 Slide 55] แก๊สในกระบอกสูบหุ้มฉนวนขยายตัวดันลูกสูบ นักเรียนคนหนึ่งกล่าวว่า 'ไม่มีความร้อนเข้าหรือออก ดังนั้นอุณหภูมิจึงคงที่' จงประเมินคำกล่าวนี้", ans: "คำกล่าวนี้ 'ผิด' — อุณหภูมิลดลง (เป็น Adiabatic ไม่ใช่ Isothermal)", sol: "ความร้อนเป็นศูนย์ (<span class=\"sym\"><i>Q</i> = 0</span>) เป็นนิยามของ Adiabatic เมื่อแก๊สขยายตัวทำงาน <span class=\"sym\"><i>W</i><sub>by</sub> &gt; 0</span> จากกฎข้อ 1 จะได้ <span class=\"sym\">&Delta;<i>U</i> = &minus;<i>W</i><sub>by</sub> &lt; 0</span> พลังงานภายในและอุณหภูมิของแก๊สจึงลดลง" },
+          { type: "slide", q: "[Numerical 1 Slide 56] ลูกโป่งทรงกลมเส้นผ่านศูนย์กลาง 30.0 cm บรรจุแก๊สฮีเลียม (<i>M</i> = 4.00 g/mol) ที่ 20.0 &deg;C และ 1.00 atm จงหา (a) จำนวนอะตอม <i>N</i> (b) พลังงานจลน์เฉลี่ยต่ออะตอม (c) อัตราเร็ว <i>v</i><sub>rms</sub>", ans: "(a) 3.54 × 10²³ อะตอม (b) 6.07 × 10⁻²¹ J (c) 1352 m/s", sol: "รัศมี <span class=\"sym\"><i>r</i> = 0.150 m</span>, <span class=\"sym\"><i>V</i> = (4/3)&pi;(0.150)<sup>3</sup> = 0.01414 m<sup>3</sup></span>, <span class=\"sym\"><i>T</i> = 293.15 K</span>, <span class=\"sym\"><i>P</i> = 101,325 Pa</span>:<br>(a) <span class=\"sym\"><i>N</i> = <i>PV</i>/(<i>k</i><sub>B</sub><i>T</i>) = (101,325)(0.01414) / [(1.3806&times;10<sup>&minus;23</sup>)(293.15)] = 3.54&times;10<sup>23</sup></span> อะตอม<br>(b) <span class=\"sym\">&langle;<i>K</i><sub>trans</sub>&rangle; = (3/2)<i>k</i><sub>B</sub><i>T</i> = 6.07&times;10<sup>&minus;21</sup> J</span><br>(c) <span class=\"sym\"><i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>) = &radic;[3(8.314)(293.15)/0.00400] = 1352 m/s</span> (หมายเหตุ: ในลายมือสไลด์ได้ ~1346 m/s)" },
+          { type: "slide", q: "[Numerical 2 Slide 58] แก๊สอุดมคติอะตอมคู่เริ่มต้นที่ (<i>P, V</i>) ถูกทำให้ความดันเพิ่มเป็น 3 เท่าและปริมาตรเพิ่มเป็น 2 เท่า โดยขั้นตอนแรกทำที่ความดันคงที่และขั้นตอนที่สองทำที่ปริมาตรคงที่ จงหาปริมาณความร้อนรวมที่ถ่ายโอนให้แก๊สในรูป <i>PV</i>", ans: "13.5 PV", sol: "สำหรับอะตอมคู่ <span class=\"sym\"><i>C</i><sub>P</sub> = (7/2)<i>R</i></span>, <span class=\"sym\"><i>C</i><sub>V</sub> = (5/2)<i>R</i></span>:<br>ขั้น 1 <span class=\"sym\">(<i>P, V</i>) &rarr; (<i>P</i>, 2<i>V</i>)</span> ความดันคงที่: <span class=\"sym\"><i>Q</i><sub>1</sub> = <i>nC</i><sub>P</sub>&Delta;<i>T</i><sub>1</sub> = (7/2)(<i>nR</i>&Delta;<i>T</i><sub>1</sub>) = (7/2)[<i>P</i>(2<i>V</i>) &minus; <i>PV</i>] = 3.5<i>PV</i></span><br>ขั้น 2 <span class=\"sym\">(<i>P</i>, 2<i>V</i>) &rarr; (3<i>P</i>, 2<i>V</i>)</span> ปริมาตรคงที่: <span class=\"sym\"><i>Q</i><sub>2</sub> = <i>nC</i><sub>V</sub>&Delta;<i>T</i><sub>2</sub> = (5/2)(<i>nR</i>&Delta;<i>T</i><sub>2</sub>) = (5/2)[3<i>P</i>(2<i>V</i>) &minus; <i>P</i>(2<i>V</i>)] = (5/2)(4<i>PV</i>) = 10.0<i>PV</i></span><br>รวม <span class=\"sym\"><i>Q</i><sub>total</sub> = 3.5<i>PV</i> + 10.0<i>PV</i> = 13.5<i>PV</i></span>" },
+          { type: "slide", q: "[Numerical 3 Slide 59–60] แก๊สไฮโดรเจน (H<sub>2</sub>) 1.00 mol ถูกให้ความร้อนที่ความดันคงที่จาก 300 K เป็น 420 K จงหา (a) ความร้อน <i>Q</i> (b) พลังงานภายในที่เพิ่ม &Delta;<i>U</i> และ (c) งานที่ทำต่อแก๊ส <i>W</i><sub>on</sub>", ans: "(a) 3.49 kJ (หรือ 3.46 kJ จากตาราง) (b) 2.49 kJ (2.45 kJ) (c) -998 J (-1008 J)", sol: "<span class=\"sym\">&Delta;<i>T</i> = 420 &minus; 300 = 120 K</span>:<br><strong>แบบโมเดลอะตอมคู่อุดมคติ</strong> (<span class=\"sym\"><i>C</i><sub>P</sub> = 3.5<i>R</i></span>, <span class=\"sym\"><i>C</i><sub>V</sub> = 2.5<i>R</i></span>):<br>(a) <span class=\"sym\"><i>Q</i> = (1.00)(3.5 &times; 8.314)(120) = 3492 J</span><br>(b) <span class=\"sym\">&Delta;<i>U</i> = (1.00)(2.5 &times; 8.314)(120) = 2494 J</span><br>(c) <span class=\"sym\"><i>W</i><sub>by</sub> = <i>Q</i> &minus; &Delta;<i>U</i> = +998 J &rArr; <i>W</i><sub>on</sub> = &minus;998 J</span><br><em>(หากใช้ค่าทดลอง Slide 31 ของ H<sub>2</sub>: <span class=\"sym\"><i>C</i><sub>P</sub> = 28.8</span>, <span class=\"sym\"><i>C</i><sub>V</sub> = 20.4</span> จะได้ <span class=\"sym\"><i>Q</i> = 3456 J, &Delta;<i>U</i> = 2448 J, <i>W</i><sub>on</sub> = &minus;1008 J</span>)</em>" },
+          { type: "slide", q: "[Numerical 4 Slide 61] แก๊สอุดมคติอะตอมคู่ (<i>&gamma;</i> = 1.40) ขยายตัวแบบ Adiabatic ผันกลับได้จาก <i>V</i><sub>i</sub> เป็น 2<i>V</i><sub>i</sub> เริ่มต้นที่ 400 K จงหาอุณหภูมิสุดท้าย", ans: "303 K", sol: "<span class=\"sym\"><i>T</i><sub>f</sub> = <i>T</i><sub>i</sub>(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>)<sup>&gamma;&minus;1</sup> = 400(1/2)<sup>1.40&minus;1</sup> = 400(0.5)<sup>0.40</sup> = 303.1 K &approx; 303 K</span>" },
+          { type: "slide", q: "[Numerical 5 Slide 62–63] ต้องทำงานต่อแก๊สเท่าใดเพื่ออัดอากาศ 5.00 mol (<i>&gamma;</i> = 1.40) ที่ 20.0 &deg;C และ 1.00 atm ให้เหลือ 1/10 ของปริมาตรเดิม (a) แบบ Isothermal (b) แบบ Adiabatic และหาความดันสุดท้ายใน (c) Isothermal (d) Adiabatic", ans: "(a) 28.1 kJ (b) 46.1 kJ (c) 10.0 atm (d) 25.1 atm", sol: "<span class=\"sym\"><i>T</i><sub>i</sub> = 293.15 K</span>:<br>(a) Isothermal: <span class=\"sym\"><i>W</i><sub>on</sub> = &minus;<i>nRT</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) = <i>nRT</i> ln(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>) = (5.00)(8.314)(293.15) ln(10) = 2.81&times;10<sup>4</sup> J</span><br>(b) Adiabatic: <span class=\"sym\"><i>T</i><sub>f</sub> = 293.15(10)<sup>0.40</sup> = 736.36 K</span><br><span class=\"sym\"><i>W</i><sub>on</sub> = &Delta;<i>U</i> = [<i>nR</i>/(&gamma; &minus; 1)](<i>T</i><sub>f</sub> &minus; <i>T</i><sub>i</sub>) = [(5.00)(8.314)/0.40](736.36 &minus; 293.15) = 4.61&times;10<sup>4</sup> J</span><br>(c) <span class=\"sym\"><i>P</i><sub>f</sub> = <i>P</i><sub>i</sub>(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>) = 1.00(10) = 10.0 atm</span><br>(d) <span class=\"sym\"><i>P</i><sub>f</sub> = <i>P</i><sub>i</sub>(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>)<sup>1.40</sup> = 1.00(10)<sup>1.40</sup> = 25.1 atm</span>" },
+          { type: "slide", q: "[Challenge Slide 64: สูบจักรยาน] อากาศเริ่มต้นที่ <i>P</i><sub>i</sub> = 1.00 atm, <i>T</i><sub>i</sub> = 300 K ปริมาตร <i>V</i><sub>i</sub> ถูกอัดอย่างรวดเร็ว (Adiabatic, <i>&gamma;</i> = 1.40) เหลือ <i>V</i><sub>i</sub>/8 จงหา <i>T</i><sub>f</sub> และ <i>P</i><sub>f</sub> พร้อมอธิบายระดับโมเลกุล", ans: "T_f = 689 K, P_f = 18.4 atm", sol: "<span class=\"sym\"><i>T</i><sub>f</sub> = 300(8)<sup>0.40</sup> = 689.2 K &approx; 689 K</span>; <span class=\"sym\"><i>P</i><sub>f</sub> = 1.00(8)<sup>1.40</sup> = 18.38 atm &approx; 18.4 atm</span><br><strong>คำอธิบายระดับโมเลกุล:</strong> เมื่ออัดเร็วจนความร้อนถ่ายเทไม่ทัน (<span class=\"sym\"><i>Q</i> &approx; 0</span>) ลูกสูบที่เคลื่อนเข้าชนโมเลกุลอากาศให้กระดอนกลับเร็วขึ้น ทำให้พลังงานจลน์เฉลี่ย (<span class=\"sym\">&langle;<i>K</i><sub>trans</sub>&rangle;</span>) และอุณหภูมิสูงขึ้นมาก ทั้งยังมีโมเลกุลหนาแน่นขึ้น (<span class=\"sym\"><i>N/V</i></span> เพิ่ม 8 เท่า) ความดันจึงพุ่งขึ้น 18.4 เท่า" },
+          { type: "slide", q: "[Conceptual Slide 48 Exit] อธิบายสั้นๆ ว่าเหตุใดสูตรความดันระดับโมเลกุลจึงขึ้นกับ &langle;<i>v</i><sup>2</sup>&rangle; ไม่ใช่ &langle;<i>v</i>&rangle;?", ans: "เพราะ <v> = 0 ในสมดุล แต่การชนแต่ละครั้งทั้งแรงดลและอัตราการชนต่างแปรผันตามอัตราเร็ว", sol: "โมเลกุลวิ่งสุ่มทุกทิศทางเท่ากัน ค่าเฉลี่ยความเร็วเวกเตอร์และ <span class=\"sym\">&langle;<i>v</i><sub>x</sub>&rangle;</span> จึงเป็นศูนย์ นอกจากนี้แรงดลต่อการชน 1 ครั้งแปรผันตาม <span class=\"sym\">|<i>v</i><sub>x</sub>|</span> และความถี่การชนแปรผันตาม <span class=\"sym\">|<i>v</i><sub>x</sub>|</span> ผลคูณจึงแปรผันตรงกับ <span class=\"sym\">&langle;<i>v</i><sub>x</sub><sup>2</sup>&rangle; = &frac13;&langle;<i>v</i><sup>2</sup>&rangle;</span>" },
+          { type: "extra", q: "แก๊สออกซิเจน (O<sub>2</sub>) จำนวน 3.00 mol บรรจุในถัง 20.0 L ที่อุณหภูมิ 27.0 &deg;C จงหาความดันของแก๊สทั้งในหน่วย atm และ Pa และหาจำนวนโมเลกุล <i>N</i> (ฝึกเลือกใช้ R = 0.08206 vs 8.314)", ans: "P = 3.70 atm (374.3 kPa), N = 1.807 × 10²⁴ โมเลกุล", sol: "<span class=\"sym\"><i>T</i> = 27.0 + 273.15 = 300.15 K</span><br><strong>ใช้ R = 0.08206</strong> (หน่วย atm และ L): <span class=\"sym\"><i>P</i> = (3.00)(0.08206)(300.15)/20.0 = 3.695 atm</span><br><strong>ใช้ R = 8.314</strong> (แปลง <span class=\"sym\"><i>V</i> = 0.0200 m<sup>3</sup></span>): <span class=\"sym\"><i>P</i> = (3.00)(8.314)(300.15)/0.0200 = 374,317 Pa = 374.3 kPa</span><br>จำนวนโมเลกุล: <span class=\"sym\"><i>N</i> = <i>nN</i><sub>A</sub> = 3.00 &times; 6.022&times;10<sup>23</sup> = 1.807&times;10<sup>24</sup></span> โมเลกุล" },
+          { type: "extra", q: "กล่องลูกบาศก์ยาวด้านละ <i>L</i> = 0.20 m บรรจุแก๊ส N<sub>2</sub> (<i>M</i> = 28.0 g/mol) จำนวน <i>N</i> = 1.0&times;10<sup>23</sup> โมเลกุล ที่มี <i>v</i><sub>rms</sub> = 500 m/s จงหาความดันภายในกล่อง", ans: "48.4 kPa", sol: "มวล 1 โมเลกุล <span class=\"sym\"><i>m</i> = 0.0280 / (6.022&times;10<sup>23</sup>) = 4.650&times;10<sup>&minus;26</sup> kg</span>, ปริมาตร <span class=\"sym\"><i>V</i> = (0.20)<sup>3</sup> = 0.0080 m<sup>3</sup></span><br><span class=\"sym\"><i>P</i> = (1/3)(<i>N</i>/<i>V</i>)<i>m</i>&langle;<i>v</i><sup>2</sup>&rangle; = (1/3)(1.0&times;10<sup>23</sup>/0.0080)(4.650&times;10<sup>&minus;26</sup>)(500<sup>2</sup>) = 48,434 Pa = 48.4 kPa</span>" },
+          { type: "extra", q: "จงคำนวณอัตราเร็วทั้ง 3 ชนิดจากสมการ Maxwell-Boltzmann สำหรับแก๊ส O<sub>2</sub> (<i>M</i> = 32.0 g/mol) ที่อุณหภูมิ 300 K", ans: "v_mp = 395 m/s, v_avg = 446 m/s, v_rms = 484 m/s", sol: "แปลง <span class=\"sym\"><i>M</i> = 0.0320 kg/mol</span>:<br><span class=\"sym\"><i>v</i><sub>mp</sub> = &radic;(2<i>RT</i>/<i>M</i>) = &radic;[2(8.314)(300)/0.0320] = 394.8 m/s</span><br><span class=\"sym\"><i>v</i><sub>avg</sub> = &radic;(8<i>RT</i>/(&pi;<i>M</i>)) = &radic;[8(8.314)(300)/(&pi; &times; 0.0320)] = 445.5 m/s</span><br><span class=\"sym\"><i>v</i><sub>rms</sub> = &radic;(3<i>RT</i>/<i>M</i>) = &radic;[3(8.314)(300)/0.0320] = 483.6 m/s</span>" },
+          { type: "extra", q: "ที่อุณหภูมิใดแก๊สไฮโดรเจน (H<sub>2</sub>, <i>M</i> = 2.02 g/mol) จะมีอัตราเร็ว <i>v</i><sub>rms</sub> เท่ากับแก๊สออกซิเจน (O<sub>2</sub>, <i>M</i> = 32.0 g/mol) ที่อุณหภูมิ 320 K?", ans: "20.2 K", sol: "<span class=\"sym\">&radic;(3<i>RT</i><sub>H2</sub>/<i>M</i><sub>H2</sub>) = &radic;(3<i>RT</i><sub>O2</sub>/<i>M</i><sub>O2</sub>) &rArr; <i>T</i><sub>H2</sub> = <i>T</i><sub>O2</sub>(<i>M</i><sub>H2</sub>/<i>M</i><sub>O2</sub>)</span><br><span class=\"sym\"><i>T</i><sub>H2</sub> = 320 &times; (2.02 / 32.0) = 20.20 K</span>" },
+          { type: "extra", q: "แก๊สอะตอมคู่ 4.00 mol ได้รับความร้อนจนอุณหภูมิเพิ่มขึ้น &Delta;<i>T</i> = 100 K จงหา &Delta;<i>U</i> ใน 3 ช่วงอุณหภูมิ: (a) ต่ำมาก (~50 K, <i>f</i> = 3) (b) อุณหภูมิห้อง (~300 K, <i>f</i> = 5) (c) สูงมาก (~2000 K, <i>f</i> = 7)", ans: "(a) 4.99 kJ (b) 8.31 kJ (c) 11.64 kJ", sol: "ใช้ <span class=\"sym\">&Delta;<i>U</i> = (<i>f</i>/2)<i>nR</i>&Delta;<i>T</i></span>:<br>(a) <span class=\"sym\">(3/2)(4.00)(8.314)(100) = 4988 J = 4.99 kJ</span><br>(b) <span class=\"sym\">(5/2)(4.00)(8.314)(100) = 8314 J = 8.31 kJ</span><br>(c) <span class=\"sym\">(7/2)(4.00)(8.314)(100) = 11,640 J = 11.64 kJ</span>" },
+          { type: "extra", q: "แก๊สอุดมคติชนิดหนึ่งวัดค่า <i>C</i><sub>V</sub> ได้ 20.8 J/(mol&middot;K) จงหา <i>C</i><sub>P</sub>, ค่า <i>&gamma;</i> และจำนวนองศาอิสระ <i>f</i> เพื่อจำแนกชนิดแก๊ส", ans: "C_P = 29.1 J/(mol·K), γ = 1.40, f = 5 (แก๊สอะตอมคู่)", sol: "จากเมเยอร์: <span class=\"sym\"><i>C</i><sub>P</sub> = <i>C</i><sub>V</sub> + <i>R</i> = 20.8 + 8.314 = 29.11 J/(mol&middot;K)</span><br><span class=\"sym\"><i>&gamma;</i> = <i>C</i><sub>P</sub>/<i>C</i><sub>V</sub> = 29.11/20.8 = 1.40</span><br><span class=\"sym\"><i>f</i> = 2<i>C</i><sub>V</sub>/<i>R</i> = 2(20.8)/8.314 = 5.00</span> &rArr; เป็นแก๊สอะตอมคู่ที่อุณหภูมิห้อง" },
+          { type: "extra", q: "แก๊สอะตอมเดี่ยว 2.00 mol (<i>&gamma;</i> = 5/3) ที่อุณหภูมิ 400 K ขยายตัวแบบ Adiabatic จนปริมาตรเพิ่มเป็น 2 เท่า จงหาอุณหภูมิสุดท้าย <i>T</i><sub>f</sub> และงานที่แก๊สทำ <i>W</i><sub>by</sub>", ans: "T_f = 252.0 K, W_by = +3.69 kJ", sol: "<span class=\"sym\"><i>T</i><sub>f</sub> = <i>T</i><sub>i</sub>(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>)<sup>&gamma;&minus;1</sup> = 400(0.5)<sup>2/3</sup> = 252.0 K</span><br><span class=\"sym\">&Delta;<i>U</i> = <i>nC</i><sub>V</sub>&Delta;<i>T</i> = (2.00)(1.5 &times; 8.314)(252.0 &minus; 400) = &minus;3692 J</span><br>เพราะ <span class=\"sym\"><i>Q</i> = 0 &rArr; <i>W</i><sub>by</sub> = &minus;&Delta;<i>U</i> = +3692 J = +3.69 kJ</span>" },
+          { type: "extra", q: "แก๊สอุดมคติ (<i>&gamma;</i> = 1.40) ขยายตัวแบบ Adiabatic จาก <i>P</i><sub>i</sub> = 5.00&times;10<sup>5</sup> Pa, <i>V</i><sub>i</sub> = 2.00&times;10<sup>&minus;3</sup> m<sup>3</sup> เป็น <i>V</i><sub>f</sub> = 6.00&times;10<sup>&minus;3</sup> m<sup>3</sup> จงหาความดันสุดท้าย <i>P</i><sub>f</sub> และงาน <i>W</i><sub>by</sub>", ans: "P_f = 107.4 kPa, W_by = +889 J", sol: "<span class=\"sym\"><i>P</i><sub>f</sub> = <i>P</i><sub>i</sub>(<i>V</i><sub>i</sub>/<i>V</i><sub>f</sub>)<sup>&gamma;</sup> = 5.00&times;10<sup>5</sup>(2.00/6.00)<sup>1.40</sup> = 107,399 Pa = 107.4 kPa</span><br>ใช้สูตรประยุกต์: <span class=\"sym\"><i>W</i><sub>by</sub> = (<i>P</i><sub>i</sub><i>V</i><sub>i</sub> &minus; <i>P</i><sub>f</sub><i>V</i><sub>f</sub>)/(&gamma; &minus; 1) = [(500,000)(0.002) &minus; (107,399)(0.006)] / 0.40 = 355.6 / 0.40 = 889.0 J</span>" },
+          { type: "extra", q: "จงคำนวณความหนาแน่นของแก๊สไนโตรเจน (N<sub>2</sub>, <i>M</i> = 28.0 g/mol) ที่ความดัน 2.00 atm และอุณหภูมิ 27.0 &deg;C", ans: "2.27 kg/m³", sol: "ใช้ <span class=\"sym\"><i>&rho;</i> = <i>PM</i>/(<i>RT</i>)</span> โดยแปลง <span class=\"sym\"><i>P</i> = 2.00 &times; 101,325 = 202,650 Pa</span>, <span class=\"sym\"><i>M</i> = 0.0280 kg/mol</span>, <span class=\"sym\"><i>T</i> = 300.15 K</span>:<br><span class=\"sym\"><i>&rho;</i> = (202,650 &times; 0.0280) / (8.314 &times; 300.15) = 2.274 kg/m<sup>3</sup></span>" },
+          { type: "extra", q: "ยางจักรยานปริมาตรคงที่วัดความดันเกจตอนเช้าที่ 15.0 &deg;C ได้ 220 kPa หากจอดตากแดดจนอากาศในยางร้อนขึ้นเป็น 45.0 &deg;C เกจวัดความดันจะอ่านได้กี่ kPa? (กำหนดความดันบรรยากาศ <i>P</i><sub>0</sub> = 101.3 kPa)", ans: "253.5 kPa", sol: "ต้องเปลี่ยนเป็น<strong>ความดันสัมบูรณ์</strong>และ<strong>อุณหภูมิเคลวิน</strong>ก่อนใช้กฎแก๊ส:<br><span class=\"sym\"><i>P</i><sub>1</sub> = 220 + 101.3 = 321.3 kPa</span>, <span class=\"sym\"><i>T</i><sub>1</sub> = 288.15 K</span>, <span class=\"sym\"><i>T</i><sub>2</sub> = 318.15 K</span><br><span class=\"sym\"><i>P</i><sub>2</sub> = <i>P</i><sub>1</sub>(<i>T</i><sub>2</sub>/<i>T</i><sub>1</sub>) = 321.3 &times; (318.15/288.15) = 354.75 kPa</span><br>ความดันเกจใหม่ <span class=\"sym\"><i>P</i><sub>g2</sub> = 354.75 &minus; 101.3 = 253.45 kPa</span>" },
+          { type: "extra", q: "แก๊สอะตอมเดี่ยว 1.50 mol จากสถานะ A(300 K, 10.0 L) ถูกอุ่นที่ปริมาตรคงที่จนอุณหภูมิเป็น 600 K แล้วขยายตัวที่อุณหภูมิคงที่ต่อไปจนปริมาตรเป็น 20.0 L จงหาความร้อนรวม <i>Q</i><sub>tot</sub> ที่แก๊สได้รับ", ans: "10.80 kJ", sol: "ช่วงที่ 1 (Isochoric): <span class=\"sym\"><i>Q</i><sub>1</sub> = <i>nC</i><sub>V</sub>&Delta;<i>T</i> = (1.50)(1.5 &times; 8.314)(600 &minus; 300) = 5612 J</span><br>ช่วงที่ 2 (Isothermal ที่ 600 K): <span class=\"sym\"><i>Q</i><sub>2</sub> = <i>W</i><sub>2</sub> = <i>nRT</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) = (1.50)(8.314)(600) ln(20.0/10.0) = 5187 J</span><br>รวม <span class=\"sym\"><i>Q</i><sub>tot</sub> = 5612 + 5187 = 10,799 J &approx; 10.80 kJ</span>" }
+        ]
+      },
+
+      4: {
+        title: "Week 4 (สัปดาห์ที่ 12): Thermodynamics II — Heat Engines, Entropy, and the Second Law",
+        subtitle: "เทอร์โมไดนามิกส์ 2: ทิศทางกระบวนการ ผันกลับได้/ไม่ได้ เครื่องจักรความร้อน ตู้เย็น ปั๊มความร้อน ขีดจำกัดคาร์โนต์ กฎข้อที่ 2 และเอนโทรปี",
+        theory: [
+          {
+            head: "1. ทิศทางของกระบวนการธรรมชาติ และความผันกลับได้/ไม่ได้",
+            body: `<ul>
+              <li><strong>กฎข้อที่ 1 ดุลพลังงานได้ทั้งสองทิศทาง แต่ไม่ระบุทิศทางที่เกิดขึ้นจริง</strong> เช่น กาแฟร้อนเย็นลงเองได้แต่ไม่ร้อนขึ้นเอง, แก๊สกระจายเต็มภาชนะแต่ไม่กลับมารวมครึ่งเดียวเอง, พลังงานกลเปลี่ยนเป็นความร้อนผ่านแรงเสียดทาน</li>
+              <li><strong>กระบวนการผันกลับได้ (Reversible process)</strong>: อุดมคติที่ทุกสถานะระหว่างทางเป็นสมดุล, ผลต่างขับเคลื่อนเล็กจิ๋ว (infinitesimal), สามารถฟื้นฟูทั้งระบบและสิ่งแวดล้อมกลับสภาพเดิมได้ทุกประการ และปราศจากแรงเสียดทาน/ความปั่นป่วน/การสูญเสีย
+                <br><em>ข้อสังเกตสำคัญ (Slide 12)</em>: กระบวนการกึ่งสถิต (Quasi-static) จำเป็นต่อการผันกลับได้เชิงกล แต่<strong>ไม่เพียงพอ</strong>หากยังมีแรงเสียดทานหรือความต่างอุณหภูมิจำกัดหลงเหลืออยู่</li>
+              <li><strong>กระบวนการผันกลับไม่ได้ (Irreversible process)</strong>: กระบวนการธรรมชาติทั้งหมดที่เป็นแบบทางเดียว ไม่สามารถย้อนกลับด้วยเพียงการปรับสิ่งแวดล้อมเล็กน้อย</li>
+              <li><strong>แหล่งกำเนิดความไม่ผันกลับได้ (Slide 13):</strong>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>กลไก</th><th>ตัวอย่างในระบบจริง</th></tr></thead>
+                  <tbody>
+                    <tr><td>Friction (แรงเสียดทาน)</td><td>ซีลลูกสูบ, แบริ่ง</td></tr>
+                    <tr><td>Finite temperature difference</td><td>เครื่องแลกเปลี่ยนความร้อน</td></tr>
+                    <tr><td>Unrestrained expansion</td><td>แก๊สขยายตัวสู่สุญญากาศ</td></tr>
+                    <tr><td>Turbulence / viscosity</td><td>การไหลเร็วผ่านวาล์ว</td></tr>
+                    <tr><td>Mixing / diffusion</td><td>แก๊สผสมกันหลังดึงแผ่นกั้นออก</td></tr>
+                  </tbody>
+                </table></div>
+              </li>
+              <li><strong>ตัวอย่างขยายตัวอิสระสู่สุญญากาศ (Slide 14)</strong>: ไม่มีเส้นทางสมดุล, <span class="sym"><i>Q</i> = 0, <i>W</i><sub>by</sub> = 0, &Delta;<i>U</i> = 0</span> (แก๊สอุดมคติ), ผันกลับไม่ได้ และแม้ <span class="sym"><i>Q</i> = 0</span> <strong>เอนโทรปีของระบบก็เพิ่มขึ้น</strong></li>
+            </ul>`
+          },
+          {
+            head: "2. เครื่องจักรความร้อน ตู้เย็น และปั๊มความร้อน",
+            body: `<ul>
+              <li><strong>อ่างความร้อน (Reservoir)</strong>: ระบบขนาดใหญ่มากที่มีอุณหภูมิสม่ำเสมอไม่เปลี่ยนแปลงไม่ว่าจะถ่ายเทความร้อนเข้าหรือออกเท่าใด (เช่น มหาสมุทร บรรยากาศ แม่น้ำ)</li>
+              <li><strong>กำลัง vs ประสิทธิภาพ (Slide 20)</strong>: ประสิทธิภาพ (<span class="sym"><i>e</i></span>) ไม่ได้เป็นตัวกำหนดกำลัง (<span class="sym">&#x1D4AB;</span>) กำลังขึ้นกับความถี่รอบการทำงาน (<span class="sym">&#x1D4AB; = <i>W</i><sub>cycle</sub>/&tau; = <i>fW</i><sub>cycle</sub></span>)</li>
+              <li><strong>เปรียบเทียบอุปกรณ์ทั้ง 3 ชนิดที่ทำงานเป็นวัฏจักร (<span class="sym">&Delta;<i>U</i> = 0</span>) (Slide 25):</strong>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>อุปกรณ์</th><th>ผลลัพธ์ที่ต้องการ (ตัวเศษ)</th><th>สิ่งที่ต้องป้อน (ตัวส่วน)</th><th>ดัชนีสมรรถนะ</th></tr></thead>
+                  <tbody>
+                    <tr><td>Heat engine (เครื่องจักรความร้อน)</td><td><span class="sym"><i>W</i><sub>net,by</sub></span></td><td><span class="sym"><i>Q</i><sub>H</sub></span></td><td><span class="sym"><i>e</i> = <i>W</i><sub>by</sub>/|<i>Q</i><sub>H</sub>|</span></td></tr>
+                    <tr><td>Refrigerator (ตู้เย็น)</td><td>ดึง <span class="sym"><i>Q</i><sub>C</sub></span> จากที่เย็น</td><td><span class="sym"><i>W</i><sub>in</sub></span></td><td><span class="sym">COP<sub>R</sub> = |<i>Q</i><sub>C</sub>|/|<i>W</i><sub>in</sub>|</span></td></tr>
+                    <tr><td>Heat pump (ปั๊มความร้อน)</td><td>ส่ง <span class="sym"><i>Q</i><sub>H</sub></span> ให้ที่ร้อน</td><td><span class="sym"><i>W</i><sub>in</sub></span></td><td><span class="sym">COP<sub>HP</sub> = |<i>Q</i><sub>H</sub>|/|<i>W</i><sub>in</sub>|</span></td></tr>
+                  </tbody>
+                </table></div>
+              </li>
+            </ul>`
+          },
+          {
+            head: "3. ทฤษฎีบทคาร์โนต์และวัฏจักรคาร์โนต์ (Carnot Cycle)",
+            body: `<ul>
+              <li><strong>ทฤษฎีบทคาร์โนต์ (Carnot theorem)</strong>: ไม่มีเครื่องจักรใดที่ทำงานระหว่างอ่างความร้อนสองอ่างเดียวกันแล้วจะมีประสิทธิภาพสูงกว่าเครื่องจักรคาร์โนต์แบบผันกลับได้</li>
+              <li><strong>4 กระบวนการของวัฏจักรคาร์โนต์ (Slide 29):</strong>
+                <ol>
+                  <li><span class="sym">A &rarr; B</span>: ขยายตัวอุณหภูมิคงที่ผันกลับได้ที่ <span class="sym"><i>T</i><sub>H</sub></span> (ดูด <span class="sym"><i>Q</i><sub>H</sub></span>)</li>
+                  <li><span class="sym">B &rarr; C</span>: ขยายตัวแบบ Adiabatic ผันกลับได้ (<span class="sym"><i>T</i><sub>H</sub> &rarr; <i>T</i><sub>C</sub></span>)</li>
+                  <li><span class="sym">C &rarr; D</span>: อัดตัวอุณหภูมิคงที่ผันกลับได้ที่ <span class="sym"><i>T</i><sub>C</sub></span> (คาย <span class="sym"><i>Q</i><sub>C</sub></span>)</li>
+                  <li><span class="sym">D &rarr; A</span>: อัดตัวแบบ Adiabatic ผันกลับได้ (<span class="sym"><i>T</i><sub>C</sub> &rarr; <i>T</i><sub>H</sub></span>)</li>
+                </ol>
+              </li>
+              <li>การลด <span class="sym"><i>T</i><sub>C</sub></span> ลง เช่น 50 K จะเพิ่มเพดานประสิทธิภาพคาร์โนต์ได้มากกว่าการเพิ่ม <span class="sym"><i>T</i><sub>H</sub></span> ขึ้น 50 K (แม้ทางปฏิบัติอาจทำได้ยากกว่า) และการจะให้ <span class="sym"><i>e</i><sub>C</sub> = 1</span> เป็นไปไม่ได้เพราะต้องใช้ <span class="sym"><i>T</i><sub>C</sub> = 0 K</span></li>
+              <li>สำหรับตู้เย็น/ปั๊มความร้อนคาร์โนต์ ยิ่งผลต่างอุณหภูมิ <span class="sym"><i>T</i><sub>H</sub> &minus; <i>T</i><sub>C</sub></span> แคบ ค่า <span class="sym">COP</span> อุดมคติยิ่งสูง แต่ <span class="sym">COP</span> จริงย่อมต่ำกว่าค่าคาร์โนต์เสมอ</li>
+            </ul>`
+          },
+          {
+            head: "4. กฎข้อที่สองของเทอร์โมไดนามิกส์และเอนโทรปี",
+            body: `<ul>
+              <li><strong>แถลงการณ์เคลวิน-พลังค์ (Kelvin-Planck)</strong>: เป็นไปไม่ได้ที่ระบบจะทำงานเป็นวัฏจักรโดยรับความร้อนจากอ่างร้อนแล้วเปลี่ยนเป็นงานทั้งหมดโดยไม่ถ่ายเทความร้อนบางส่วนสู่อ่างเย็นเลย (เครื่องจักรต้องคาย <span class="sym"><i>Q</i><sub>C</sub></span> เสมอ)</li>
+              <li><strong>แถลงการณ์คลอซิอุส (Clausius)</strong>: เป็นไปไม่ได้ที่ระบบจะทำงานเป็นวัฏจักรโดยดึงความร้อนจากอ่างเย็นไปส่งให้อ่างร้อนโดยไม่มีงานภายนอกป้อนให้เลย (ทั้งสองแถลงการณ์สมมูลกัน)</li>
+              <li><strong>เอนโทรปี (<span class="sym"><i>S</i></span>)</strong>: ตัวแปรสถานะที่ใช้อธิบายกฎข้อที่ 2 กระบวนการธรรมชาติกระจายพลังงานออกสู่จำนวนสถานะจุลภาค (<span class="sym">&Omega;</span>) ที่เข้าถึงได้มากขึ้น มหสถานะที่มี <span class="sym">&Omega;</span> สูงมีความน่าจะเป็นท่วมท้น (หลีกเลี่ยงการนิยามแบบง่ายเกินไปว่าเอนโทรปีเป็นแค่ "ความไร้ระเบียบ" อย่างเดียว)</li>
+              <li>เพราะ <span class="sym"><i>S</i></span> เป็น<strong>ฟังก์ชันสถานะ</strong> ในกระบวนการผันกลับไม่ได้ใดๆ เราคำนวณ <span class="sym">&Delta;<i>S</i></span> ได้โดยเลือกเส้นทางผันกลับได้ใดๆ ที่มีจุดเริ่มต้นและจุดปลายเดียวกัน และสำหรับวัฏจักรผันกลับได้ทุกรูปแบบ <span class="sym">&Delta;<i>S</i> = 0</span></li>
+              <li><strong>เกณฑ์เอนโทรปีของเอกภพ (Slide 46)</strong>: <span class="sym">&Delta;<i>S</i><sub>universe</sub> = &Delta;<i>S</i><sub>system</sub> + &Delta;<i>S</i><sub>surroundings</sub></span> โดย <span class="sym">&Delta;<i>S</i> = 0</span> (อุดมคติผันกลับได้), <span class="sym">&Delta;<i>S</i> &gt; 0</span> (กระบวนการจริงผันกลับไม่ได้), <span class="sym">&Delta;<i>S</i> &lt; 0</span> (เป็นไปไม่ได้เองตามธรรมชาติ; ระบบย่อยมี <span class="sym">&Delta;<i>S</i> &lt; 0</span> ได้เฉพาะเมื่อสิ่งแวดล้อมมีเอนโทรปีเพิ่มขึ้นมากกว่า)</li>
+            </ul>`
+          }
+        ],
+        formulas: [
+          {
+            name: "เครื่องจักรความร้อน ประสิทธิภาพ และกำลัง (Eq. 2, 3 & Slide 20)",
+            tag: "slide",
+            math: eq('<msub><mi>Q</mi><mi>H</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>C</mi></msub><mo>=</mo><msub><mi>W</mi><mtext>by</mtext></msub><mspace width="1.2em"/><mtext>(Eq. 2)</mtext><mspace width="1.8em"/><mi>e</mi><mo>=</mo><mfrac><msub><mi>W</mi><mtext>by</mtext></msub><msub><mi>Q</mi><mi>H</mi></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>|</mo><msub><mi>Q</mi><mi>C</mi></msub><mo>|</mo></mrow><mrow><mo>|</mo><msub><mi>Q</mi><mi>H</mi></msub><mo>|</mo></mrow></mfrac><mspace width="1.2em"/><mtext>(Eq. 3)</mtext><mspace width="1.8em"/><mi mathvariant="script">P</mi><mo>=</mo><mfrac><msub><mi>W</mi><mtext>cycle</mtext></msub><mi>τ</mi></mfrac><mo>=</mo><mi>f</mi><msub><mi>W</mi><mtext>cycle</mtext></msub>'),
+            desc: "<span class=\"sym\">&tau;</span> คือคาบเวลาต่อ 1 รอบ (s), <span class=\"sym\"><i>f</i></span> คือความถี่รอบต่อวินาที (Hz), <span class=\"sym\">&#x1D4AB;</span> คือกําลัง (W)",
+            tip: "ในโจทย์วัฏจักร เช่น ข้อ 6 (Slide 60–62) ระวังว่า <span class=\"sym\"><i>Q</i><sub>H</sub></span> คือผลรวมความร้อนเฉพาะช่วงที่<strong>ไหลเข้าแก๊ส</strong> (<span class=\"sym\"><i>Q</i> &gt; 0</span>) เท่านั้น ไม่ใช่ <span class=\"sym\"><i>Q</i><sub>net</sub></span>"
+          },
+          {
+            name: "ตู้เย็นและปั๊มความร้อน (Eq. 4 & Slide 23)",
+            tag: "slide",
+            math: eq('<msub><mi>Q</mi><mi>H</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>C</mi></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mtext>by</mtext></msub><mo>=</mo><msub><mi>W</mi><mtext>in</mtext></msub><mspace width="1em"/><mtext>(Eq. 4)</mtext><mspace width="1.6em"/><msub><mtext>COP</mtext><mi>R</mi></msub><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>Q</mi><mi>C</mi></msub><mo>|</mo></mrow><mrow><mo>|</mo><msub><mi>W</mi><mtext>in</mtext></msub><mo>|</mo></mrow></mfrac><mspace width="1.6em"/><msub><mtext>COP</mtext><mtext>HP</mtext></msub><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>Q</mi><mi>H</mi></msub><mo>|</mo></mrow><mrow><mo>|</mo><msub><mi>W</mi><mtext>in</mtext></msub><mo>|</mo></mrow></mfrac>'),
+            desc: "สังเกตว่าเครื่องจักรใช้ <span class=\"sym\"><i>W</i><sub>by</sub></span> แต่ตู้เย็น/ปั๊มความร้อนใช้วัตถุประสงค์งานป้อน <span class=\"sym\"><i>W</i><sub>in</sub> = &minus;<i>W</i><sub>by</sub></span>",
+            tip: "ค่า <span class=\"sym\">COP</span> สามารถ<strong>มากกว่า 1</strong> ได้เสมอ (เช่น 4–5) ไม่ผิดกฎฟิสิกส์ เพราะเป็นการย้ายความร้อนไม่ใช่สร้างพลังงานใหม่"
+          },
+          {
+            name: "ขีดจำกัดคาร์โนต์ (Eq. 5–8)",
+            tag: "slide",
+            math: eq('<mfrac><mrow><mo>|</mo><msub><mi>Q</mi><mi>C</mi></msub><mo>|</mo></mrow><mrow><mo>|</mo><msub><mi>Q</mi><mi>H</mi></msub><mo>|</mo></mrow></mfrac><mo>=</mo><mfrac><msub><mi>T</mi><mi>C</mi></msub><msub><mi>T</mi><mi>H</mi></msub></mfrac><mspace width="1em"/><mtext>(Eq. 5)</mtext><mspace width="1.5em"/><msub><mi>e</mi><mi>C</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>T</mi><mi>C</mi></msub><msub><mi>T</mi><mi>H</mi></msub></mfrac><mspace width="1em"/><mtext>(Eq. 6)</mtext><mspace width="1.5em"/><msub><mtext>COP</mtext><mrow><mi>R</mi><mo>,</mo><mi>C</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>T</mi><mi>C</mi></msub><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>−</mo><msub><mi>T</mi><mi>C</mi></msub></mrow></mfrac><mspace width="1em"/><mtext>(Eq. 7)</mtext><mspace width="1.5em"/><msub><mtext>COP</mtext><mrow><mtext>HP</mtext><mo>,</mo><mi>C</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>T</mi><mi>H</mi></msub><mrow><msub><mi>T</mi><mi>H</mi></msub><mo>−</mo><msub><mi>T</mi><mi>C</mi></msub></mrow></mfrac><mspace width="1em"/><mtext>(Eq. 8)</mtext>'),
+            desc: "จุดวิกฤต (Slide 32): <strong>ใช้เคลวินเท่านั้น (<span class=\"sym\"><i>T</i><sub>K</sub> = <i>T</i><sub>&deg;C</sub> + 273.15</span>)</strong> ห้ามใช้เซลเซียสในอัตราส่วน <span class=\"sym\"><i>T</i><sub>C</sub>/<i>T</i><sub>H</sub></span> เด็ดขาด",
+            tip: "ตัวส่วน <span class=\"sym\"><i>T</i><sub>H</sub> &minus; <i>T</i><sub>C</sub></span> ใน COP ลบกันได้ผลต่างเท่าเดิมทั้ง K และ &deg;C แต่ตัวเศษ (<span class=\"sym\"><i>T</i><sub>C</sub></span> หรือ <span class=\"sym\"><i>T</i><sub>H</sub></span>) <strong>ต้องเป็นเคลวิน</strong>"
+          },
+          {
+            name: "เอนโทรปีระดับจุลภาค ระดับมหภาค และเอกภพ (Eq. 9–13 & Slide 46)",
+            tag: "slide",
+            math: eq('<mi>S</mi><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mi>ln</mi><mi>Ω</mi><mspace width="1em"/><mtext>(Eq. 9)</mtext><mspace width="1.6em"/><mi>Δ</mi><mi>S</mi><mo>=</mo><msubsup><mo>∫</mo><mi>i</mi><mi>f</mi></msubsup><mfrac><mrow><mi>d</mi><msub><mi>Q</mi><mi>r</mi></msub></mrow><mi>T</mi></mfrac><mspace width="1em"/><mtext>(Eq. 11)</mtext><mspace width="1.6em"/><mi>Δ</mi><msub><mi>S</mi><mtext>universe</mtext></msub><mo>=</mo><mi>Δ</mi><msub><mi>S</mi><mtext>system</mtext></msub><mo>+</mo><mi>Δ</mi><msub><mi>S</mi><mtext>surroundings</mtext></msub><mo>≥</mo><mn>0</mn>'),
+            desc: "<span class=\"sym\"><i>k</i><sub>B</sub> = 1.38&times;10<sup>&minus;23</sup> J/K</span>, หน่วย <span class=\"sym\">&Delta;<i>S</i></span> คือ J/K; สำหรับ Carnot cycle: <span class=\"sym\">|<i>Q</i><sub>H</sub>|/<i>T</i><sub>H</sub> &minus; |<i>Q</i><sub>C</sub>|/<i>T</i><sub>C</sub> = 0</span> (Eq. 12–13)",
+            tip: "ถ้ามีคนอ้างเครื่องจักรที่ทำให้ <span class=\"sym\"><i>e</i> &gt; <i>e</i><sub>C</sub></span> หรือคำนวณแล้วได้ <span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> &lt; 0</span> สรุปได้ทันทีว่าเครื่องจักรนั้น<strong>เป็นไปไม่ได้จริง (ละเมิดกฎข้อ 2)</strong>"
+          },
+          {
+            name: "สูตรประยุกต์: COP ปั๊มความร้อน vs ตู้เย็น และอินทิกรัล ΔS รูปแบบพบบ่อย",
+            tag: "applied",
+            math: eq('<msub><mtext>COP</mtext><mtext>HP</mtext></msub><mo>=</mo><msub><mtext>COP</mtext><mi>R</mi></msub><mo>+</mo><mn>1</mn><mspace width="1.4em"/><mi>Δ</mi><msub><mi>S</mi><mtext>phase</mtext></msub><mo>=</mo><mo>±</mo><mfrac><mrow><mi>m</mi><mi>L</mi></mrow><mi>T</mi></mfrac><mspace width="1.4em"/><mi>Δ</mi><msub><mi>S</mi><mtext>heat</mtext></msub><mo>=</mo><mi>m</mi><mi>c</mi><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>T</mi><mi>f</mi></msub><msub><mi>T</mi><mi>i</mi></msub></mfrac><mo>)</mo></mrow><mspace width="1.4em"/><mi>Δ</mi><msub><mi>S</mi><mtext>iso/free</mtext></msub><mo>=</mo><mi>n</mi><mi>R</mi><mi>ln</mi><mrow><mo>(</mo><mfrac><msub><mi>V</mi><mi>f</mi></msub><msub><mi>V</mi><mi>i</mi></msub></mfrac><mo>)</mo></mrow>'),
+            desc: "อินทิกรัลทั้ง 3 รูปแบบนี้มาจากนิยาม <span class=\"sym\">&Delta;<i>S</i> = &int; <i>dQ</i><sub>r</sub>/<i>T</i></span> โดยตรงเมื่อประยุกต์กับเปลี่ยนสถานะ, เปลี่ยนอุณหภูมิของเหลว/ของแข็ง และขยายตัวแก๊สอุดมคติที่ <span class=\"sym\"><i>T</i></span> คงที่",
+            tip: "สำหรับการขยายตัวอิสระแบบหุ้มฉนวน (<span class=\"sym\"><i>Q</i> = 0</span>) แก๊สอุดมคติยังมี <span class=\"sym\">&Delta;<i>S</i><sub>gas</sub> = <i>nR</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) &gt; 0</span> แต่ <span class=\"sym\">&Delta;<i>S</i><sub>surr</sub> = 0</span> ดังนั้น <span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> = <i>nR</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) &gt; 0</span>"
+          }
+        ],
+        problems: [
+          { type: "slide", q: "[Ex.1 Slide 19] เครื่องจักรความร้อนดูดซับ <i>Q</i><sub>H</sub> = 2.00 kJ และคาย <i>Q</i><sub>C</sub> = 1.50 kJ ต่อวัฏจักร จงหาประสิทธิภาพของเครื่องจักร", ans: "25.0%", sol: "งานสุทธิต่อวัฏจักร <span class=\"sym\"><i>W</i><sub>net,by</sub> = <i>Q</i><sub>H</sub> &minus; <i>Q</i><sub>C</sub> = 2.00 &minus; 1.50 = 0.50 kJ</span><br><span class=\"sym\"><i>e</i> = <i>W</i><sub>net,by</sub>/<i>Q</i><sub>H</sub> = 0.50 / 2.00 = 0.250 = 25.0%</span>" },
+          { type: "slide", q: "[Ex.2 Slide 24] ตู้เย็นมี <i>COP</i><sub>R</sub> = 5.00 และกำลังไฟฟ้าป้อนเข้า 500 W ทำให้น้ำมวล 0.500 kg เย็นลงจาก 20.0 &deg;C และแข็งตัวเป็นน้ำแข็งที่ 0 &deg;C ใช้เวลานานกี่วินาที? (<i>c</i><sub>w</sub> = 4186 J/(kg&middot;K), <i>L</i><sub>f</sub> = 333 kJ/kg)", ans: "83.3 s", sol: "ความร้อนที่ต้องดึงออกจากน้ำ:<br><span class=\"sym\"><i>Q</i><sub>C</sub> = <i>mc</i><sub>w</sub>(20.0) + <i>mL</i><sub>f</sub> = (0.500)(4186)(20.0) + (0.500)(333,000) = 41,860 + 166,500 = 208,360 J</span><br>งานที่คอมเพรสเซอร์ต้องทำ: <span class=\"sym\"><i>W</i><sub>in</sub> = <i>Q</i><sub>C</sub>/COP<sub>R</sub> = 208,360 / 5.00 = 41,672 J</span><br>เวลาที่ใช้: <span class=\"sym\">&Delta;<i>t</i> = <i>W</i><sub>in</sub>/&#x1D4AB;<sub>in</sub> = 41,672 / 500 = 83.34 s &approx; 83.3 s</span>" },
+          { type: "slide", q: "[Ex.3 Slide 33] เครื่องจักรไอน้ำทำงานระหว่างอ่างอุณหภูมิ <i>T</i><sub>H</sub> = 500 K และ <i>T</i><sub>C</sub> = 300 K จงหาประสิทธิภาพสูงสุดตามทฤษฎีคาร์โนต์", ans: "40.0%", sol: "<span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; <i>T</i><sub>C</sub>/<i>T</i><sub>H</sub> = 1 &minus; 300/500 = 0.400 = 40.0%</span> (เครื่องจักรจริงต้องมี <span class=\"sym\"><i>e</i> &lt; 40.0%</span>)" },
+          { type: "slide", q: "[Ex.4 Slide 43] จงหาการเปลี่ยนแปลงเอนโทรปีของตะกั่วมวล 3.00&times;10<sup>2</sup> g เมื่อหลอมเหลวที่อุณหภูมิ 327 &deg;C (ความร้อนแฝงของการหลอมเหลว <i>L</i><sub>f</sub> = 2.45&times;10<sup>4</sup> J/kg)", ans: "12.3 J/K", sol: "ความร้อนในการหลอมเหลว <span class=\"sym\"><i>Q</i><sub>r</sub> = <i>mL</i><sub>f</sub> = (0.300)(2.45&times;10<sup>4</sup>) = 7.35&times;10<sup>3</sup> J</span><br>อุณหภูมิเคลวิน <span class=\"sym\"><i>T</i> = 327 + 273 = 600 K</span><br><span class=\"sym\">&Delta;<i>S</i> = <i>Q</i><sub>r</sub>/<i>T</i> = 7350 / 600 = 12.25 J/K &approx; 12.3 J/K</span>" },
+          { type: "slide", q: "[Conceptual 1 Slide 50] กฎข้อที่สองของเทอร์โมไดนามิกส์ขัดแย้งหรือแก้ไขกฎข้อที่หนึ่งหรือไม่ จงอธิบายบทบาทที่แตกต่างกัน?", ans: "ไม่ขัดแย้งและไม่ได้แก้ไข กฎข้อ 1 บอกการอนุรักษ์พลังงาน ส่วนกฎข้อ 2 บอกทิศทางและขีดจำกัด", sol: "กฎทั้งสองทำงานร่วมกัน: กฎข้อที่ 1 กำหนดว่าพลังงานรวมต้องอนุรักษ์ (<span class=\"sym\">&Delta;<i>U</i> = <i>Q</i> &minus; <i>W</i><sub>by</sub></span>) ส่วนกฎข้อที่ 2 เพิ่มข้อจำกัดเรื่อง<strong>ทิศทางที่เป็นไปได้จริง</strong>ของกระบวนการ และเพดานประสิทธิภาพสูงสุด (<span class=\"sym\"><i>e</i><sub>C</sub></span>) ที่เครื่องจักรความร้อนจะทำได้" },
+          { type: "slide", q: "[Conceptual 2 Slide 51] ยกตัวอย่างกระบวนการธรรมชาติที่ผันกลับไม่ได้ 1 อย่าง และกระบวนการที่เกือบผันกลับได้ 1 อย่าง พร้อมระบุเกณฑ์ที่ใช้จำแนก", ans: "ผันกลับไม่ได้: การเบรก/การไหลต่างอุณหภูมิ; เกือบผันกลับได้: การอัดช้ามากแบบไร้แรงเสียดทาน", sol: "เกณฑ์คือการมีอยู่ของ<strong>ความต่างขับเคลื่อนจำกัดหรือการสูญเสียพลังงาน</strong> (แรงเสียดทาน ความต่างอุณหภูมิจำกัด ความปั่นป่วน การผสม): เช่น การเบรกรถหรือแก๊สขยายตัวสู่สุญญากาศเป็นแบบผันกลับไม่ได้ ส่วนการขยายตัวของลูกสูบช้ามาก (กึ่งสถิต) ที่แทบไม่มีแรงเสียดทานและความต่างอุณหภูมิน้อยมากถือว่าเกือบผันกลับได้" },
+          { type: "slide", q: "[Conceptual 3 Slide 52] เครื่องจักรความร้อนที่ทำงานเป็นวัฏจักรสามารถผลิตงานโดยไม่คายความร้อนเลย (<span class=\"sym\"><i>Q</i><sub>C</sub> = 0</span>) เพื่อลดมลพิษทางความร้อนได้หรือไม่?", ans: "ไม่ได้ ขัดต่อแถลงการณ์เคลวิน-พลังค์ของกฎข้อที่สอง", sol: "ไม่เป็นจริง ตามแถลงการณ์เคลวิน-พลังค์ เป็นไปไม่ได้ที่เครื่องจักรแบบวัฏจักรจะดูด <span class=\"sym\"><i>Q</i><sub>H</sub></span> แล้วแปลงเป็นงาน 100% โดยไม่ถ่ายเท <span class=\"sym\"><i>Q</i><sub>C</sub></span> สู่อ่างเย็นเลย เพราะหาก <span class=\"sym\"><i>Q</i><sub>C</sub> = 0</span> จะได้ <span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> = &minus;|<i>Q</i><sub>H</sub>|/<i>T</i><sub>H</sub> &lt; 0</span> ซึ่งละเมิดกฎข้อที่สอง" },
+          { type: "slide", q: "[Conceptual 4 Slide 53] ปัจจัยทางเทอร์โมไดนามิกส์และทางปฏิบัติใดบ้างที่ช่วยเพิ่มประสิทธิภาพเครื่องยนต์รถยนต์?", ans: "เพิ่ม T_H ลด T_C และลดการสูญเสียจากแรงเสียดทาน/ความร้อน", sol: "ทางเทอร์โมไดนามิกส์จาก <span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; <i>T</i><sub>C</sub>/<i>T</i><sub>H</sub></span>: ต้อง<strong>เพิ่มอุณหภูมิเผาไหม้ (<span class=\"sym\"><i>T</i><sub>H</sub></span>)</strong> (เช่น เพิ่มอัตราส่วนการอัด) และ<strong>ลดอุณหภูมิไอเสีย/ระบายความร้อน (<span class=\"sym\"><i>T</i><sub>C</sub></span>)</strong> ส่วนทางปฏิบัติคือลดแรงเสียดทานในลูกสูบ-แบริ่ง ลดการรั่วไหลความร้อน และเผาไหม้ให้สมบูรณ์" },
+          { type: "slide", q: "[Conceptual 5 Slide 54] นำเครื่องปรับอากาศขนาดเล็กทั้งเครื่องไปตั้งกลางห้องที่หุ้มฉนวนสมบูรณ์แล้วเปิดทำงาน อุณหภูมิของห้องจะเปลี่ยนแปลงอย่างไร?", ans: "อุณหภูมิห้องจะ 'สูงขึ้น' เรื่อยๆ", sol: "เมื่อรวมทั้งห้องและเครื่องปรับอากาศเป็นระบบ ความร้อนที่ดึงจากด้านหน้าเครื่องถูกคายออกด้านหลังภายในห้องเดียวกัน ไม่ได้ระบายออกนอกห้อง ซ้ำยังมีงานไฟฟ้า (<span class=\"sym\"><i>W</i><sub>in</sub></span>) ไหลเข้าทางสายไฟตลอดเวลา ดังนั้นพลังงานภายในห้องจึงเพิ่มขึ้น (<span class=\"sym\">&Delta;<i>U</i> = +<i>W</i><sub>in</sub> &gt; 0</span>) ทำให้อุณหภูมิห้อง<strong>สูงขึ้น</strong>" },
+          { type: "slide", q: "[Numerical 1 Slide 55] เครื่องจักรความร้อนดูดซับความร้อน 360 J จากอ่างร้อนและผลิตงานสุทธิ 25.0 J ต่อวัฏจักร จงหาประสิทธิภาพและความร้อนที่คายทิ้ง", ans: "e = 6.94% (ในลายมือสไลด์เขียนผิดเป็น 6.049%), Q_C = 335 J", sol: "<span class=\"sym\"><i>e</i> = <i>W</i>/<i>Q</i><sub>H</sub> = 25.0 / 360 = 0.06944 = 6.94%</span><br><span class=\"sym\"><i>Q</i><sub>C</sub> = <i>Q</i><sub>H</sub> &minus; <i>W</i> = 360 &minus; 25.0 = 335 J</span>" },
+          { type: "slide", q: "[Numerical 2 Slide 56] ตู้เย็นมีค่า <i>COP</i><sub>R</sub> = 5.00 และดึงความร้อน 120 J จากช่องแช่เย็นในแต่ละวัฏจักร จงหางานที่ต้องป้อนและความร้อนที่คายออก", ans: "W_in = 24.0 J, Q_H = 144 J", sol: "<span class=\"sym\"><i>W</i><sub>in</sub> = <i>Q</i><sub>C</sub>/COP<sub>R</sub> = 120 / 5.00 = 24.0 J</span><br><span class=\"sym\"><i>Q</i><sub>H</sub> = <i>Q</i><sub>C</sub> + <i>W</i><sub>in</sub> = 120 + 24.0 = 144 J</span>" },
+          { type: "slide", q: "[Numerical 3 Slide 57] จงหาประสิทธิภาพสูงสุดที่เป็นไปได้ของเครื่องจักรที่ทำงานระหว่าง 25.0 &deg;C และ 375 &deg;C", ans: "54.0%", sol: "แปลงเป็นเคลวิน: <span class=\"sym\"><i>T</i><sub>C</sub> = 25.0 + 273.15 = 298.15 K</span>, <span class=\"sym\"><i>T</i><sub>H</sub> = 375 + 273.15 = 648.15 K</span><br><span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; 298.15/648.15 = 0.5400 = 54.0%</span>" },
+          { type: "slide", q: "[Numerical 4 Slide 58] เครื่องจักรคาร์โนต์ทำงานระหว่าง 250 &deg;C และ 50.0 &deg;C โดยรับความร้อน 1.20 kJ ต่อวัฏจักร จงหา (a) ความร้อนที่คายสู่อ่างเย็น และ (b) งานสุทธิต่อวัฏจักร", ans: "(a) 0.741 kJ (b) 0.459 kJ", sol: "<span class=\"sym\"><i>T</i><sub>H</sub> = 250 + 273.15 = 523.15 K</span> (ระวัง: ในลายมือสไลด์เขียนเลข 623.15 ผิด แต่กดได้ 0.74 ถูก), <span class=\"sym\"><i>T</i><sub>C</sub> = 50.0 + 273.15 = 323.15 K</span><br>(a) <span class=\"sym\"><i>Q</i><sub>C</sub> = <i>Q</i><sub>H</sub>(<i>T</i><sub>C</sub>/<i>T</i><sub>H</sub>) = 1.20 &times; (323.15 / 523.15) = 0.741 kJ</span><br>(b) <span class=\"sym\"><i>W</i> = <i>Q</i><sub>H</sub> &minus; <i>Q</i><sub>C</sub> = 1.20 &minus; 0.741 = 0.459 kJ</span>" },
+          { type: "slide", q: "[Numerical 5 Slide 59] ถาดน้ำแข็งบรรจุน้ำมวล 0.500 kg ที่อุณหภูมิ 0 &deg;C จงหาการเปลี่ยนแปลงเอนโทรปีเมื่อน้ำแข็งตัวอย่างผันกลับได้ (<i>L</i><sub>f</sub> = 3.33&times;10<sup>5</sup> J/kg)", ans: "-610 J/K (-609.6 J/K)", sol: "น้ำแข็งตัวต้องคายความร้อนออก: <span class=\"sym\"><i>Q</i><sub>r</sub> = &minus;<i>mL</i><sub>f</sub> = &minus;(0.500)(3.33&times;10<sup>5</sup>) = &minus;1.665&times;10<sup>5</sup> J</span> ที่ <span class=\"sym\"><i>T</i> = 273.15 K</span><br><span class=\"sym\">&Delta;<i>S</i> = <i>Q</i><sub>r</sub>/<i>T</i> = &minus;1.665&times;10<sup>5</sup> / 273.15 = &minus;609.6 J/K</span>" },
+          { type: "slide", q: "[Numerical 6 Slide 60–62] แก๊สอุดมคติอะตอมเดี่ยว 1.00 mol เดินเป็นวัฏจักร: A(5 atm, 10 L) &rarr; B(1 atm, 50 L) แบบ Isothermal, B &rarr; C(1 atm, 10 L) ความดันคงที่, C &rarr; A ปริมาตรคงที่ จงหา (a) <i>W</i><sub>net</sub> (b) <i>Q</i><sub>in</sub> (c) <i>Q</i><sub>out</sub> (d) ประสิทธิภาพ <i>e</i> และ (e) เทียบกับคาร์โนต์ช่วงอุณหภูมิเดียวกัน", ans: "(a) 4101 J (b) 14,233 J (c) 10,133 J (d) 28.8% (e) น้อยกว่า e_C = 80.0%", sol: "แปลง <span class=\"sym\">1 atm = 101,325 Pa</span>, <span class=\"sym\">10 L = 0.010 m<sup>3</sup></span>, <span class=\"sym\">50 L = 0.050 m<sup>3</sup></span>:<br>อุณหภูมิ: <span class=\"sym\"><i>T</i><sub>A</sub> = <i>T</i><sub>B</sub> = (101,325)(0.050)/(1 &times; 8.314) = 609.36 K</span>; <span class=\"sym\"><i>T</i><sub>C</sub> = (101,325)(0.010)/8.314 = 121.87 K</span><br>(a) <span class=\"sym\"><i>W</i><sub>AB</sub> = <i>nRT</i><sub>A</sub> ln(50/10) = 8154 J</span>, <span class=\"sym\"><i>W</i><sub>BC</sub> = <i>P</i><sub>B</sub>(<i>V</i><sub>C</sub> &minus; <i>V</i><sub>B</sub>) = 101,325(&minus;0.040) = &minus;4053 J</span>, <span class=\"sym\"><i>W</i><sub>CA</sub> = 0</span> &rArr; <span class=\"sym\"><i>W</i><sub>net</sub> = 4101 J</span> (ในลายมือสไลด์ปัดเป็น 4103 J)<br>(b) ช่วงรับความร้อนคือ A&rarr;B (<span class=\"sym\"><i>Q</i><sub>AB</sub> = <i>W</i><sub>AB</sub> = 8154 J</span>) และ C&rarr;A (<span class=\"sym\"><i>Q</i><sub>CA</sub> = &Delta;<i>U</i><sub>CA</sub> = (3/2)(<i>P</i><sub>A</sub><i>V</i><sub>A</sub> &minus; <i>P</i><sub>C</sub><i>V</i><sub>C</sub>) = 1.5(4053) = 6079.5 J</span>) &rArr; <span class=\"sym\"><i>Q</i><sub>in</sub> = 14,233 J</span><br>(c) ช่วงคายความร้อน B&rarr;C: <span class=\"sym\"><i>Q</i><sub>BC</sub> = &Delta;<i>U</i><sub>BC</sub> + <i>W</i><sub>BC</sub> = &minus;6079.5 + (&minus;4053) = &minus;10,132.5 J</span> (คายออก 10,133 J)<br>(d) <span class=\"sym\"><i>e</i> = 4101 / 14,233 = 28.8%</span><br>(e) <span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; 121.87/609.36 = 80.0%</span>; วัฏจักรจริงต่ำกว่าคาร์โนต์มากตามทฤษฎีบทคาร์โนต์เพราะรับความร้อนใน C&rarr;A ที่อุณหภูมิแปรผันไม่คงที่" },
+          { type: "extra", q: "เครื่องจักรความร้อนประสิทธิภาพ 30.0% รับความร้อน 1.80 kJ ต่อรอบ และทำงานด้วยความถี่ 40.0 Hz จงหางานต่อรอบ กำลังขาออก และความร้อนที่คายออกต่อรอบ", ans: "W = 540 J, Power = 21.6 kW, Q_C = 1.26 kJ", sol: "<span class=\"sym\"><i>W</i><sub>cycle</sub> = <i>eQ</i><sub>H</sub> = 0.300 &times; 1800 = 540.0 J</span><br>กำลัง: <span class=\"sym\">&#x1D4AB; = <i>fW</i><sub>cycle</sub> = 40.0 &times; 540.0 = 21,600 W = 21.6 kW</span><br><span class=\"sym\"><i>Q</i><sub>C</sub> = <i>Q</i><sub>H</sub> &minus; <i>W</i><sub>cycle</sub> = 1800 &minus; 540 = 1260 J = 1.26 kJ</span>" },
+          { type: "extra", q: "ปั๊มความร้อนส่งความร้อนเข้าบ้าน <i>Q</i><sub>H</sub> = 12.0 kJ โดยใช้ไฟฟ้าป้อน <i>W</i><sub>in</sub> = 3.00 kJ จงหา <i>COP</i><sub>HP</sub>, ความร้อนที่ดึงจากภายนอก <i>Q</i><sub>C</sub> และ <i>COP</i><sub>R</sub> หากสลับใช้โหมดทำความเย็น", ans: "COP_HP = 4.00, Q_C = 9.00 kJ, COP_R = 3.00", sol: "<span class=\"sym\">COP<sub>HP</sub> = <i>Q</i><sub>H</sub>/<i>W</i><sub>in</sub> = 12.0 / 3.00 = 4.00</span><br><span class=\"sym\"><i>Q</i><sub>C</sub> = <i>Q</i><sub>H</sub> &minus; <i>W</i><sub>in</sub> = 12.0 &minus; 3.00 = 9.00 kJ</span><br><span class=\"sym\">COP<sub>R</sub> = <i>Q</i><sub>C</sub>/<i>W</i><sub>in</sub> = 9.00 / 3.00 = 3.00</span> (สังเกต: <span class=\"sym\">COP<sub>HP</sub> = COP<sub>R</sub> + 1</span>)" },
+          { type: "extra", q: "ปั๊มความร้อนคาร์โนต์รักษาห้องอุ่นที่ 22.0 &deg;C ขณะที่ภายนอกหนาว &minus;3.00 &deg;C จงหา <i>COP</i><sub>HP,C</sub> และกำลังไฟฟ้าขั้นต่ำที่ต้องใช้หากต้องการส่งความร้อนเข้าห้องในอัตรา 10.0 kW", ans: "COP_HP,C = 11.81, P_in,min = 847 W", sol: "<span class=\"sym\"><i>T</i><sub>H</sub> = 295.15 K</span>, <span class=\"sym\"><i>T</i><sub>C</sub> = 270.15 K</span><br><span class=\"sym\">COP<sub>HP,C</sub> = <i>T</i><sub>H</sub>/(<i>T</i><sub>H</sub> &minus; <i>T</i><sub>C</sub>) = 295.15 / 25.00 = 11.806</span><br>กำลังไฟฟ้าขั้นต่ำ <span class=\"sym\">&#x1D4AB;<sub>in,min</sub> = 10,000 / 11.806 = 847.0 W</span>" },
+          { type: "extra", q: "ตู้แช่แข็งคาร์โนต์รักษาอุณหภูมิภายในที่ &minus;18.0 &deg;C ขณะที่ห้องอุณหภูมิ 27.0 &deg;C ใช้มอเตอร์กำลัง 400 W จงหา <i>COP</i><sub>R,C</sub> และอัตราการดึงความร้อนออกจากช่องแช่แข็งสูงสุด", ans: "COP_R,C = 5.67, Q_C/Δt = 2268 W", sol: "<span class=\"sym\"><i>T</i><sub>C</sub> = 255.15 K</span>, <span class=\"sym\"><i>T</i><sub>H</sub> = 300.15 K</span><br><span class=\"sym\">COP<sub>R,C</sub> = 255.15 / (300.15 &minus; 255.15) = 255.15 / 45.00 = 5.670</span><br>อัตราการดึงความร้อนสูงสุด <span class=\"sym\"><i>Q</i><sub>C</sub>/&Delta;<i>t</i> = COP<sub>R,C</sub> &times; &#x1D4AB;<sub>in</sub> = 5.670 &times; 400 = 2268 W</span>" },
+          { type: "extra", q: "นักประดิษฐ์อ้างว่าสร้างเครื่องจักรทำงานระหว่างอ่าง 400 K และ 1000 K โดยรับความร้อน 500 J แล้วผลิตงานได้ 320 J คำกล่าวอ้างนี้เป็นไปได้หรือไม่?", ans: "เป็นไปไม่ได้ (e_claim = 64.0% > e_C = 60.0%)", sol: "ประสิทธิภาพที่อ้าง: <span class=\"sym\"><i>e</i><sub>claim</sub> = 320 / 500 = 64.0%</span><br>เพดานคาร์โนต์สูงสุด: <span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; 400/1000 = 60.0%</span><br>เนื่องจาก <span class=\"sym\"><i>e</i><sub>claim</sub> &gt; <i>e</i><sub>C</sub></span> จึงละเมิดทฤษฎีบทคาร์โนต์และกฎข้อที่สอง" },
+          { type: "extra", q: "เครื่องจักรหนึ่งทำงานระหว่างอ่าง 600 K และ 300 K รับความร้อน 1000 J คาย 400 J และให้งาน 600 J จงใช้การคำนวณ &Delta;<i>S</i><sub>universe</sub> ต่อ 1 รอบ เพื่อทดสอบความเป็นไปได้", ans: "ΔS_uni = -0.333 J/K (< 0) ⇒ เป็นไปไม่ได้", sol: "ใน 1 วัฏจักรเครื่องจักรกลับสู่สถานะเดิม (<span class=\"sym\">&Delta;<i>S</i><sub>engine</sub> = 0</span>)<br>อ่างร้อนเสียความร้อน: <span class=\"sym\">&Delta;<i>S</i><sub>H</sub> = &minus;1000 / 600 = &minus;1.667 J/K</span><br>อ่างเย็นรับความร้อน: <span class=\"sym\">&Delta;<i>S</i><sub>C</sub> = +400 / 300 = +1.333 J/K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> = &minus;1.667 + 1.333 = &minus;0.333 J/K &lt; 0</span> จึง<strong>เป็นไปไม่ได้</strong>" },
+          { type: "extra", q: "แก๊สอุดมคติ 1.00 mol ขยายตัวอิสระสู่สุญญากาศจนปริมาตรเพิ่มเป็น 2 เท่า จงหา &Delta;<i>S</i> ของแก๊ส และอัตราส่วนจำนวนสถานะจุลภาค &Omega;<sub>f</sub>/&Omega;<sub>i</sub>", ans: "ΔS = 5.76 J/K, Ω_f / Ω_i = 2^(6.022×10²³)", sol: "ใช้วิธีเส้นทางผันกลับได้แบบ Isothermal (<span class=\"sym\"><i>T</i></span> คงที่): <span class=\"sym\">&Delta;<i>S</i> = <i>nR</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) = (1.00)(8.314) ln 2 = 5.76 J/K</span><br>จาก <span class=\"sym\">&Delta;<i>S</i> = <i>k</i><sub>B</sub> ln(&Omega;<sub>f</sub>/&Omega;<sub>i</sub>) = <i>Nk</i><sub>B</sub> ln 2</span> จะได้ว่า <span class=\"sym\">&Omega;<sub>f</sub>/&Omega;<sub>i</sub> = 2<sup>N</sup> = 2<sup>6.022&times;10<sup>23</sup></sup></span>" },
+          { type: "extra", q: "กล่องแบ่งซ้าย-ขวามีโมเลกุลแก๊สเพียง 4 ตัว จงเปรียบเทียบจำนวนสถานะจุลภาค &Omega; เมื่อโมเลกุลทั้ง 4 ตัวอยู่ฝั่งซ้ายทั้งหมด กับเมื่อกระจายฝั่งละ 2 ตัวเท่าๆ กัน และคำนวณ &Delta;<i>S</i> จาก <i>S</i> = <i>k</i><sub>B</sub> ln &Omega;", ans: "Ω₁ = 1, Ω₂ = 6, ΔS = 2.47 × 10⁻²³ J/K", sol: "อยู่ฝั่งซ้ายหมด: <span class=\"sym\">&Omega;<sub>1</sub> = C(4,4) = 1</span><br>กระจายฝั่งละ 2 ตัว: <span class=\"sym\">&Omega;<sub>2</sub> = C(4,2) = 4!/(2!2!) = 6</span><br><span class=\"sym\">&Delta;<i>S</i> = <i>k</i><sub>B</sub> ln(&Omega;<sub>2</sub>/&Omega;<sub>1</sub>) = (1.38&times;10<sup>&minus;23</sup>) ln 6 = 2.473&times;10<sup>&minus;23</sup> J/K</span>" },
+          { type: "extra", q: "อุ่นน้ำมวล 2.00 kg อย่างผันกลับได้จากอุณหภูมิ 20.0 &deg;C เป็น 80.0 &deg;C (<i>c</i> = 4186 J/(kg&middot;K)) จงหาเอนโทรปีที่เปลี่ยนแปลงของน้ำ", ans: "+1559 J/K", sol: "<span class=\"sym\"><i>T</i><sub>i</sub> = 293.15 K</span>, <span class=\"sym\"><i>T</i><sub>f</sub> = 353.15 K</span><br><span class=\"sym\">&Delta;<i>S</i> = &int; (<i>mc dT</i>)/<i>T</i> = <i>mc</i> ln(<i>T</i><sub>f</sub>/<i>T</i><sub>i</sub>) = (2.00)(4186) ln(353.15/293.15) = +1558.9 J/K</span>" },
+          { type: "extra", q: "ความร้อน 2000 J ไหลผ่านแท่งโลหะจากอ่างร้อน 500 K ไปยังอ่างเย็น 250 K ที่สภาวะคงตัว จงหา &Delta;<i>S</i><sub>H</sub>, &Delta;<i>S</i><sub>C</sub> และ &Delta;<i>S</i><sub>universe</sub>", ans: "ΔS_H = -4.00 J/K, ΔS_C = +8.00 J/K, ΔS_uni = +4.00 J/K", sol: "<span class=\"sym\">&Delta;<i>S</i><sub>H</sub> = &minus;2000 / 500 = &minus;4.00 J/K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>C</sub> = +2000 / 250 = +8.00 J/K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> = &minus;4.00 + 8.00 = +4.00 J/K &gt; 0</span> (ผันกลับไม่ได้)" },
+          { type: "extra", q: "ก้อนน้ำแข็งมวล 0.100 kg ที่อุณหภูมิ 0.0 &deg;C ละลายหมดในทะเลสาบที่อุณหภูมิ 20.0 &deg;C (<i>L</i><sub>f</sub> = 333 kJ/kg) จงหา &Delta;<i>S</i><sub>ice</sub>, &Delta;<i>S</i><sub>lake</sub> และ &Delta;<i>S</i><sub>universe</sub> (ระหว่างการหลอมเหลว)", ans: "ΔS_ice = +121.9 J/K, ΔS_lake = -113.6 J/K, ΔS_uni = +8.32 J/K", sol: "<span class=\"sym\"><i>Q</i> = <i>mL</i><sub>f</sub> = (0.100)(333,000) = 33,300 J</span><br><span class=\"sym\">&Delta;<i>S</i><sub>ice</sub> = +33,300 / 273.15 = +121.91 J/K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>lake</sub> = &minus;33,300 / 293.15 = &minus;113.59 J/K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> = 121.91 &minus; 113.59 = +8.32 J/K</span>" },
+          { type: "extra", q: "แก๊สอุดมคติ 3.00 mol ขยายตัวจาก 10.0 L เป็น 30.0 L ที่อุณหภูมิ 300 K จงหา &Delta;<i>S</i><sub>gas</sub> และ &Delta;<i>S</i><sub>universe</sub> เมื่อ (a) ขยายตัวแบบ Isothermal ผันกลับได้ และ (b) ขยายตัวอิสระสู่สุญญากาศ", ans: "ΔS_gas = +27.4 J/K ทั้งสองกรณี; (a) ΔS_uni = 0 (b) ΔS_uni = +27.4 J/K", sol: "เพราะ <span class=\"sym\"><i>S</i></span> เป็นฟังก์ชันสถานะ ทั้ง (a) และ (b) มีจุดเริ่ม-จบเหมือนกัน จึงได้:<br><span class=\"sym\">&Delta;<i>S</i><sub>gas</sub> = <i>nR</i> ln(<i>V</i><sub>f</sub>/<i>V</i><sub>i</sub>) = (3.00)(8.314) ln(30.0/10.0) = +27.40 J/K</span><br>(a) กระบวนการผันกลับได้: สิ่งแวดล้อมเสียเอนโทรปีเท่ากัน <span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> = 0</span><br>(b) ขยายตัวอิสระ: <span class=\"sym\"><i>Q</i> = 0 &rArr; &Delta;<i>S</i><sub>surr</sub> = 0 &rArr; &Delta;<i>S</i><sub>universe</sub> = +27.40 J/K</span>" },
+          { type: "extra", q: "เครื่องจักรคาร์โนต์ใช้แก๊สอุดมคติ 1.00 mol ทำงานระหว่าง <i>T</i><sub>H</sub> = 600 K และ <i>T</i><sub>C</sub> = 300 K โดยขยายตัวช่วง Isothermal จาก <i>V</i><sub>A</sub> เป็น 2<i>V</i><sub>A</sub> จงหา <i>Q</i><sub>H</sub>, <i>Q</i><sub>C</sub>, <i>W</i><sub>net</sub> และ <i>e</i><sub>C</sub>", ans: "Q_H = 3458 J, Q_C = 1729 J, W_net = 1729 J, e_C = 50.0%", sol: "<span class=\"sym\"><i>Q</i><sub>H</sub> = <i>nRT</i><sub>H</sub> ln(<i>V</i><sub>B</sub>/<i>V</i><sub>A</sub>) = (1.00)(8.314)(600) ln 2 = 3458 J</span><br>เพราะ <span class=\"sym\"><i>V</i><sub>C</sub>/<i>V</i><sub>D</sub> = <i>V</i><sub>B</sub>/<i>V</i><sub>A</sub> = 2</span>: <span class=\"sym\"><i>Q</i><sub>C</sub> = (1.00)(8.314)(300) ln 2 = 1729 J</span><br><span class=\"sym\"><i>W</i><sub>net</sub> = <i>Q</i><sub>H</sub> &minus; <i>Q</i><sub>C</sub> = 1729 J</span>; <span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; 300/600 = 50.0%</span>" },
+          { type: "extra", q: "เครื่องจักรคาร์โนต์ทำงานที่ <i>T</i><sub>H</sub> = 500 K และ <i>T</i><sub>C</sub> = 300 K (<i>e</i><sub>C</sub> = 40.0%) จงเปรียบเทียบว่า (a) การเพิ่ม <i>T</i><sub>H</sub> อีก 50 K กับ (b) การลด <i>T</i><sub>C</sub> ลง 50 K แบบใดเพิ่มประสิทธิภาพได้มากกว่า?", ans: "(b) ลด T_C ลง 50 K เพิ่มเป็น 50.0% (มากกว่าเพิ่ม T_H ที่ได้ 45.5%)", sol: "(a) เพิ่ม <span class=\"sym\"><i>T</i><sub>H</sub> = 550 K</span>: <span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; 300/550 = 45.45%</span> (+5.45%)<br>(b) ลด <span class=\"sym\"><i>T</i><sub>C</sub> = 250 K</span>: <span class=\"sym\"><i>e</i><sub>C</sub> = 1 &minus; 250/500 = 50.00%</span> (+10.0%)<br>สอดคล้องกับ Slide 33: การลด <span class=\"sym\"><i>T</i><sub>C</sub></span> ให้ผลเพิ่มสัดส่วนประสิทธิภาพมากกว่าการเพิ่ม <span class=\"sym\"><i>T</i><sub>H</sub></span> เท่ากัน" },
+          { type: "extra", q: "ผสมน้ำร้อน 1.00 kg ที่ 80.0 &deg;C กับน้ำเย็น 1.00 kg ที่ 20.0 &deg;C ในภาชนะหุ้มฉนวนจนสมดุลที่ 50.0 &deg;C จงหา &Delta;<i>S</i><sub>hot</sub>, &Delta;<i>S</i><sub>cold</sub> และ &Delta;<i>S</i><sub>universe</sub> (<i>c</i><sub>w</sub> = 4186 J/(kg&middot;K))", ans: "ΔS_hot = -371.6 J/K, ΔS_cold = +407.9 J/K, ΔS_uni = +36.2 J/K", sol: "<span class=\"sym\"><i>T</i><sub>h</sub> = 353.15 K</span>, <span class=\"sym\"><i>T</i><sub>c</sub> = 293.15 K</span>, <span class=\"sym\"><i>T</i><sub>f</sub> = 323.15 K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>hot</sub> = (1.00)(4186) ln(323.15/353.15) = &minus;371.62 J/K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>cold</sub> = (1.00)(4186) ln(323.15/293.15) = +407.85 J/K</span><br><span class=\"sym\">&Delta;<i>S</i><sub>universe</sub> = &minus;371.62 + 407.85 = +36.23 J/K &gt; 0</span> (กระบวนการผสมเป็นแบบผันกลับไม่ได้)" }
+        ]
+      }
+    };
+
+    const STATE = {
+      tab: "theory",
+      week: 1,
+      formulaFilter: "all",
+      probFilter: "all",
+      allOpen: false,
+      done: {},
+      fontSize: 16,
+      dark: false
+    };
+
+    try {
+      const saved = localStorage.getItem("tf_hub_done");
+      if (saved) STATE.done = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveDone() {
+      try {
+        localStorage.setItem("tf_hub_done", JSON.stringify(STATE.done));
+      } catch (e) {}
+    }
+
+    function renderFormulaTipsBanner() {
+      return `
+        <div class="callout c-info">
+          <strong>หมายเหตุการเทียบกับใบสูตรห้องสอบ (equations.pdf):</strong> เนื้อหาไฟล์ <code>equations.pdf</code> ในชุดเตรียมสอบไม่สามารถสกัดออกมาอ่านได้ จึงจัดแยกป้ายสีม่วง (<span class="badge b-applied">สูตรประยุกต์ (เช็กเทียบ equations.pdf)</span>) ไว้สำหรับสมการที่ดัดแปลงเพิ่มจากตัวอย่างและโจทย์ เพื่อให้คุณเปิดไฟล์ <code>equations.pdf</code> เช็กอีกขั้นว่าสมการใดต้องจำเข้าห้องสอบ
+        </div>
+        <div class="card">
+          <h3>คัมภีร์กันพลาดก่อนแทนค่า: จุดที่คนมักสับสนและงงบ่อยที่สุด <span class="badge b-tip">Exam Tips รวม 4 วีค</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>หัวข้อที่มักงง</th><th>เลือกใช้อย่างไรให้ถูก</th><th>ข้อควรระวัง / ตัวอย่างพลาด</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>ค่าคงที่แก๊ส R:<br>8.314 vs 0.08206</strong></td>
+                  <td><strong>8.314 J/(mol&middot;K)</strong> ใช้กับ<em>ทุกสูตรพลังงาน งาน ความเร็ว และความจุความร้อน</em> (<span class="sym"><i>U, Q, W, C</i><sub>V</sub>, <i>C</i><sub>P</sub>, <i>v</i><sub>rms</sub>, &Delta;<i>S</i></span>) รวมถึง <span class="sym"><i>PV=nRT</i></span> หน่วย <span class="sym">Pa &middot; m<sup>3</sup></span><br><strong>0.08206 L&middot;atm/(mol&middot;K)</strong> ใช้เฉพาะ <span class="sym"><i>PV=nRT</i></span> เมื่อต้องการหา <span class="sym"><i>P, V, n, T</i></span> ด้วยหน่วย atm และลิตร (L)</td>
+                  <td>ห้ามนำ 0.08206 ไปแทนในสูตรหา <span class="sym"><i>W</i></span>, <span class="sym">&Delta;<i>U</i></span> หรือ <span class="sym"><i>v</i><sub>rms</sub></span> เด็ดขาด (1 L&middot;atm = 101.325 J, 1 m<sup>3</sup> = 1000 L)</td>
+                </tr>
+                <tr>
+                  <td><strong>งาน <span class="sym"><i>W</i><sub>by</sub></span> vs <span class="sym"><i>W</i><sub>on</sub></span></strong></td>
+                  <td>สไลด์ใช้ <span class="sym">&Delta;<i>U</i> = <i>Q</i> &minus; <i>W</i><sub>by</sub></span> เป็นหลัก ดังนั้นขยายตัวได้ <span class="sym"><i>W</i><sub>by</sub> &gt; 0</span> แต่ถ้าโจทย์ถามงานที่ทำ<em>ต่อระบบ</em> (on the gas / on device) ให้ใช้ <span class="sym"><i>W</i><sub>on</sub> = <i>W</i><sub>in</sub> = &minus;<i>W</i><sub>by</sub></span></td>
+                  <td>พบใน Week 2 Slide 33, Week 3 Num 3 &amp; 5 และ Week 4 ตู้เย็น/ปั๊มความร้อน</td>
+                </tr>
+                <tr>
+                  <td><strong>อุณหภูมิ K vs &deg;C</strong></td>
+                  <td>ใช้ &deg;C ลบกันได้เฉพาะพจน์ผลต่าง <span class="sym">&Delta;<i>T</i></span> (<span class="sym"><i>mc</i>&Delta;<i>T</i>, &alpha;<i>L</i><sub>i</sub>&Delta;<i>T</i>, <i>nC</i><sub>V</sub>&Delta;<i>T</i></span>) แต่ถ้าเป็น <strong><span class="sym"><i>T</i></span> เดี่ยวหรืออัตราส่วน</strong> (<span class="sym"><i>PV=nRT</i>, <i>v</i><sub>rms</sub>, <i>TV</i><sup>&gamma;&minus;1</sup>, <i>e</i><sub>C</sub>, COP, &Delta;<i>S</i></span>) <strong>ต้องเป็นเคลวินเสมอ</strong></td>
+                  <td>แปลงด้วย <span class="sym"><i>T</i><sub>K</sub> = <i>T</i><sub>&deg;C</sub> + 273.15</span></td>
+                </tr>
+                <tr>
+                  <td><strong>หน่วยสไลด์ที่มักลืมแปลง</strong></td>
+                  <td>ตาราง Latent Heat (Week 2) ให้ kJ/kg; มวลโมเลกุล <span class="sym"><i>M</i></span> (Week 3) มักให้ g/mol; พื้นที่ท่อ (Week 1) มักให้ cm หรือ cm<sup>2</sup></td>
+                  <td>คูณ 10<sup>3</sup> ให้ <span class="sym"><i>L</i></span> เป็น J/kg; คูณ 10<sup>&minus;3</sup> ให้ <span class="sym"><i>M</i></span> เป็น kg/mol</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderErrataNotice(week) {
+      const notes = {
+        1: "<strong>เตือนจุดผิดพลาดในลายมือสไลด์ Week 1:</strong> Slide 30 (Pressure Gauge) ลายมือปัดพื้นที่เป็น 0.00013 ได้ 7.35 m <strong>ค่าที่ถูกคือ 8.45 m</strong>; Slide 33 (Scale) ลายมือเขียน 18.228 N <strong>ค่าที่ถูกคือ 86.3 N</strong>",
+        2: "<strong>เตือนจุดผิดพลาดในลายมือสไลด์ Week 2:</strong> Slide 41 (Prob 2) ลายมือคูณผิดได้ 81,000 J <strong>ค่าที่ถูกคือ 108,000 J</strong>; Slide 43 (Prob 4) ลายมือใช้สูตร Isothermal ผิด <strong>ค่าที่ถูกคือ W = P&Delta;V = 500 kJ</strong>",
+        3: "<strong>เตือนจุดผิดพลาดในสไลด์ Week 3:</strong> Slide 20 สมการ (17) พิมพ์ผิดว่า &langle;K<sub>trans</sub>&rangle; = (3/2)nRT ที่จริง (3/2)nRT คือ<strong>พลังงานจลน์รวมทั้งหมด</strong> (ต่อ 1 โมเลกุลคือ (3/2)k<sub>B</sub>T); Slide 56 Num 1c ค่าแม่นยำคือ 1352 m/s",
+        4: "<strong>เตือนจุดผิดพลาดในลายมือสไลด์ Week 4:</strong> Slide 55 (Num 1) ลายมือเขียน 25/360 = 6.049% <strong>ค่าที่ถูกคือ 6.94%</strong>; Slide 58 (Num 4) ลายมือเขียนตัวส่วน 623.15 ผิดจาก 523.15 K"
+      };
+      return '<div class="callout c-err">' + notes[week] + '</div>';
+    }
+
+    function renderApp() {
+      const app = document.getElementById("app");
+      const w = DATA[STATE.week];
+      let html = `
+        <section class="banner">
+          <h2>${w.title}</h2>
+          <p>${w.subtitle}</p>
+        </section>
+      `;
+
+      if (STATE.tab === "theory") {
+        html += `<div class="callout c-ok"><strong>ขอบเขตเนื้อหา:</strong> สรุปตามเนื้อหา นิยาม ข้อสมมติ และตารางจากไฟล์สไลด์สอนนักศึกษาทั้งหมด โดยไม่เพิ่มทฤษฎีนอกสไลด์</div>`;
+        w.theory.forEach(sec => {
+          html += `<article class="card"><h3>${sec.head}</h3>${sec.body}</article>`;
+        });
+      }
+      else if (STATE.tab === "formulas") {
+        html += renderFormulaTipsBanner();
+        html += `
+          <div class="filter-bar">
+            <div class="filter-group">
+              <strong>กรองหมวดสูตร:</strong>
+              <button class="chip ${STATE.formulaFilter === 'all' ? 'active' : ''}" data-ff="all">ทั้งหมด (${w.formulas.length})</button>
+              <button class="chip ${STATE.formulaFilter === 'slide' ? 'active' : ''}" data-ff="slide">สูตรหลักในสไลด์</button>
+              <button class="chip ${STATE.formulaFilter === 'applied' ? 'active' : ''}" data-ff="applied">สูตรประยุกต์ (เช็กเทียบใบสูตร)</button>
+            </div>
+          </div>
+        `;
+        w.formulas
+          .filter(f => STATE.formulaFilter === "all" || f.tag === STATE.formulaFilter)
+          .forEach(f => {
+            const badge = f.tag === "slide"
+              ? '<span class="badge b-slide">สูตรหลักในสไลด์</span>'
+              : '<span class="badge b-applied">สูตรประยุกต์ (เช็กเทียบ equations.pdf)</span>';
+            html += `
+              <article class="card">
+                <h3><span>${f.name}</span> ${badge}</h3>
+                ${f.math}
+                <p>${f.desc}</p>
+                <div class="callout c-warn"><strong>Tip / จุดระวัง:</strong> ${f.tip}</div>
+              </article>
+            `;
+          });
+      }
+      else if (STATE.tab === "problems") {
+        html += renderErrataNotice(STATE.week);
+        const totalP = w.problems.length;
+        const doneCount = w.problems.filter((_, idx) => STATE.done[`w${STATE.week}_p${idx}`]).length;
+        const filtered = w.problems
+          .map((p, idx) => ({ ...p, idx }))
+          .filter(p => STATE.probFilter === "all" || p.type === STATE.probFilter);
+
+        html += `
+          <div class="filter-bar">
+            <div class="filter-group">
+              <button class="chip ${STATE.probFilter === 'all' ? 'active' : ''}" data-pf="all">ทั้งหมด (${totalP} ข้อ)</button>
+              <button class="chip ${STATE.probFilter === 'slide' ? 'active' : ''}" data-pf="slide">โจทย์ในสไลด์ (${w.problems.filter(x => x.type === 'slide').length})</button>
+              <button class="chip ${STATE.probFilter === 'extra' ? 'active' : ''}" data-pf="extra">โจทย์ฝึกเพิ่มเติม (${w.problems.filter(x => x.type === 'extra').length})</button>
+            </div>
+            <div class="filter-group">
+              <span class="progress-pill">ทำแล้ว ${doneCount} / ${totalP} ข้อ</span>
+              <button class="btn-sm" id="btn-toggle-all">${STATE.allOpen ? 'ซ่อนเฉลยทั้งหมด' : 'เปิดเฉลยทั้งหมด'}</button>
+            </div>
+          </div>
+        `;
+
+        filtered.forEach(p => {
+          const key = `w${STATE.week}_p${p.idx}`;
+          const isDone = !!STATE.done[key];
+          const isOpen = STATE.allOpen;
+          const badge = p.type === "slide"
+            ? '<span class="badge b-slide">จากสไลด์ / Tutorial</span>'
+            : '<span class="badge b-ok">โจทย์ฝึกซ้อม</span>';
+          html += `
+            <article class="prob-card">
+              <div class="prob-head">
+                <span class="prob-num">ข้อที่ ${p.idx + 1}</span>
+                ${badge}
+              </div>
+              <div>${p.q}</div>
+              <div class="prob-actions">
+                <button class="btn-sol ${isOpen ? 'open' : ''}" data-sol-idx="${p.idx}">${isOpen ? 'ซ่อนเฉลย' : 'แสดงเฉลยและวิธีทำ'}</button>
+                <button class="btn-done ${isDone ? 'done' : ''}" data-done-key="${key}">${isDone ? '✓ ทำข้อนี้แล้ว' : 'ทำเครื่องหมายว่าทำแล้ว'}</button>
+              </div>
+              <div class="sol-box ${isOpen ? 'open' : ''}" id="sol-${p.idx}">
+                <div class="sol-ans">คำตอบ: ${p.ans}</div>
+                <div>${p.sol}</div>
+              </div>
+            </article>
+          `;
+        });
+      }
+
+      app.innerHTML = html;
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll("[data-ff]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.formulaFilter = btn.getAttribute("data-ff");
+          renderApp();
+        });
+      });
+      document.querySelectorAll("[data-pf]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.probFilter = btn.getAttribute("data-pf");
+          renderApp();
+        });
+      });
+      const toggleAllBtn = document.getElementById("btn-toggle-all");
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+          STATE.allOpen = !STATE.allOpen;
+          renderApp();
+        });
+      }
+      document.querySelectorAll("[data-sol-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-sol-idx");
+          const box = document.getElementById("sol-" + idx);
+          const open = box.classList.toggle("open");
+          btn.classList.toggle("open", open);
+          btn.textContent = open ? "ซ่อนเฉลย" : "แสดงเฉลยและวิธีทำ";
+        });
+      });
+      document.querySelectorAll("[data-done-key]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-done-key");
+          STATE.done[key] = !STATE.done[key];
+          saveDone();
+          renderApp();
+        });
+      });
+    }
+
+    document.querySelectorAll(".main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        STATE.tab = btn.getAttribute("data-tab");
+        STATE.allOpen = false;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".week-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".week-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        STATE.week = Number(btn.getAttribute("data-week"));
+        STATE.allOpen = false;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", (e) => {
+      STATE.dark = !STATE.dark;
+      document.documentElement.setAttribute("data-theme", STATE.dark ? "dark" : "light");
+      e.target.textContent = STATE.dark ? "โหมดสว่าง" : "โหมดกลางคืน";
+    });
+    document.getElementById("btn-font-inc").addEventListener("click", () => {
+      STATE.fontSize = Math.min(21, STATE.fontSize + 1);
+      document.documentElement.style.setProperty("--base-size", STATE.fontSize + "px");
+    });
+    document.getElementById("btn-font-dec").addEventListener("click", () => {
+      STATE.fontSize = Math.max(13, STATE.fontSize - 1);
+      document.documentElement.style.setProperty("--base-size", STATE.fontSize + "px");
+    });
+
+    renderApp();
+  })();
+  </script>
+</body>
+</html>
